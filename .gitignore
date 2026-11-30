@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local data — never commit anyone's export
+fixtures/real/
+*.zip
+*.json.gz
+
+# Private working notes and local scratch
+misc/
+.opencode/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

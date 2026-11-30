@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@backscroll/ingest": ["packages/ingest/src/index.ts"],
+      "@backscroll/schema": ["packages/schema/src/index.ts"],
+      "@backscroll/adapters-ig": ["packages/adapters-ig/src/index.ts"],
+      "@backscroll/engine": ["packages/engine/src/index.ts"],
+      "@backscroll/semantic": ["packages/semantic/src/index.ts"],
+      "@backscroll/discover": ["packages/discover/src/index.ts"],
+      "@backscroll/ai": ["packages/ai/src/index.ts"],
+      "@backscroll/sdk": ["packages/sdk/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx",
+    "packages/*/test/**/*.ts",
+    "apps/web/src/**/*.ts",
+    "apps/web/src/**/*.tsx",
+    "tools/*/src/**/*.ts",
+    "vitest.config.ts"
+  ]
+}
