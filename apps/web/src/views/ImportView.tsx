@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store.tsx";
 import { t } from "../i18n.ts";
 
@@ -6,6 +6,30 @@ export function ImportView() {
   const { importFile, error, stage } = useStore();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
+  const demoLoaded = useRef(false);
+
+  const loadSample = async () => {
+    setSampleBusy(true);
+    try {
+      const response = await fetch("/demo/sample-export.zip");
+      if (!response.ok) throw new Error("The sample archive is missing from this build.");
+      const blob = await response.blob();
+      await importFile(new File([blob], "sample-export.zip", { type: "application/zip" }));
+    } finally {
+      setSampleBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    if (demoLoaded.current) return;
+    if (new URLSearchParams(window.location.search).get("demo") !== "1") return;
+    demoLoaded.current = true;
+    window.history.replaceState({}, "", window.location.pathname);
+    void loadSample();
+    // The sample is only loaded once, even under StrictMode double effects.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const accept = (file: File | undefined) => {
     if (!file) return;
@@ -70,12 +94,26 @@ export function ImportView() {
           />
         </div>
 
-        <ul className="privacy-list">
+        <div className="stack" style={{ gap: 12 }}>
+          <ul className="privacy-list">
           <li>Your export is read in this tab. Nothing is uploaded, ever.</li>
           <li>No account, no analytics, no third-party requests.</li>
           <li>Close the tab and the import is gone. Export a report if you want to keep it.</li>
           <li>Other people's message content is never published or included in exports.</li>
-        </ul>
+          </ul>
+          <div className="row" style={{ paddingTop: 4 }}>
+            <span className="muted" style={{ fontSize: 12.5 }}>
+              No export yet?
+            </span>
+            <button
+              className="btn btn--ghost btn--sm"
+              onClick={() => void loadSample()}
+              disabled={sampleBusy}
+            >
+              {sampleBusy ? "Opening sample…" : "Explore a synthetic sample →"}
+            </button>
+          </div>
+        </div>
       </div>
 
       {error ? (

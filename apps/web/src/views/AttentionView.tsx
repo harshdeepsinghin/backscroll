@@ -1,7 +1,7 @@
 import { useStore } from "../store.tsx";
 import { Gauge, LineChart, SplitBar, Treemap } from "../components/charts.tsx";
 import { Card, Empty, PageHead, Stat } from "../components/ui.tsx";
-import { date, fmt, minutes, pct, ratio } from "../format.ts";
+import { date, fmt, minutes, month, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
 
 export function AttentionView() {
@@ -14,6 +14,8 @@ export function AttentionView() {
     Object.entries(row).reduce((n, [key, value]) => (key === "month" ? n : n + Number(value ?? 0)), 0),
   );
   const weights = attention.weights;
+  const peakIndex = monthly.indexOf(Math.max(...monthly, 0));
+  const peakMonth = attention.monthly[peakIndex]?.month;
   const treemapTop = attention.creators.slice(0, 7).map((creator) => ({ label: creator.name, value: creator.score }));
   const restScore = attention.creators.slice(7).reduce((n, creator) => n + creator.score, 0);
   const treemapRows = restScore > 0
@@ -100,7 +102,12 @@ export function AttentionView() {
       </div>
 
       <Card title="Attention over time" hint="monthly weighted signals" className="" >
-        <LineChart values={monthly} labels={attention.monthly.map((m) => m.month)} height={170} />
+        <LineChart
+          values={monthly}
+          labels={attention.monthly.map((m) => m.month)}
+          height={170}
+          annotations={peakMonth ? [{ index: peakIndex, label: month(peakMonth) }] : []}
+        />
       </Card>
 
       <div className="grid grid--2" style={{ marginTop: 18 }}>

@@ -61,6 +61,7 @@ function Shell() {
   const { snapshot, stage, progress, reset, error } = useStore();
   const [page, setPage] = useState<Page>("overview");
   const [evidence, setEvidence] = useState<Finding | null>(null);
+  const [navOpen, setNavOpen] = useState(false);
 
   if (!snapshot) {
     return (
@@ -85,32 +86,12 @@ function Shell() {
           <span className="rail__sub">{t("app.tagline")}</span>
         </div>
 
-        {NAV.map((group) => (
-          <div className="rail__group" key={group.group}>
-            <span className="rail__label">{t(group.group)}</span>
-            {group.items.map((item) => (
-              <button
-                key={item.page}
-                className="nav-link"
-                aria-current={page === item.page ? "page" : undefined}
-                onClick={() => setPage(item.page)}
-              >
-                <span>{t(item.key)}</span>
-                {item.page === "discovery" ? <span className="nav-link__count">{findingCount}</span> : null}
-              </button>
-            ))}
-          </div>
-        ))}
+        <button className="rail__menu" onClick={() => setNavOpen(true)}>
+          Sections
+        </button>
 
-        <div className="rail__group">
-          <span className="rail__label">Preferences</span>
-          <button
-            className="nav-link"
-            aria-current={page === "settings" ? "page" : undefined}
-            onClick={() => setPage("settings")}
-          >
-            {t("nav.settings")}
-          </button>
+        <div className="rail__nav">
+          <NavList page={page} findingCount={findingCount} onNavigate={setPage} />
         </div>
 
         <div className="rail__foot">
@@ -125,6 +106,11 @@ function Shell() {
           <div className="topbar__meta">
             <span className="chip chip--accent">● Local-first</span>
             <span className="topbar__file">{snapshot.fileName}</span>
+            {snapshot.fileName.includes("sample-export") ? (
+              <span className="chip" title="Generated for demonstration; no real person's data">
+                Synthetic sample
+              </span>
+            ) : null}
             {snapshot.analysis.meta.window_start && snapshot.analysis.meta.window_end ? (
               <span className="faint">
                 {date(snapshot.analysis.meta.window_start)} → {date(snapshot.analysis.meta.window_end)}
@@ -167,6 +153,32 @@ function Shell() {
         </main>
       </div>
 
+      {navOpen ? (
+        <>
+          <div className="scrim" onClick={() => setNavOpen(false)} />
+          <aside className="nav-sheet" role="dialog" aria-modal="true" aria-label="Sections">
+            <div className="nav-sheet__head">
+              <span className="rail__mark">
+                Back<em>Scroll</em>
+              </span>
+              <button className="btn btn--ghost btn--sm" onClick={() => setNavOpen(false)}>
+                Close
+              </button>
+            </div>
+            <div className="rail__nav">
+              <NavList
+                page={page}
+                findingCount={findingCount}
+                onNavigate={(next) => {
+                  setPage(next);
+                  setNavOpen(false);
+                }}
+              />
+            </div>
+          </aside>
+        </>
+      ) : null}
+
       {evidence ? <EvidenceDrawer finding={evidence} data={snapshot.data} onClose={() => setEvidence(null)} /> : null}
       {error ? (
         <div className="callout" style={{ position: "fixed", bottom: 20, left: 20, right: 20, zIndex: 90 }}>
@@ -174,6 +186,47 @@ function Shell() {
         </div>
       ) : null}
     </div>
+  );
+}
+
+function NavList({
+  page,
+  findingCount,
+  onNavigate,
+}: {
+  page: Page;
+  findingCount: number;
+  onNavigate: (page: Page) => void;
+}) {
+  return (
+    <>
+      {NAV.map((group) => (
+        <div className="rail__group" key={group.group}>
+          <span className="rail__label">{t(group.group)}</span>
+          {group.items.map((item) => (
+            <button
+              key={item.page}
+              className="nav-link"
+              aria-current={page === item.page ? "page" : undefined}
+              onClick={() => onNavigate(item.page)}
+            >
+              <span>{t(item.key)}</span>
+              {item.page === "discovery" ? <span className="nav-link__count">{findingCount}</span> : null}
+            </button>
+          ))}
+        </div>
+      ))}
+      <div className="rail__group">
+        <span className="rail__label">Preferences</span>
+        <button
+          className="nav-link"
+          aria-current={page === "settings" ? "page" : undefined}
+          onClick={() => onNavigate("settings")}
+        >
+          {t("nav.settings")}
+        </button>
+      </div>
+    </>
   );
 }
 

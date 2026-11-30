@@ -1,9 +1,10 @@
 import { useStore } from "../store.tsx";
-import { Bars, DayClock, LineChart, SplitBar } from "../components/charts.tsx";
+import { Bars, DayClock, LineChart, MonthStrip, SplitBar } from "../components/charts.tsx";
 import { Card, CoveragePill, FindingCard, PageHead, Stat } from "../components/ui.tsx";
 import { date, fmt, hour, month, pct } from "../format.ts";
 import { t } from "../i18n.ts";
 import type { Finding } from "@backscroll/discover";
+import { monthsBetween } from "@backscroll/engine";
 
 export function OverviewView({
   onOpenFinding,
@@ -18,10 +19,17 @@ export function OverviewView({
 
   const coverage = analysis.coverage;
   const totalDatasets = coverage.entries.length;
-  const topFindings = discovery.findings.slice(0, 4);
+  const topFindings = discovery.findings.slice(0, 3);
   const monthlySignals = analysis.attention.monthly.map((row) =>
     Object.entries(row).reduce((n, [key, value]) => (key === "month" ? n : n + Number(value ?? 0)), 0),
   );
+  const monthCounts = new Map(analysis.totals.byMonth.map((row) => [row.month, row.count]));
+  const monthRows = monthsBetween(
+    analysis.meta.window_start ?? "",
+    analysis.meta.window_end ?? "",
+  ).map((month) => ({ month, count: monthCounts.get(month) ?? 0 }));
+  const peakSignalIndex = monthlySignals.indexOf(Math.max(...monthlySignals, 0));
+  const peakSignalLabel = analysis.attention.monthly[peakSignalIndex]?.month;
 
   return (
     <>
@@ -70,6 +78,21 @@ export function OverviewView({
           />
         </Card>
       </div>
+
+      <Card
+        title={t("overview.findings")}
+        hint={
+          <button className="btn btn--ghost btn--sm" onClick={() => onNavigate("discovery")}>
+            All {discovery.findings.length} findings →
+          </button>
+        }
+      >
+        {topFindings.length === 0 ? (
+          <div className="empty">{t("discovery.empty")}</div>
+        ) : (
+          topFindings.map((finding) => <FindingCard key={finding.id} finding={finding} onEvidence={onOpenFinding} compact />)
+        )}
+      </Card>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
         <Card title={t("overview.coverage")} hint={`${Math.round(coverage.score * 100)}% complete`}>
@@ -120,6 +143,8 @@ export function OverviewView({
             <dt>Busiest day</dt>
             <dd>{analysis.messages.busiestDay ? `${date(analysis.messages.busiestDay.day)} · ${fmt(analysis.messages.busiestDay.count)} messages` : "—"}</dd>
           </dl>
+          <div className="stat__label" style={{ marginTop: 14 }}>Activity by month</div>
+          <MonthStrip rows={monthRows} />
           <div className="callout callout--teal" style={{ marginTop: 14 }}>
             The export records <strong>who</strong> and <b>when</b>, not <b>what</b>. Topic claims are inferred from creators,
             searches and your own words, and are labelled as inferences.
@@ -127,28 +152,46 @@ export function OverviewView({
         </Card>
       </div>
 
-      <Card
-        title={t("overview.findings")}
-        hint={
-          <button className="btn btn--ghost btn--sm" onClick={() => onNavigate("discovery")}>
-            All {discovery.findings.length} findings →
-          </button>
-        }
-      >
-        {topFindings.length === 0 ? (
-          <div className="empty">{t("discovery.empty")}</div>
-        ) : (
-          topFindings.map((finding) => <FindingCard key={finding.id} finding={finding} onEvidence={onOpenFinding} compact />)
-        )}
-      </Card>
-
       <div className="grid grid--2" style={{ marginTop: 18 }}>
         <Card title="Attention over time" hint="Monthly weighted signals">
-          <LineChart values={monthlySignals} labels={analysis.attention.monthly.map((m) => m.month)} height={150} />
+          <LineChart
+            values={monthlySignals}
+            labels={analysis.attention.monthly.map((m) => m.month)}
+            height={230}
+            annotations={
+              peakSignalLabel
+                ? [{ index: peakSignalIndex, label: `${month(peakSignalLabel)}` }]
+                : []
+            }
+          />
+          <div className="card__note">
+            The marked month is the highest weighted signal. Views and watches are under-recorded, so this is a floor, not
+            a total.
+          </div>
+          <div className="mini-stats">
+            <div>
+              <span>Peak attention month</span>
+              <strong>{peakSignalLabel ? month(peakSignalLabel) : "—"}</strong>
+            </div>
+            <div>
+              <span>Busiest day</span>
+              <strong>{analysis.messages.busiestDay ? date(analysis.messages.busiestDay.day) : "—"}</strong>
+            </div>
+            <div>
+              <span>Actions / active day</span>
+              <strong>
+                {analysis.totals.activeDays > 0
+                  ? (analysis.totals.events / analysis.totals.activeDays).toFixed(1)
+                  : "—"}
+              </strong>
+            </div>
+          </div>
         </Card>
         <Card title="When you are active" hint={`peak ${hour(analysis.rhythm.peakHour)} · local time`}>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <DayClock hours={analysis.rhythm.hourTotals} size={230} />
+            <div style={{ width: "100%", maxWidth: 300 }}>
+              <DayClock hours={analysis.rhythm.hourTotals} size={230} />
+            </div>
           </div>
         </Card>
       </div>
@@ -181,7 +224,16 @@ export function OverviewView({
         <Card title="Recorded bursts" hint="not screen time">
           <div className="grid grid--2">
             <Stat label="Bursts" value={fmt(analysis.attention.sessions.count)} note="separated by 10+ minutes" />
-            <Stat label="Median" value={analysis.attention.sessions.medianMinutes === null ? "—" : `${Math.round(analysis.attention.sessions.medianMinutes)} min`} />
+            <Stat
+              label="Median"
+              value={
+                analysis.attention.sessions.medianMinutes === null
+                  ? "—"
+                  : analysis.attention.sessions.medianMinutes < 1
+                    ? "<1 min"
+                    : `${Math.round(analysis.attention.sessions.medianMinutes)} min`
+              }
+            />
             <Stat label="Longest" value={analysis.attention.sessions.longestMinutes === null ? "—" : `${Math.round(analysis.attention.sessions.longestMinutes)} min`} />
             <Stat label="Active days" value={fmt(analysis.attention.sessions.activeDays)} />
           </div>

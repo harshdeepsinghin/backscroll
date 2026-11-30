@@ -20,6 +20,7 @@ fixtures/generated/
 .playwright-mcp/
 .taste-skill/
 *.zip
+!apps/web/public/demo/*.zip
 *.json.gz
 
 # Private working notes and local scratch

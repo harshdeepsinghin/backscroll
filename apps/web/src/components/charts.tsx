@@ -1,4 +1,4 @@
-import { compact, shortMonth } from "../format.ts";
+import { compact, month, shortMonth } from "../format.ts";
 
 interface LineChartProps {
   values: number[];
@@ -7,9 +7,18 @@ interface LineChartProps {
   color?: "accent" | "teal";
   area?: boolean;
   format?: (value: number) => string;
+  annotations?: Array<{ index: number; label: string }>;
 }
 
-export function LineChart({ values, labels, height = 170, color = "accent", area = true, format = compact }: LineChartProps) {
+export function LineChart({
+  values,
+  labels,
+  height = 170,
+  color = "accent",
+  area = true,
+  format = compact,
+  annotations = [],
+}: LineChartProps) {
   if (values.length === 0) return <div className="empty">No series to plot.</div>;
 
   const width = 760;
@@ -48,6 +57,26 @@ export function LineChart({ values, labels, height = 170, color = "accent", area
       {n <= 40
         ? values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={1.8} fill="var(--accent)" />)
         : null}
+      {annotations.map((annotation) => (
+        <g key={`${annotation.index}-${annotation.label}`}>
+          <line
+            x1={x(annotation.index)}
+            x2={x(annotation.index)}
+            y1={pad.top}
+            y2={pad.top + innerH}
+            stroke="var(--border-strong)"
+            strokeDasharray="3 3"
+          />
+          <text
+            className="chart__axis"
+            x={x(annotation.index) + 4}
+            y={pad.top + 8}
+            style={{ fontSize: 9, fill: "var(--accent)" }}
+          >
+            {annotation.label}
+          </text>
+        </g>
+      ))}
       {labelIndexes.map((i) => (
         <text key={i} className="chart__axis" x={x(i)} y={height - 4} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>
           {axisLabel(labels?.[i])}
@@ -520,6 +549,31 @@ export function DivergingBars({
         <span><i style={{ background: "var(--accent)" }} /> Sent by you</span>
         <span><i style={{ background: "var(--gold)" }} /> Received</span>
       </div>
+    </div>
+  );
+}
+
+
+/** A compact monthly pulse: one bar per month, the peak month marked. */
+export function MonthStrip({ rows }: { rows: Array<{ month: string; count: number }> }) {
+  if (rows.length === 0) return <div className="empty">No dated activity.</div>;
+  const max = Math.max(...rows.map((row) => row.count), 1);
+  return (
+    <div className="monthstrip" role="img" aria-label="Recorded activity by month">
+      {rows.map((row) => {
+        const peak = row.count === max;
+        return (
+          <span
+            key={row.month}
+            className={`monthstrip__bar${peak ? " is-peak" : ""}`}
+            style={{
+              height: row.count === 0 ? "1px" : `${Math.max(3, (row.count / max) * 100)}%`,
+              opacity: peak ? 1 : row.count === 0 ? 0.16 : 0.28 + 0.55 * (row.count / max),
+            }}
+            title={`${month(row.month)} — ${row.count} recorded actions${peak ? " (peak)" : ""}`}
+          />
+        );
+      })}
     </div>
   );
 }

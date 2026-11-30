@@ -90,7 +90,9 @@ pnpm build
 
 ### Synthetic export
 
-No real data needed for development:
+No real data needed for development. The repo also ships a small synthetic archive, so the interface can be explored without creating an export: press **Explore a synthetic sample** on the import screen, or open `http://localhost:5173/?demo=1`.
+
+To generate a fresh one:
 
 ```bash
 pnpm fixtures --out ./fixtures/generated --locale en

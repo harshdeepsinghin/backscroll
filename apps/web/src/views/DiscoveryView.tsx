@@ -13,6 +13,7 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
   const { snapshot, settings } = useStore();
   const [tier, setTier] = useState<(typeof TIERS)[number]>("all");
   const [section, setSection] = useState<(typeof SECTIONS)[number]>("all");
+  const [mode, setMode] = useState<"highlights" | "all">("highlights");
   if (!snapshot) return null;
   const discovery = snapshot.discovery;
 
@@ -24,6 +25,17 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
     [discovery.findings, tier, section],
   );
 
+  const highlights = useMemo(() => {
+    const seen = new Set<string>();
+    return filtered.filter((finding) => {
+      if (seen.has(finding.section)) return false;
+      seen.add(finding.section);
+      return true;
+    });
+  }, [filtered]);
+
+  const visible = mode === "highlights" ? highlights : filtered;
+
   return (
     <>
       <PageHead eyebrow="Findings" title={t("discovery.title")} aside={t("discovery.lede")} />
@@ -31,7 +43,7 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>
           <div className="stat">
-            <span className="stat__label">Shown</span>
+            <span className="stat__label">Total findings</span>
             <span className="stat__value">{fmt(discovery.findings.length)}</span>
             <span className="stat__note">after evidence thresholds</span>
           </div>
@@ -59,6 +71,22 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
         </Card>
       </div>
 
+      <div className="row" style={{ marginBottom: 6 }}>
+        <span className="segmented">
+          <button aria-pressed={mode === "highlights"} onClick={() => setMode("highlights")}>
+            Highlights
+          </button>
+          <button aria-pressed={mode === "all"} onClick={() => setMode("all")}>
+            All {filtered.length}
+          </button>
+        </span>
+        <span className="muted" style={{ fontSize: 11.5 }}>
+          {mode === "highlights"
+            ? `One representative finding from each of ${highlights.length} sections.`
+            : `${filtered.length} findings after the current filters.`}
+        </span>
+      </div>
+
       <div className="row" style={{ marginBottom: 14 }}>
         <span className="segmented">
           {TIERS.map((option) => (
@@ -77,10 +105,10 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
       </div>
 
       <Card>
-        {filtered.length === 0 ? (
+        {visible.length === 0 ? (
           <Empty>{t("discovery.empty")}</Empty>
         ) : (
-          filtered.map((finding) => <FindingCard key={finding.id} finding={finding} onEvidence={onOpenFinding} />)
+          visible.map((finding) => <FindingCard key={finding.id} finding={finding} onEvidence={onOpenFinding} />)
         )}
       </Card>
 
