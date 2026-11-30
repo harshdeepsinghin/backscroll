@@ -1,0 +1,23 @@
+{
+  "name": "@backscroll/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@backscroll/adapters-ig": "workspace:*",
+    "@backscroll/ai": "workspace:*",
+    "@backscroll/discover": "workspace:*",
+    "@backscroll/engine": "workspace:*",
+    "@backscroll/ingest": "workspace:*",
+    "@backscroll/schema": "workspace:*",
+    "@backscroll/semantic": "workspace:*",
+    "@zip.js/zip.js": "^2.7.54",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

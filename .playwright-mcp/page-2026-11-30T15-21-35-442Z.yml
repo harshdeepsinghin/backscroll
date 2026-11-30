@@ -1,0 +1,429 @@
+- generic [ref=f2e31]:
+  - navigation "Sections" [ref=f2e32]:
+    - generic [ref=f2e33]:
+      - generic [ref=f2e34]:
+        - text: Back
+        - emphasis [ref=f2e35]: Scroll
+      - generic [ref=f2e36]: Your export, understood
+    - generic [ref=f2e37]:
+      - generic [ref=f2e38]: Your archive
+      - button "Overview" [ref=f2e39] [cursor=pointer]
+      - button "Coverage & data" [ref=f2e41] [cursor=pointer]
+    - generic [ref=f2e43]:
+      - generic [ref=f2e44]: Patterns
+      - button "Attention" [ref=f2e45] [cursor=pointer]
+      - button "Relationships" [ref=f2e47] [cursor=pointer]
+      - button "Interests" [ref=f2e49] [cursor=pointer]
+      - button "Rhythm" [ref=f2e51] [cursor=pointer]
+      - button "Language" [ref=f2e53] [cursor=pointer]
+      - button "Creation" [ref=f2e55] [cursor=pointer]
+    - generic [ref=f2e57]:
+      - generic [ref=f2e58]: The algorithm
+      - button "The mirror" [ref=f2e59] [cursor=pointer]
+      - button "Ads & tracking" [ref=f2e61] [cursor=pointer]
+    - generic [ref=f2e63]:
+      - generic [ref=f2e64]: Findings
+      - button "Findings 13" [ref=f2e65] [cursor=pointer]:
+        - generic [ref=f2e66]: Findings
+        - generic [ref=f2e67]: "13"
+    - generic [ref=f2e68]:
+      - generic [ref=f2e69]: Preferences
+      - button "Settings" [ref=f2e70] [cursor=pointer]
+    - generic [ref=f2e71]:
+      - strong [ref=f2e72]: Nothing leaves this tab.
+      - text: No network calls, no analytics, no account. AGPL-3.0. Not affiliated with Instagram or Meta.
+  - generic [ref=f2e73]:
+    - generic [ref=f2e74]:
+      - generic [ref=f2e75]:
+        - generic [ref=f2e76]: ● On this device only
+        - generic [ref=f2e77]: sample-export.zip
+        - generic [ref=f2e78]: Sep 13, 2020 → Nov 20, 2026
+      - button "New import" [ref=f2e80] [cursor=pointer]
+    - main [ref=f2e81]:
+      - generic [ref=f2e82]:
+        - generic [ref=f2e83]:
+          - generic [ref=f2e84]: Your archive
+          - heading "Overview" [level=1] [ref=f2e85]
+        - generic [ref=f2e86]: Sep 13, 2020 → Nov 20, 2026JSON · 40 files · 25 undated records
+      - generic [ref=f2e87]:
+        - generic [ref=f2e89]:
+          - generic [ref=f2e90]: Recorded events
+          - generic [ref=f2e91]: 8,985
+          - generic [ref=f2e92]: 834 active days across 2,259 days
+        - generic [ref=f2e94]:
+          - generic [ref=f2e95]: Messages
+          - generic [ref=f2e96]: 1,476
+          - generic [ref=f2e97]: 5 conversations · 49% sent by you
+        - generic [ref=f2e99]:
+          - generic [ref=f2e100]: Creators with signals
+          - generic [ref=f2e101]: "20"
+          - generic [ref=f2e102]: Top 10 take 85% of recorded attention
+        - generic [ref=f2e104]:
+          - generic [ref=f2e105]: Datasets found
+          - generic [ref=f2e106]: 28/42
+          - generic [ref=f2e107]: 14 absent · 0 HTML only
+      - generic [ref=f2e108]:
+        - generic [ref=f2e109]:
+          - generic [ref=f2e110]:
+            - heading "Coverage" [level=2] [ref=f2e111]
+            - generic [ref=f2e112]: 67% complete
+          - generic [ref=f2e113]:
+            - generic [ref=f2e114]:
+              - 'generic "Present: 28" [ref=f2e115]'
+              - 'generic "Partial: 0"'
+              - 'generic "HTML only: 0"'
+              - 'generic "Absent: 14" [ref=f2e116]'
+            - generic [ref=f2e117]:
+              - generic [ref=f2e118]: Present · 28
+              - generic [ref=f2e120]: Partial · 0
+              - generic [ref=f2e122]: HTML only · 0
+              - generic [ref=f2e124]: Absent · 14
+          - table [ref=f2e127]:
+            - rowgroup [ref=f2e128]:
+              - row [ref=f2e129]:
+                - cell "Ad categories" [ref=f2e130]
+                - cell "present" [ref=f2e131]
+                - cell "4" [ref=f2e133]
+              - row [ref=f2e134]:
+                - cell "Ads clicked" [ref=f2e135]
+                - cell "present" [ref=f2e136]
+                - cell "24" [ref=f2e138]
+              - row [ref=f2e139]:
+                - cell "Ads viewed" [ref=f2e140]
+                - cell "present" [ref=f2e141]
+                - cell "912" [ref=f2e143]
+              - row [ref=f2e144]:
+                - cell "Advertisers with your contact info" [ref=f2e145]
+                - cell "present" [ref=f2e146]
+                - cell "5" [ref=f2e148]
+              - row [ref=f2e149]:
+                - cell "Blocked accounts" [ref=f2e150]
+                - cell "present" [ref=f2e151]
+                - cell "1" [ref=f2e153]
+              - row [ref=f2e154]:
+                - cell "Close friends" [ref=f2e155]
+                - cell "present" [ref=f2e156]
+                - cell "3" [ref=f2e158]
+          - button "Full coverage" [ref=f2e160] [cursor=pointer]
+        - generic [ref=f2e161]:
+          - generic [ref=f2e162]:
+            - heading "Archive" [level=2] [ref=f2e163]
+            - generic [ref=f2e164]: What this export covers
+          - generic [ref=f2e165]:
+            - term [ref=f2e166]: Export requested
+            - definition [ref=f2e167]: 2026-11-20
+            - term [ref=f2e168]: First record
+            - definition [ref=f2e169]: Sep 13, 2020
+            - term [ref=f2e170]: Last record
+            - definition [ref=f2e171]: Nov 20, 2026
+            - term [ref=f2e172]: Files
+            - definition [ref=f2e173]: "40"
+            - term [ref=f2e174]: Archive size
+            - definition [ref=f2e175]: 1 MB
+            - term [ref=f2e176]: Most active month
+            - definition [ref=f2e177]: Apr 2026 · 411 events
+            - term [ref=f2e178]: Busiest day
+            - definition [ref=f2e179]: Nov 12, 2025 · 35 messages
+          - generic [ref=f2e180]:
+            - text: The export records
+            - strong [ref=f2e181]: who
+            - text: and when, not what. Topic claims are inferred from creators, searches and your own words, and are labelled as inferences.
+      - generic [ref=f2e182]:
+        - generic [ref=f2e183]:
+          - heading "What stands out" [level=2] [ref=f2e184]
+          - button "All 13 findings →" [ref=f2e186] [cursor=pointer]
+        - article [ref=f2e187]:
+          - generic [ref=f2e188]:
+            - generic [ref=f2e189]: Pattern
+            - generic [ref=f2e190]: attention
+          - heading "85% of your recorded attention goes to 10 accounts" [level=3] [ref=f2e191]
+          - paragraph [ref=f2e192]: "Across 5,653 recorded signals from 20 accounts, the ten highest-weighted creators account for 85%. The largest are theslowloaf, bakewithasha, rupikaur. Weights: like 1, save 2, comment 3, view 0.5."
+          - generic [ref=f2e193]:
+            - button "Show evidence" [ref=f2e194] [cursor=pointer]
+            - button "Accurate" [ref=f2e195] [cursor=pointer]
+            - button "Wrong" [ref=f2e196] [cursor=pointer]
+            - button "Add context" [ref=f2e197] [cursor=pointer]
+        - article [ref=f2e198]:
+          - generic [ref=f2e199]:
+            - generic [ref=f2e200]: Pattern
+            - generic [ref=f2e201]: rhythm
+          - heading "45% of your recorded activity happens between midnight and 6am" [level=3] [ref=f2e202]
+          - paragraph [ref=f2e203]: Out of 8,960 timestamped actions, 45% fall in the small hours. Peak hour is 02:00, peak day is Sunday.
+          - generic [ref=f2e204]:
+            - button "Show evidence" [ref=f2e205] [cursor=pointer]
+            - button "Accurate" [ref=f2e206] [cursor=pointer]
+            - button "Wrong" [ref=f2e207] [cursor=pointer]
+            - button "Add context" [ref=f2e208] [cursor=pointer]
+        - article [ref=f2e209]:
+          - generic [ref=f2e210]:
+            - generic [ref=f2e211]: Pattern
+            - generic [ref=f2e212]: relationships
+          - heading "46% of your messages follow your own previous message" [level=3] [ref=f2e213]
+          - paragraph [ref=f2e214]: Of 727 messages you sent, 46% came directly after another message from you, without a reply in between.
+          - generic [ref=f2e215]:
+            - button "Show evidence" [ref=f2e216] [cursor=pointer]
+            - button "Accurate" [ref=f2e217] [cursor=pointer]
+            - button "Wrong" [ref=f2e218] [cursor=pointer]
+            - button "Add context" [ref=f2e219] [cursor=pointer]
+        - article [ref=f2e220]:
+          - generic [ref=f2e221]:
+            - generic [ref=f2e222]: Fact
+            - generic [ref=f2e223]: ads
+          - heading "936 ad impressions recorded across 15 advertisers" [level=3] [ref=f2e224]
+          - paragraph [ref=f2e225]: 912 viewed, 24 clicked. At 1.1 recorded ads per active day. Ad logs are incomplete, so treat this as a floor.
+          - generic [ref=f2e226]:
+            - button "Show evidence" [ref=f2e227] [cursor=pointer]
+            - button "Accurate" [ref=f2e228] [cursor=pointer]
+            - button "Wrong" [ref=f2e229] [cursor=pointer]
+            - button "Add context" [ref=f2e230] [cursor=pointer]
+      - generic [ref=f2e231]:
+        - generic [ref=f2e232]:
+          - generic [ref=f2e233]:
+            - heading "Attention over time" [level=2] [ref=f2e234]
+            - generic [ref=f2e235]: Monthly weighted signals
+          - img "Time series" [ref=f2e236]:
+            - generic [ref=f2e237]: "0"
+            - generic [ref=f2e239]: "142"
+            - generic [ref=f2e241]: "283"
+            - generic [ref=f2e270]: Nov
+            - generic [ref=f2e271]: Nov
+            - generic [ref=f2e272]: Nov
+        - generic [ref=f2e273]:
+          - generic [ref=f2e274]:
+            - heading "When you are active" [level=2] [ref=f2e275]
+            - generic [ref=f2e276]: Local time · recorded actions
+          - img "Activity by weekday and hour" [ref=f2e277]:
+            - generic [ref=f2e278]: "0"
+            - generic [ref=f2e279]: "6"
+            - generic [ref=f2e280]: "12"
+            - generic [ref=f2e281]: "18"
+            - generic [ref=f2e282]: Sun
+            - generic "Sun 00:00 — 82 recorded actions" [ref=f2e283]
+            - generic "Sun 01:00 — 101 recorded actions" [ref=f2e284]
+            - generic "Sun 02:00 — 124 recorded actions" [ref=f2e285]
+            - generic "Sun 03:00 — 116 recorded actions" [ref=f2e286]
+            - generic "Sun 04:00 — 144 recorded actions" [ref=f2e287]
+            - generic "Sun 05:00 — 73 recorded actions" [ref=f2e288]
+            - generic "Sun 06:00 — 25 recorded actions" [ref=f2e289]
+            - generic "Sun 07:00 — 11 recorded actions" [ref=f2e290]
+            - generic "Sun 08:00 — 7 recorded actions" [ref=f2e291]
+            - generic "Sun 09:00 — 24 recorded actions" [ref=f2e292]
+            - generic "Sun 10:00 — 11 recorded actions" [ref=f2e293]
+            - generic "Sun 11:00 — 20 recorded actions" [ref=f2e294]
+            - generic "Sun 12:00 — 40 recorded actions" [ref=f2e295]
+            - generic "Sun 13:00 — 34 recorded actions" [ref=f2e296]
+            - generic "Sun 14:00 — 47 recorded actions" [ref=f2e297]
+            - generic "Sun 15:00 — 45 recorded actions" [ref=f2e298]
+            - generic "Sun 16:00 — 55 recorded actions" [ref=f2e299]
+            - generic "Sun 17:00 — 58 recorded actions" [ref=f2e300]
+            - generic "Sun 18:00 — 54 recorded actions" [ref=f2e301]
+            - generic "Sun 19:00 — 53 recorded actions" [ref=f2e302]
+            - generic "Sun 20:00 — 42 recorded actions" [ref=f2e303]
+            - generic "Sun 21:00 — 52 recorded actions" [ref=f2e304]
+            - generic "Sun 22:00 — 60 recorded actions" [ref=f2e305]
+            - generic "Sun 23:00 — 60 recorded actions" [ref=f2e306]
+            - generic [ref=f2e307]: Mon
+            - generic "Mon 00:00 — 77 recorded actions" [ref=f2e308]
+            - generic "Mon 01:00 — 91 recorded actions" [ref=f2e309]
+            - generic "Mon 02:00 — 97 recorded actions" [ref=f2e310]
+            - generic "Mon 03:00 — 111 recorded actions" [ref=f2e311]
+            - generic "Mon 04:00 — 99 recorded actions" [ref=f2e312]
+            - generic "Mon 05:00 — 60 recorded actions" [ref=f2e313]
+            - generic "Mon 06:00 — 22 recorded actions" [ref=f2e314]
+            - generic "Mon 07:00 — 33 recorded actions" [ref=f2e315]
+            - generic "Mon 08:00 — 12 recorded actions" [ref=f2e316]
+            - generic "Mon 09:00 — 13 recorded actions" [ref=f2e317]
+            - generic "Mon 10:00 — 6 recorded actions" [ref=f2e318]
+            - generic "Mon 11:00 — 13 recorded actions" [ref=f2e319]
+            - generic "Mon 12:00 — 34 recorded actions" [ref=f2e320]
+            - generic "Mon 13:00 — 41 recorded actions" [ref=f2e321]
+            - generic "Mon 14:00 — 51 recorded actions" [ref=f2e322]
+            - generic "Mon 15:00 — 49 recorded actions" [ref=f2e323]
+            - generic "Mon 16:00 — 45 recorded actions" [ref=f2e324]
+            - generic "Mon 17:00 — 42 recorded actions" [ref=f2e325]
+            - generic "Mon 18:00 — 61 recorded actions" [ref=f2e326]
+            - generic "Mon 19:00 — 62 recorded actions" [ref=f2e327]
+            - generic "Mon 20:00 — 52 recorded actions" [ref=f2e328]
+            - generic "Mon 21:00 — 46 recorded actions" [ref=f2e329]
+            - generic "Mon 22:00 — 50 recorded actions" [ref=f2e330]
+            - generic "Mon 23:00 — 68 recorded actions" [ref=f2e331]
+            - generic [ref=f2e332]: Tue
+            - generic "Tue 00:00 — 72 recorded actions" [ref=f2e333]
+            - generic "Tue 01:00 — 88 recorded actions" [ref=f2e334]
+            - generic "Tue 02:00 — 122 recorded actions" [ref=f2e335]
+            - generic "Tue 03:00 — 101 recorded actions" [ref=f2e336]
+            - generic "Tue 04:00 — 100 recorded actions" [ref=f2e337]
+            - generic "Tue 05:00 — 76 recorded actions" [ref=f2e338]
+            - generic "Tue 06:00 — 30 recorded actions" [ref=f2e339]
+            - generic "Tue 07:00 — 12 recorded actions" [ref=f2e340]
+            - generic "Tue 08:00 — 10 recorded actions" [ref=f2e341]
+            - generic "Tue 09:00 — 15 recorded actions" [ref=f2e342]
+            - generic "Tue 10:00 — 16 recorded actions" [ref=f2e343]
+            - generic "Tue 11:00 — 27 recorded actions" [ref=f2e344]
+            - generic "Tue 12:00 — 31 recorded actions" [ref=f2e345]
+            - generic "Tue 13:00 — 51 recorded actions" [ref=f2e346]
+            - generic "Tue 14:00 — 37 recorded actions" [ref=f2e347]
+            - generic "Tue 15:00 — 59 recorded actions" [ref=f2e348]
+            - generic "Tue 16:00 — 38 recorded actions" [ref=f2e349]
+            - generic "Tue 17:00 — 49 recorded actions" [ref=f2e350]
+            - generic "Tue 18:00 — 47 recorded actions" [ref=f2e351]
+            - generic "Tue 19:00 — 59 recorded actions" [ref=f2e352]
+            - generic "Tue 20:00 — 53 recorded actions" [ref=f2e353]
+            - generic "Tue 21:00 — 55 recorded actions" [ref=f2e354]
+            - generic "Tue 22:00 — 76 recorded actions" [ref=f2e355]
+            - generic "Tue 23:00 — 65 recorded actions" [ref=f2e356]
+            - generic [ref=f2e357]: Wed
+            - generic "Wed 00:00 — 79 recorded actions" [ref=f2e358]
+            - generic "Wed 01:00 — 91 recorded actions" [ref=f2e359]
+            - generic "Wed 02:00 — 125 recorded actions" [ref=f2e360]
+            - generic "Wed 03:00 — 128 recorded actions" [ref=f2e361]
+            - generic "Wed 04:00 — 111 recorded actions" [ref=f2e362]
+            - generic "Wed 05:00 — 69 recorded actions" [ref=f2e363]
+            - generic "Wed 06:00 — 27 recorded actions" [ref=f2e364]
+            - generic "Wed 07:00 — 20 recorded actions" [ref=f2e365]
+            - generic "Wed 08:00 — 7 recorded actions" [ref=f2e366]
+            - generic "Wed 09:00 — 11 recorded actions" [ref=f2e367]
+            - generic "Wed 10:00 — 12 recorded actions" [ref=f2e368]
+            - generic "Wed 11:00 — 29 recorded actions" [ref=f2e369]
+            - generic "Wed 12:00 — 39 recorded actions" [ref=f2e370]
+            - generic "Wed 13:00 — 47 recorded actions" [ref=f2e371]
+            - generic "Wed 14:00 — 41 recorded actions" [ref=f2e372]
+            - generic "Wed 15:00 — 43 recorded actions" [ref=f2e373]
+            - generic "Wed 16:00 — 39 recorded actions" [ref=f2e374]
+            - generic "Wed 17:00 — 45 recorded actions" [ref=f2e375]
+            - generic "Wed 18:00 — 37 recorded actions" [ref=f2e376]
+            - generic "Wed 19:00 — 38 recorded actions" [ref=f2e377]
+            - generic "Wed 20:00 — 53 recorded actions" [ref=f2e378]
+            - generic "Wed 21:00 — 57 recorded actions" [ref=f2e379]
+            - generic "Wed 22:00 — 59 recorded actions" [ref=f2e380]
+            - generic "Wed 23:00 — 90 recorded actions" [ref=f2e381]
+            - generic [ref=f2e382]: Thu
+            - generic "Thu 00:00 — 76 recorded actions" [ref=f2e383]
+            - generic "Thu 01:00 — 84 recorded actions" [ref=f2e384]
+            - generic "Thu 02:00 — 107 recorded actions" [ref=f2e385]
+            - generic "Thu 03:00 — 108 recorded actions" [ref=f2e386]
+            - generic "Thu 04:00 — 107 recorded actions" [ref=f2e387]
+            - generic "Thu 05:00 — 70 recorded actions" [ref=f2e388]
+            - generic "Thu 06:00 — 31 recorded actions" [ref=f2e389]
+            - generic "Thu 07:00 — 18 recorded actions" [ref=f2e390]
+            - generic "Thu 08:00 — 21 recorded actions" [ref=f2e391]
+            - generic "Thu 09:00 — 15 recorded actions" [ref=f2e392]
+            - generic "Thu 10:00 — 8 recorded actions" [ref=f2e393]
+            - generic "Thu 11:00 — 34 recorded actions" [ref=f2e394]
+            - generic "Thu 12:00 — 40 recorded actions" [ref=f2e395]
+            - generic "Thu 13:00 — 34 recorded actions" [ref=f2e396]
+            - generic "Thu 14:00 — 53 recorded actions" [ref=f2e397]
+            - generic "Thu 15:00 — 49 recorded actions" [ref=f2e398]
+            - generic "Thu 16:00 — 43 recorded actions" [ref=f2e399]
+            - generic "Thu 17:00 — 41 recorded actions" [ref=f2e400]
+            - generic "Thu 18:00 — 61 recorded actions" [ref=f2e401]
+            - generic "Thu 19:00 — 50 recorded actions" [ref=f2e402]
+            - generic "Thu 20:00 — 41 recorded actions" [ref=f2e403]
+            - generic "Thu 21:00 — 60 recorded actions" [ref=f2e404]
+            - generic "Thu 22:00 — 55 recorded actions" [ref=f2e405]
+            - generic "Thu 23:00 — 78 recorded actions" [ref=f2e406]
+            - generic [ref=f2e407]: Fri
+            - generic "Fri 00:00 — 78 recorded actions" [ref=f2e408]
+            - generic "Fri 01:00 — 101 recorded actions" [ref=f2e409]
+            - generic "Fri 02:00 — 135 recorded actions" [ref=f2e410]
+            - generic "Fri 03:00 — 110 recorded actions" [ref=f2e411]
+            - generic "Fri 04:00 — 111 recorded actions" [ref=f2e412]
+            - generic "Fri 05:00 — 72 recorded actions" [ref=f2e413]
+            - generic "Fri 06:00 — 42 recorded actions" [ref=f2e414]
+            - generic "Fri 07:00 — 16 recorded actions" [ref=f2e415]
+            - generic "Fri 08:00 — 12 recorded actions" [ref=f2e416]
+            - generic "Fri 09:00 — 11 recorded actions" [ref=f2e417]
+            - generic "Fri 10:00 — 12 recorded actions" [ref=f2e418]
+            - generic "Fri 11:00 — 18 recorded actions" [ref=f2e419]
+            - generic "Fri 12:00 — 35 recorded actions" [ref=f2e420]
+            - generic "Fri 13:00 — 45 recorded actions" [ref=f2e421]
+            - generic "Fri 14:00 — 45 recorded actions" [ref=f2e422]
+            - generic "Fri 15:00 — 44 recorded actions" [ref=f2e423]
+            - generic "Fri 16:00 — 39 recorded actions" [ref=f2e424]
+            - generic "Fri 17:00 — 42 recorded actions" [ref=f2e425]
+            - generic "Fri 18:00 — 35 recorded actions" [ref=f2e426]
+            - generic "Fri 19:00 — 46 recorded actions" [ref=f2e427]
+            - generic "Fri 20:00 — 49 recorded actions" [ref=f2e428]
+            - generic "Fri 21:00 — 56 recorded actions" [ref=f2e429]
+            - generic "Fri 22:00 — 55 recorded actions" [ref=f2e430]
+            - generic "Fri 23:00 — 53 recorded actions" [ref=f2e431]
+            - generic [ref=f2e432]: Sat
+            - generic "Sat 00:00 — 82 recorded actions" [ref=f2e433]
+            - generic "Sat 01:00 — 65 recorded actions" [ref=f2e434]
+            - generic "Sat 02:00 — 105 recorded actions" [ref=f2e435]
+            - generic "Sat 03:00 — 101 recorded actions" [ref=f2e436]
+            - generic "Sat 04:00 — 114 recorded actions" [ref=f2e437]
+            - generic "Sat 05:00 — 65 recorded actions" [ref=f2e438]
+            - generic "Sat 06:00 — 26 recorded actions" [ref=f2e439]
+            - generic "Sat 07:00 — 13 recorded actions" [ref=f2e440]
+            - generic "Sat 08:00 — 14 recorded actions" [ref=f2e441]
+            - generic "Sat 09:00 — 12 recorded actions" [ref=f2e442]
+            - generic "Sat 10:00 — 8 recorded actions" [ref=f2e443]
+            - generic "Sat 11:00 — 24 recorded actions" [ref=f2e444]
+            - generic "Sat 12:00 — 40 recorded actions" [ref=f2e445]
+            - generic "Sat 13:00 — 53 recorded actions" [ref=f2e446]
+            - generic "Sat 14:00 — 51 recorded actions" [ref=f2e447]
+            - generic "Sat 15:00 — 40 recorded actions" [ref=f2e448]
+            - generic "Sat 16:00 — 60 recorded actions" [ref=f2e449]
+            - generic "Sat 17:00 — 46 recorded actions" [ref=f2e450]
+            - generic "Sat 18:00 — 59 recorded actions" [ref=f2e451]
+            - generic "Sat 19:00 — 36 recorded actions" [ref=f2e452]
+            - generic "Sat 20:00 — 42 recorded actions" [ref=f2e453]
+            - generic "Sat 21:00 — 70 recorded actions" [ref=f2e454]
+            - generic "Sat 22:00 — 64 recorded actions" [ref=f2e455]
+            - generic "Sat 23:00 — 65 recorded actions" [ref=f2e456]
+      - generic [ref=f2e457]:
+        - generic [ref=f2e458]:
+          - heading "Top creators" [level=2] [ref=f2e460]
+          - generic [ref=f2e461]:
+            - generic [ref=f2e462]:
+              - generic "theslowloaf" [ref=f2e463]
+              - generic [ref=f2e465]: "622"
+            - generic [ref=f2e466]:
+              - generic "bakewithasha" [ref=f2e467]
+              - generic [ref=f2e469]: "568"
+            - generic [ref=f2e470]:
+              - generic "rupikaur" [ref=f2e471]
+              - generic [ref=f2e473]: "559"
+            - generic [ref=f2e474]:
+              - generic "zerodha.varsity" [ref=f2e475]
+              - generic [ref=f2e477]: "550"
+            - generic [ref=f2e478]:
+              - generic "moneymind" [ref=f2e479]
+              - generic [ref=f2e481]: "216"
+            - generic [ref=f2e482]:
+              - generic "investing.simplified" [ref=f2e483]
+              - generic [ref=f2e485]: "212"
+        - generic [ref=f2e486]:
+          - heading "Interests from links" [level=2] [ref=f2e488]
+          - generic [ref=f2e489]:
+            - generic [ref=f2e490]:
+              - generic "Technology" [ref=f2e491]
+              - generic [ref=f2e493]: "31"
+            - generic [ref=f2e494]:
+              - generic "Fitness & health" [ref=f2e495]
+              - generic [ref=f2e497]: "27"
+            - generic [ref=f2e498]:
+              - generic "Travel" [ref=f2e499]
+              - generic [ref=f2e501]: "24"
+            - generic [ref=f2e502]:
+              - generic "News" [ref=f2e503]
+              - generic [ref=f2e505]: "23"
+            - generic [ref=f2e506]:
+              - generic "Design & art" [ref=f2e507]
+              - generic [ref=f2e509]: "23"
+            - generic [ref=f2e510]:
+              - generic "Finance" [ref=f2e511]
+              - generic [ref=f2e513]: "23"
+        - generic [ref=f2e514]:
+          - heading "Meta's view of you" [level=2] [ref=f2e516]
+          - generic [ref=f2e517]:
+            - generic [ref=f2e518]: Unexplained labels
+            - generic [ref=f2e519]: "5"
+            - generic [ref=f2e520]: out of 7 interest labels
+          - generic [ref=f2e521]:
+            - text: Labels Meta assigned that no search, link or caption in your export supports.
+            - button "Open the mirror" [ref=f2e522] [cursor=pointer]
+      - generic [ref=f2e523]:
+        - generic [ref=f2e524]: BackScroll · AGPL-3.0 · Not affiliated with Instagram or Meta.
+        - generic [ref=f2e525]: Imported Nov 30, 2026 · 40 files read

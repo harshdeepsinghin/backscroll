@@ -33,6 +33,39 @@ importers:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.7)
 
+  apps/web:
+    dependencies:
+      '@backscroll/adapters-ig':
+        specifier: workspace:*
+        version: link:../../packages/adapters-ig
+      '@backscroll/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
+      '@backscroll/discover':
+        specifier: workspace:*
+        version: link:../../packages/discover
+      '@backscroll/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
+      '@backscroll/ingest':
+        specifier: workspace:*
+        version: link:../../packages/ingest
+      '@backscroll/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
+      '@backscroll/semantic':
+        specifier: workspace:*
+        version: link:../../packages/semantic
+      '@zip.js/zip.js':
+        specifier: ^2.7.54
+        version: 2.25.1
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.1(react@19.3.1)
+
   packages/adapters-ig:
     dependencies:
       '@backscroll/ingest':
@@ -44,6 +77,12 @@ importers:
       '@backscroll/sdk':
         specifier: workspace:*
         version: link:../sdk
+
+  packages/ai:
+    dependencies:
+      '@backscroll/engine':
+        specifier: workspace:*
+        version: link:../engine
 
   packages/discover:
     dependencies:
@@ -836,14 +875,26 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
+    peerDependencies:
+      react: ^19.3.1
+
   react-refresh@0.17.0:
     resolution: {integrity: sha512-z6F7K9bV85EfseRCp2bzrpyQ0Gkw1uLoCel9XBVWPg/TjRj94SkJzUTGfOa4bs7iJvBWtQG0Wq7wnI0syw3EBQ==}
+    engines: {node: '>=0.10.0'}
+
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   rollup@4.69.1:
     resolution: {integrity: sha512-vWe2JWir6FmmYA78Af6xZABpkYGvuKcgy6gZuOxa7PXNayPQ/lJqkqUgeiZelX8q2Djgu5XKP0qk77y0WXn2JQ==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
+
+  scheduler@0.28.0:
+    resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
@@ -1609,7 +1660,14 @@ snapshots:
 
   prettier@3.10.1: {}
 
+  react-dom@19.3.1(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      scheduler: 0.28.0
+
   react-refresh@0.17.0: {}
+
+  react@19.3.1: {}
 
   rollup@4.69.1:
     dependencies:
@@ -1642,6 +1700,8 @@ snapshots:
       '@rollup/rollup-win32-x64-gnu': 4.69.1
       '@rollup/rollup-win32-x64-msvc': 4.69.1
       fsevents: 2.3.3
+
+  scheduler@0.28.0: {}
 
   semver@6.3.2: {}
 

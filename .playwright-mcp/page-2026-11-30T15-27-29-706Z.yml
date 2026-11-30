@@ -1,0 +1,251 @@
+- generic [ref=f7e31]:
+  - navigation "Sections" [ref=f7e32]:
+    - generic [ref=f7e33]:
+      - generic [ref=f7e34]:
+        - text: Back
+        - emphasis [ref=f7e35]: Scroll
+      - generic [ref=f7e36]: Your export, understood
+    - generic [ref=f7e37]:
+      - generic [ref=f7e38]: Your archive
+      - button "Overview" [ref=f7e39] [cursor=pointer]
+      - button "Coverage & data" [ref=f7e41] [cursor=pointer]
+    - generic [ref=f7e43]:
+      - generic [ref=f7e44]: Patterns
+      - button "Attention" [ref=f7e45] [cursor=pointer]
+      - button "Relationships" [ref=f7e47] [cursor=pointer]
+      - button "Interests" [ref=f7e49] [cursor=pointer]
+      - button "Rhythm" [ref=f7e51] [cursor=pointer]
+      - button "Language" [ref=f7e53] [cursor=pointer]
+      - button "Creation" [ref=f7e55] [cursor=pointer]
+    - generic [ref=f7e57]:
+      - generic [ref=f7e58]: The algorithm
+      - button "The mirror" [ref=f7e59] [cursor=pointer]
+      - button "Ads & tracking" [ref=f7e61] [cursor=pointer]
+    - generic [ref=f7e63]:
+      - generic [ref=f7e64]: Findings
+      - button "Findings 12" [active] [ref=f7e65] [cursor=pointer]:
+        - generic [ref=f7e66]: Findings
+        - generic [ref=f7e67]: "12"
+    - generic [ref=f7e68]:
+      - generic [ref=f7e69]: Preferences
+      - button "Settings" [ref=f7e70] [cursor=pointer]
+    - generic [ref=f7e71]:
+      - strong [ref=f7e72]: Nothing leaves this tab.
+      - text: No network calls, no analytics, no account. AGPL-3.0. Not affiliated with Instagram or Meta.
+  - generic [ref=f7e73]:
+    - generic [ref=f7e74]:
+      - generic [ref=f7e75]:
+        - generic [ref=f7e76]: ● On this device only
+        - generic [ref=f7e77]: sample-export.zip
+        - generic [ref=f7e78]: Sep 13, 2020 → Nov 20, 2026
+      - button "New import" [ref=f7e80] [cursor=pointer]
+    - main [ref=f7e81]:
+      - generic [ref=f7e538]:
+        - generic [ref=f7e539]:
+          - generic [ref=f7e540]: Findings
+          - heading "Findings" [level=1] [ref=f7e541]
+        - generic [ref=f7e542]: Claims generated from your archive, tested where possible, and kept only when the data supports them.
+      - generic [ref=f7e543]:
+        - generic [ref=f7e545]:
+          - generic [ref=f7e546]: Shown
+          - generic [ref=f7e547]: "12"
+          - generic [ref=f7e548]: after evidence thresholds
+        - generic [ref=f7e550]:
+          - generic [ref=f7e551]: Tests run
+          - generic [ref=f7e552]: "1"
+          - generic [ref=f7e553]: statistical candidates
+        - generic [ref=f7e555]:
+          - generic [ref=f7e556]: Dropped
+          - generic [ref=f7e557]: "1"
+          - generic [ref=f7e558]: failed FDR or minimum sample
+        - generic [ref=f7e560]:
+          - generic [ref=f7e561]: Minimum n
+          - generic [ref=f7e562]: "8"
+          - generic [ref=f7e563]: for a statistical claim
+      - generic [ref=f7e564]:
+        - generic [ref=f7e565]:
+          - button "All tiers" [pressed] [ref=f7e566] [cursor=pointer]
+          - button "fact" [ref=f7e567] [cursor=pointer]
+          - button "pattern" [ref=f7e568] [cursor=pointer]
+          - button "inference" [ref=f7e569] [cursor=pointer]
+        - generic [ref=f7e570]:
+          - button "All sections" [pressed] [ref=f7e571] [cursor=pointer]
+          - button "attention" [ref=f7e572] [cursor=pointer]
+          - button "relationships" [ref=f7e573] [cursor=pointer]
+          - button "interests" [ref=f7e574] [cursor=pointer]
+          - button "mirror" [ref=f7e575] [cursor=pointer]
+          - button "ads" [ref=f7e576] [cursor=pointer]
+          - button "rhythm" [ref=f7e577] [cursor=pointer]
+          - button "language" [ref=f7e578] [cursor=pointer]
+          - button "creation" [ref=f7e579] [cursor=pointer]
+          - button "coverage" [ref=f7e580] [cursor=pointer]
+      - generic [ref=f7e581]:
+        - article [ref=f7e582]:
+          - generic [ref=f7e583]:
+            - generic [ref=f7e584]: Pattern
+            - generic [ref=f7e585]: attention
+          - heading "83% of your recorded attention goes to 10 accounts" [level=3] [ref=f7e586]
+          - paragraph [ref=f7e587]: "Across 5,749 recorded signals from 20 accounts, the ten highest-weighted creators account for 83%. The largest are theslowloaf, bakewithasha, rupikaur. Weights: like 1, save 2, comment 3, view 0.5."
+          - generic [ref=f7e588]:
+            - generic [ref=f7e589]: n = 5,749
+            - generic [ref=f7e590]: effect 0.8
+          - generic [ref=f7e591]:
+            - button "Show evidence" [ref=f7e592] [cursor=pointer]
+            - button "Accurate" [ref=f7e593] [cursor=pointer]
+            - button "Wrong" [ref=f7e594] [cursor=pointer]
+            - button "Add context" [ref=f7e595] [cursor=pointer]
+        - article [ref=f7e596]:
+          - generic [ref=f7e597]:
+            - generic [ref=f7e598]: Fact
+            - generic [ref=f7e599]: ads
+          - heading "936 ad impressions recorded across 15 advertisers" [level=3] [ref=f7e600]
+          - paragraph [ref=f7e601]: 912 viewed, 24 clicked. At 1.1 recorded ads per active day. Ad logs are incomplete, so treat this as a floor.
+          - generic [ref=f7e602]: n = 936
+          - generic [ref=f7e604]:
+            - button "Show evidence" [ref=f7e605] [cursor=pointer]
+            - button "Accurate" [ref=f7e606] [cursor=pointer]
+            - button "Wrong" [ref=f7e607] [cursor=pointer]
+            - button "Add context" [ref=f7e608] [cursor=pointer]
+        - article [ref=f7e609]:
+          - generic [ref=f7e610]:
+            - generic [ref=f7e611]: Fact
+            - generic [ref=f7e612]: relationships
+          - heading "Your messages average 20 characters, with a question in 31%" [level=3] [ref=f7e613]
+          - paragraph [ref=f7e614]: "Across 751 messages you sent: 4.3 words on average, 0.00 emoji per message, 0% capitals, and a vocabulary ratio of 0.03 distinct words per word."
+          - generic [ref=f7e615]: n = 751
+          - generic [ref=f7e617]:
+            - button "Show evidence" [ref=f7e618] [cursor=pointer]
+            - button "Accurate" [ref=f7e619] [cursor=pointer]
+            - button "Wrong" [ref=f7e620] [cursor=pointer]
+            - button "Add context" [ref=f7e621] [cursor=pointer]
+        - article [ref=f7e622]:
+          - generic [ref=f7e623]:
+            - generic [ref=f7e624]: Fact
+            - generic [ref=f7e625]: relationships
+          - heading "Your median reply time is 2 minutes" [level=3] [ref=f7e626]
+          - paragraph [ref=f7e627]: "Half of your replies land within 2 minutes of the other person's message, counting only switches within seven days. under 5 min: 921 · 5–30 min: 190 · 30 min – 2 h: 1 · 2 – 12 h: 2 · 12 h – 7 d: 0."
+          - generic [ref=f7e628]: n = 725
+          - generic [ref=f7e630]:
+            - button "Show evidence" [ref=f7e631] [cursor=pointer]
+            - button "Accurate" [ref=f7e632] [cursor=pointer]
+            - button "Wrong" [ref=f7e633] [cursor=pointer]
+            - button "Add context" [ref=f7e634] [cursor=pointer]
+        - article [ref=f7e635]:
+          - generic [ref=f7e636]:
+            - generic [ref=f7e637]: Pattern
+            - generic [ref=f7e638]: rhythm
+          - heading "15% of your recorded activity happens between midnight and 6am" [level=3] [ref=f7e639]
+          - paragraph [ref=f7e640]: Out of 8,960 timestamped actions, 15% fall in the small hours. Peak hour is 21:00, peak day is Tuesday.
+          - generic [ref=f7e641]:
+            - generic [ref=f7e642]: n = 8,960
+            - generic [ref=f7e643]: effect 0.2
+          - generic [ref=f7e644]:
+            - button "Show evidence" [ref=f7e645] [cursor=pointer]
+            - button "Accurate" [ref=f7e646] [cursor=pointer]
+            - button "Wrong" [ref=f7e647] [cursor=pointer]
+            - button "Add context" [ref=f7e648] [cursor=pointer]
+        - article [ref=f7e649]:
+          - generic [ref=f7e650]:
+            - generic [ref=f7e651]: Pattern
+            - generic [ref=f7e652]: relationships
+          - heading "20% of your messages follow your own previous message" [level=3] [ref=f7e653]
+          - paragraph [ref=f7e654]: Of 751 messages you sent, 20% came directly after another message from you, without a reply in between.
+          - generic [ref=f7e655]:
+            - generic [ref=f7e656]: n = 751
+            - generic [ref=f7e657]: effect 0.2
+          - generic [ref=f7e658]:
+            - button "Show evidence" [ref=f7e659] [cursor=pointer]
+            - button "Accurate" [ref=f7e660] [cursor=pointer]
+            - button "Wrong" [ref=f7e661] [cursor=pointer]
+            - button "Add context" [ref=f7e662] [cursor=pointer]
+        - article [ref=f7e663]:
+          - generic [ref=f7e664]:
+            - generic [ref=f7e665]: Fact
+            - generic [ref=f7e666]: ads
+          - heading "5 advertisers matched you through a contact list or identifier" [level=3] [ref=f7e667]
+          - paragraph [ref=f7e668]: Cred, Lenskart, MakeMyTrip, Nykaa, Zomato. These are advertisers that told Meta they already had some way to reach you.
+          - generic [ref=f7e669]: n = 5
+          - generic [ref=f7e671]:
+            - button "Show evidence" [ref=f7e672] [cursor=pointer]
+            - button "Accurate" [ref=f7e673] [cursor=pointer]
+            - button "Wrong" [ref=f7e674] [cursor=pointer]
+            - button "Add context" [ref=f7e675] [cursor=pointer]
+        - article [ref=f7e676]:
+          - generic [ref=f7e677]:
+            - generic [ref=f7e678]: Fact
+            - generic [ref=f7e679]: ads
+          - heading "4 apps and websites sent your activity to Meta" [level=3] [ref=f7e680]
+          - paragraph [ref=f7e681]: Shopify, Zomato, Nykaa, MakeMyTrip. This is activity that happened outside Instagram but was still reported.
+          - generic [ref=f7e682]: n = 4
+          - generic [ref=f7e684]:
+            - button "Show evidence" [ref=f7e685] [cursor=pointer]
+            - button "Accurate" [ref=f7e686] [cursor=pointer]
+            - button "Wrong" [ref=f7e687] [cursor=pointer]
+            - button "Add context" [ref=f7e688] [cursor=pointer]
+        - article [ref=f7e689]:
+          - generic [ref=f7e690]:
+            - generic [ref=f7e691]: Fact
+            - generic [ref=f7e692]: mirror
+          - heading "2 of Meta's 7 interest labels have no supporting activity in your export" [level=3] [ref=f7e693]
+          - paragraph [ref=f7e694]: "Meta says it knows these about you, but no search, link, caption, comment or message in the export mentions them: Crypto trading, Luxury watches. Meta may have learned them elsewhere; they are unexplained here, not necessarily wrong."
+          - generic [ref=f7e695]:
+            - generic [ref=f7e696]: n = 7
+            - generic [ref=f7e697]: effect 0.3
+            - generic [ref=f7e698]: Supported 5.0 → Unexplained 2.0
+          - generic [ref=f7e699]:
+            - button "Show evidence" [ref=f7e700] [cursor=pointer]
+            - button "Accurate" [ref=f7e701] [cursor=pointer]
+            - button "Wrong" [ref=f7e702] [cursor=pointer]
+            - button "Add context" [ref=f7e703] [cursor=pointer]
+        - article [ref=f7e704]:
+          - generic [ref=f7e705]:
+            - generic [ref=f7e706]: Pattern
+            - generic [ref=f7e707]: interests
+          - heading "Your link history is led by Technology" [level=3] [ref=f7e708]
+          - paragraph [ref=f7e709]: 239 link opens across 20 domains. Technology 13%, Fitness & health 11%, Travel 10%, News 10%, Design & art 10%. Categories come from a local domain list; nothing is fetched.
+          - generic [ref=f7e710]:
+            - generic [ref=f7e711]: n = 239
+            - generic [ref=f7e712]: effect 0.1
+          - generic [ref=f7e713]:
+            - button "Show evidence" [ref=f7e714] [cursor=pointer]
+            - button "Accurate" [ref=f7e715] [cursor=pointer]
+            - button "Wrong" [ref=f7e716] [cursor=pointer]
+            - button "Add context" [ref=f7e717] [cursor=pointer]
+        - article [ref=f7e718]:
+          - generic [ref=f7e719]:
+            - generic [ref=f7e720]: Pattern
+            - generic [ref=f7e721]: creation
+          - heading "You open 31 Technology links but never post about the category" [level=3] [ref=f7e722]
+          - paragraph [ref=f7e723]: Link history contains 31 opens categorised as Technology; none of your 33 posts mention words from that category. Consumption and creation measure different things, and here they diverge.
+          - generic [ref=f7e724]:
+            - generic [ref=f7e725]: n = 33
+            - generic [ref=f7e726]: effect 0.1
+            - generic [ref=f7e727]: Link opens 31 → Posts 0.0
+          - generic [ref=f7e728]:
+            - button "Show evidence" [ref=f7e729] [cursor=pointer]
+            - button "Accurate" [ref=f7e730] [cursor=pointer]
+            - button "Wrong" [ref=f7e731] [cursor=pointer]
+            - button "Add context" [ref=f7e732] [cursor=pointer]
+        - article [ref=f7e733]:
+          - generic [ref=f7e734]:
+            - generic [ref=f7e735]: Inference
+            - generic [ref=f7e736]: mirror
+          - heading "Your own signals and Meta's labels overlap by 3%" [level=3] [ref=f7e737]
+          - paragraph [ref=f7e738]: "Token overlap between Meta's label vocabulary and the topics inferred from your searches, links and writing. Meta-only labels: Crypto trading, Luxury watches. Yours-only topics: sourdough, funds, design, Technology."
+          - generic [ref=f7e739]:
+            - generic [ref=f7e740]: n = 7
+            - generic [ref=f7e741]: effect 0.0
+          - generic [ref=f7e742]:
+            - button "Show evidence" [ref=f7e743] [cursor=pointer]
+            - button "Accurate" [ref=f7e744] [cursor=pointer]
+            - button "Wrong" [ref=f7e745] [cursor=pointer]
+            - button "Add context" [ref=f7e746] [cursor=pointer]
+      - generic [ref=f7e747]:
+        - generic [ref=f7e748]:
+          - heading "Ask this archive" [level=2] [ref=f7e749]
+          - generic [ref=f7e750]: narration is off
+        - paragraph [ref=f7e751]: Findings are explained with local templates. To ask questions in your own words, enable the on-device model or a local Ollama server in Settings. Either way, only aggregate statistics are shared with the model — never message text.
+      - generic [ref=f7e752]: Findings are generated locally, tested with Benjamini–Hochberg control, and each one carries the records it rests on. Marking one wrong changes its ranking next time; nothing is uploaded.
+      - generic [ref=f7e535]:
+        - generic [ref=f7e536]: BackScroll · AGPL-3.0 · Not affiliated with Instagram or Meta.
+        - generic [ref=f7e537]: Imported Nov 30, 2026 · 40 files read

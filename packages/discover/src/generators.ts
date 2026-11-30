@@ -103,6 +103,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Signal counts per creator, weighted by the configured attention model.",
         datasets: ["likes", "saves", "comments", "viewed_posts", "watched_videos", "story_likes", "searches"],
+        kinds: ["like_post", "save_post", "comment", "view_post", "watch_video", "story_like", "story_reaction", "search_profile"],
         sql: "SELECT target_label, COUNT(*) AS signals FROM events WHERE target_label IS NOT NULL AND kind IN ('like_post','save_post','comment','view_post','watch_video','story_like','story_reaction','search_profile') GROUP BY target_label ORDER BY signals DESC LIMIT 20",
       },
       caveats: ["Views and watches are recorded for a limited window, so the total is a floor."],
@@ -149,6 +150,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Accounts you follow that never appear as an interaction target.",
         datasets: ["following", "likes", "saves", "comments", "messages"],
+        kinds: ["follow", "like_post", "save_post", "comment", "message_sent", "message_received", "story_like", "story_reaction"],
         sql: "SELECT DISTINCT target_label FROM events WHERE kind = 'follow' AND direction = 'out' EXCEPT SELECT DISTINCT target_label FROM events WHERE target_label IS NOT NULL AND kind IN ('like_post','save_post','comment','message_sent','message_received','story_like','story_reaction')",
       },
       caveats: ["Interactions through views are under-recorded, so some of these may still be consumed."],
@@ -177,6 +179,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "First message of each conversation, and who sent it.",
         datasets: ["messages"],
+        kinds: ["message_sent", "message_received"],
         sql: "SELECT thread_id, is_self, ts_utc FROM events WHERE kind IN ('message_sent','message_received') ORDER BY thread_id, ts_utc",
       },
       caveats: ["The gap threshold is a convention, not a fact about the conversation."],
@@ -190,7 +193,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       tier: "fact",
       section: "relationships",
       title: `Your messages average ${Math.round(s.averageChars ?? 0)} characters, with a question in ${pct(s.questionRate)}`,
-      body: `Across ${s.messages.toLocaleString()} messages you sent: ${ratio(s.averageWords)} words on average, ${(s.emojiPerMessage ?? 0).toFixed(2)} emoji per message, ${pct(s.capsRate)} capitals, and a vocabulary ratio of ${(s.typeTokenRatio ?? 0).toFixed(2)} distinct words per word.`,
+      body: `Across ${s.messages.toLocaleString()} messages you sent: ${ratio(s.averageWords)} words on average, ${(s.emojiPerMessage ?? 0).toFixed(2)} emoji per message, ${pct(s.capsRate)} capitals, and a type-token ratio of ${(s.typeTokenRatio ?? 0).toFixed(2)}.`,
       effect_size: null,
       n: s.messages,
       window_a: null,
@@ -199,6 +202,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Style features computed from your sent messages only.",
         datasets: ["messages"],
+        kinds: ["message_sent", "message_received"],
         sql: "SELECT text FROM messages WHERE is_self = TRUE AND text IS NOT NULL",
       },
     });
@@ -220,6 +224,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Gaps between a received message and your next message in the same thread.",
         datasets: ["messages"],
+        kinds: ["message_sent", "message_received"],
         sql: "SELECT thread_id, ts_utc, is_self FROM events WHERE kind IN ('message_sent','message_received') ORDER BY thread_id, ts_utc",
       },
       caveats: ["Latency measures the export's timestamps, not how quickly you read a message."],
@@ -241,6 +246,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Consecutive messages from you in the same thread.",
         datasets: ["messages"],
+        kinds: ["message_sent", "message_received"],
         sql: "SELECT thread_id, is_self, ts_utc FROM events WHERE kind IN ('message_sent','message_received') ORDER BY thread_id, ts_utc",
       },
     });
@@ -249,10 +255,8 @@ export function generateFindings(ctx: GenContext): Draft[] {
   // Conversation change per thread
   for (const thread of analysis.messages.topThreads.slice(0, 6)) {
     if (thread.messages < Math.max(30, ctx.analysis.messages.initiations)) continue;
-    const counts = months.map((m) => {
-      const row = thread.monthly.find((x) => x.month === m);
-      return (row?.sent ?? 0) + (row?.received ?? 0);
-    });
+    const threadMonths = thread.monthly.map((row) => row.month);
+    const counts = thread.monthly.map((row) => row.sent + row.received);
     const points = changepoints(counts, { minSize: 3 });
     const point = points[0];
     if (!point) continue;
@@ -266,7 +270,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
     if (beforeMean < 2) continue;
     const change = (afterMean - beforeMean) / beforeMean;
     if (Math.abs(change) < 0.3) continue;
-    const month = months[point.index] ?? months[months.length - 1] ?? "";
+    const month = threadMonths[point.index] ?? threadMonths[threadMonths.length - 1] ?? "";
     out.push({
       generator: "messages.changepoint",
       tier: "pattern",
@@ -281,6 +285,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Monthly message counts for this conversation.",
         datasets: ["messages"],
+        kinds: ["message_sent", "message_received"],
         sql: `SELECT strftime(ts_utc, '%Y-%m') AS month, COUNT(*) FROM events WHERE target_label = '${escapeSql(thread.title)}' AND kind IN ('message_sent','message_received') GROUP BY month ORDER BY month`,
       },
       caveats: [
@@ -312,6 +317,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Searches containing this term, grouped by half of the export window.",
         datasets: ["searches"],
+        kinds: ["search_keyword"],
         sql: `SELECT ts_utc, text FROM events WHERE kind = 'search_keyword' AND lower(text) LIKE '%${escapeSql(test.term)}%' ORDER BY ts_utc`,
       },
       caveats: ["Search history is limited to Meta's retention window, so the earlier half may be incomplete."],
@@ -334,6 +340,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Link history grouped by half of the export window.",
         datasets: ["link_history"],
+        kinds: ["link_open"],
         sql: `SELECT ts_utc, url FROM events WHERE kind = 'link_open' AND url LIKE '%${escapeSql(test.term)}%' ORDER BY ts_utc`,
       },
     });
@@ -355,6 +362,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Link opens by domain and category.",
         datasets: ["link_history"],
+        kinds: ["link_open"],
         sql: "SELECT url, COUNT(*) FROM events WHERE kind = 'link_open' GROUP BY url ORDER BY 2 DESC LIMIT 100",
       },
     });
@@ -378,6 +386,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
         evidence: {
           summary: "Meta's labels with the tokens that were (or were not) found in your own text.",
           datasets: ["ai_interest_categories", "recommended_topics", "ad_preferences"],
+          labelSources: ["meta_ai_interest", "meta_topic", "meta_see_less", "meta_ad_pref"],
           sql: "SELECT source, label FROM labels WHERE source LIKE 'meta_%' ORDER BY label",
         },
         caveats: ["A label can be true without appearing in your text; this measures explainability, not accuracy."],
@@ -400,6 +409,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Label token sets on both sides.",
         datasets: ["ai_interest_categories", "searches", "link_history"],
+        labelSources: ["meta_ai_interest", "meta_topic", "meta_see_less", "meta_ad_pref"],
         sql: "SELECT source, label FROM labels WHERE source LIKE 'meta_%'",
       },
       caveats: ["Jaccard overlap on tokens is a coarse measure of alignment, not a measure of accuracy."],
@@ -486,6 +496,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Hour-of-day distribution per activity kind.",
         datasets: ["searches", "messages"],
+        kinds: ["search_keyword", "search_profile", "search_hashtag", "message_sent", "message_received"],
         sql: "SELECT kind, ts_utc FROM events WHERE kind LIKE 'search_%' OR kind LIKE 'message_%'",
       },
       caveats: ["Timestamps are UTC in the store and shifted by your chosen timezone; the shift is not affected but the clock times are."],
@@ -541,6 +552,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
         evidence: {
           summary: "Message language per month.",
           datasets: ["messages"],
+          kinds: ["message_sent", "message_received"],
           sql: "SELECT strftime(ts_utc, '%Y-%m') AS month, lang, COUNT(*) FROM messages GROUP BY 1, 2 ORDER BY 1",
         },
       });
@@ -564,6 +576,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
       evidence: {
         summary: "Category counts from link history and post captions.",
         datasets: ["link_history", "posts"],
+        kinds: ["link_open", "post", "story_post"],
         sql: "SELECT url FROM events WHERE kind = 'link_open'",
       },
       caveats: ["Captions rarely name a category directly, so creation counts are conservative."],
@@ -591,6 +604,7 @@ export function generateFindings(ctx: GenContext): Draft[] {
         evidence: {
           summary: "Posts per month.",
           datasets: ["posts"],
+          kinds: ["post"],
           sql: "SELECT strftime(ts_utc, '%Y-%m') AS month, COUNT(*) FROM events WHERE kind = 'post' GROUP BY 1 ORDER BY 1",
         },
         caveats: ["Archived and deleted posts are counted separately and are not in this series."],
@@ -645,11 +659,15 @@ interface TermShift {
 }
 
 function emergingTerms(data: ImportResult, months: string[], kind: string, terms: string[]): TermShift[] {
-  if (months.length < 4) return [];
-  const half = Math.ceil(months.length / 2);
-  const early = new Set(months.slice(0, half));
-  const late = new Set(months.slice(half));
   const events = data.events.filter((e) => e.kind === kind && e.text && e.ts_utc);
+  // Split over the months this signal actually covers. Retention windows differ
+  // per dataset, so the global export window would compare empty months to full
+  // ones and manufacture a trend.
+  const signalMonths = [...new Set(events.map((e) => (e.ts_utc as string).slice(0, 7)))].sort();
+  if (signalMonths.length < 4) return [];
+  const half = Math.ceil(signalMonths.length / 2);
+  const early = new Set(signalMonths.slice(0, half));
+  const late = new Set(signalMonths.slice(half));
   let totalEarly = 0;
   let totalLate = 0;
   for (const e of events) {
@@ -657,6 +675,7 @@ function emergingTerms(data: ImportResult, months: string[], kind: string, terms
     if (early.has(month)) totalEarly += 1;
     else if (late.has(month)) totalLate += 1;
   }
+  void months;
   if (totalEarly < 10 || totalLate < 10) return [];
 
   const out: TermShift[] = [];
@@ -681,11 +700,13 @@ function emergingTerms(data: ImportResult, months: string[], kind: string, terms
 }
 
 function emergingDomains(data: ImportResult, months: string[], domains: string[]): TermShift[] {
-  if (months.length < 4) return [];
-  const half = Math.ceil(months.length / 2);
-  const early = new Set(months.slice(0, half));
-  const late = new Set(months.slice(half));
   const links = data.events.filter((e) => e.kind === "link_open" && e.url && e.ts_utc);
+  const signalMonths = [...new Set(links.map((e) => (e.ts_utc as string).slice(0, 7)))].sort();
+  if (signalMonths.length < 4) return [];
+  const half = Math.ceil(signalMonths.length / 2);
+  const early = new Set(signalMonths.slice(0, half));
+  const late = new Set(signalMonths.slice(half));
+  void months;
   let totalEarly = 0;
   let totalLate = 0;
   for (const e of links) {

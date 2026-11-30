@@ -14,7 +14,7 @@ Requires Node 20+ and pnpm 10+.
 
 ## What we need most
 
-1. **Real-world shapes.** Meta changes the export without notice. If a dataset fails to import, use *Settings → Shape report* in the app (it contains paths, keys and types — no values) and open an issue with it.
+1. **Real-world shapes.** Meta changes the export without notice. If a dataset fails to import, use *Coverage & data → Shape report* in the app (it contains paths, keys and types — no values) and open an issue with it.
 2. **New adapters.** One file per dataset under `packages/adapters-ig/src`. Each adapter needs a fixture.
 3. **Translations.** English and Hindi ship first; UI strings live in `apps/web/src/i18n`.
 4. **Language handling.** Hinglish, Tanglish and other code-mixed patterns from real conversation — with consent, and stripped of personal content.

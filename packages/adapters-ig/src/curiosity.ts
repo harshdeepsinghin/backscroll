@@ -46,6 +46,7 @@ function searchAdapter(id: string, kind: EventKind, file: RegExp, title: string,
             dataset: "searches",
             ts: recordTimestampIso(row),
             text: query,
+            target: kind === "search_profile" ? query : null,
           },
           emit,
         );

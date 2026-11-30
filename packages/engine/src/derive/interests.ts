@@ -69,7 +69,9 @@ export function deriveInterests(ctx: DeriveContext): InterestsSummary {
       searchMonthly.set(month, (searchMonthly.get(month) ?? 0) + 1);
     }
     queryCounts.set(key, entry);
-    if (display.includes("?")) questions += 1;
+    if (/\?$/.test(display) || /^(how|what|why|when|where|who|which|kya|kaise|kyun|kab|kahan|kaun)\b/i.test(display)) {
+      questions += 1;
+    }
     for (const token of tokenize(display)) searchTokens.set(token, (searchTokens.get(token) ?? 0) + 1);
   }
 

@@ -32,6 +32,44 @@ export interface MirrorSummary {
  * have learned it elsewhere — but it is *unexplained by your own export*, which
  * is a defensible, evidence-backed statement.
  */
+/**
+ * Small local thesaurus. Token matching alone is unfair to Meta labels that use
+ * a different word for the same idea ("Baking" vs "sourdough"). Expansion is
+ * explicit and inspectable, and never leaves the device.
+ */
+const SYNONYMS: Record<string, string[]> = {
+  baking: ["bake", "baking", "bread", "sourdough", "cake", "recipe", "cook"],
+  cook: ["cook", "cooking", "recipe", "food", "kitchen", "baking"],
+  cooking: ["cook", "cooking", "recipe", "food", "kitchen", "baking"],
+  food: ["food", "recipe", "cook", "eat", "restaurant", "coffee"],
+  finance: ["finance", "financial", "money", "fund", "funds", "invest", "investing", "stock", "stocks", "budget", "tax"],
+  financial: ["finance", "money", "fund", "invest", "stock", "budget"],
+  investing: ["invest", "investing", "fund", "stock", "mutual", "portfolio"],
+  travel: ["travel", "trip", "flight", "hotel", "goa", "trek", "vacation"],
+  photography: ["photography", "photo", "photos", "camera", "frame"],
+  cricket: ["cricket", "match", "ipl"],
+  watches: ["watch", "watches"],
+  luxury: ["luxury", "premium", "designer"],
+  crypto: ["crypto", "bitcoin", "trading", "token"],
+  trading: ["trade", "trading", "stock", "crypto"],
+  home: ["home", "house", "decor", "kitchen"],
+  fitness: ["fitness", "gym", "workout", "run", "running", "yoga", "health"],
+  technology: ["technology", "tech", "code", "software", "app", "ai"],
+  design: ["design", "art", "draw", "sketch", "portfolio"],
+  music: ["music", "song", "songs", "playlist"],
+  film: ["film", "movie", "movies", "series"],
+  books: ["book", "books", "read", "reading"],
+};
+
+function expandTokens(tokens: string[]): string[] {
+  const out = new Set<string>();
+  for (const token of tokens) {
+    out.add(token);
+    for (const synonym of SYNONYMS[token] ?? []) out.add(synonym);
+  }
+  return [...out];
+}
+
 export function deriveMirror(ctx: DeriveContext, interests: InterestsSummary): MirrorSummary {
   const corpus = new Map<string, string[]>();
   const add = (text: string | null, example: string) => {
@@ -67,12 +105,27 @@ export function deriveMirror(ctx: DeriveContext, interests: InterestsSummary): M
   }
 
   const labelTokensAll = new Set<string>();
-  const labels: MetaLabelSupport[] = ctx.data.labels
-    .filter((l) => l.source.startsWith("meta_"))
+  const PRECEDENCE: Record<string, number> = {
+    meta_ai_interest: 0,
+    meta_ad_pref: 1,
+    meta_topic: 2,
+    meta_see_less: 3,
+  };
+  const grouped = new Map<string, { label: string; source: string; ts: string | null }>();
+  for (const label of ctx.data.labels) {
+    if (!label.source.startsWith("meta_")) continue;
+    const key = label.label.trim().toLowerCase();
+    const existing = grouped.get(key);
+    if (!existing || (PRECEDENCE[label.source] ?? 9) < (PRECEDENCE[existing.source] ?? 9)) {
+      grouped.set(key, { label: label.label, source: label.source, ts: label.ts_utc });
+    }
+  }
+
+  const labels: MetaLabelSupport[] = [...grouped.values()]
     .map((l) => {
       const tokens = tokenize(l.label);
       for (const token of tokens) labelTokensAll.add(token);
-      const matched = tokens.filter((t) => corpus.has(t));
+      const matched = expandTokens(tokens).filter((t) => corpus.has(t));
       return {
         label: l.label,
         source: l.source,
@@ -84,8 +137,8 @@ export function deriveMirror(ctx: DeriveContext, interests: InterestsSummary): M
     .sort((a, b) => Number(a.supported) - Number(b.supported) || a.label.localeCompare(b.label));
 
   const inferredTokens = new Set<string>();
-  for (const topic of interests.inferredTopics) {
-    for (const token of tokenize(topic.topic)) inferredTokens.add(token);
+  for (const topic of interests.inferredTopics.slice(0, 16)) {
+    for (const token of expandTokens(tokenize(topic.topic))) inferredTokens.add(token);
     inferredTokens.add(normaliseQuery(topic.topic));
   }
 

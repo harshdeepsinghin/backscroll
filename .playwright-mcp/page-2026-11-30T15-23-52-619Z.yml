@@ -1,0 +1,166 @@
+- generic [ref=f3e31]:
+  - navigation "Sections" [ref=f3e32]:
+    - generic [ref=f3e33]:
+      - generic [ref=f3e34]:
+        - text: Back
+        - emphasis [ref=f3e35]: Scroll
+      - generic [ref=f3e36]: Your export, understood
+    - generic [ref=f3e37]:
+      - generic [ref=f3e38]: Your archive
+      - button "Overview" [ref=f3e39] [cursor=pointer]
+      - button "Coverage & data" [ref=f3e41] [cursor=pointer]
+    - generic [ref=f3e43]:
+      - generic [ref=f3e44]: Patterns
+      - button "Attention" [ref=f3e45] [cursor=pointer]
+      - button "Relationships" [ref=f3e47] [cursor=pointer]
+      - button "Interests" [ref=f3e49] [cursor=pointer]
+      - button "Rhythm" [ref=f3e51] [cursor=pointer]
+      - button "Language" [ref=f3e53] [cursor=pointer]
+      - button "Creation" [ref=f3e55] [cursor=pointer]
+    - generic [ref=f3e57]:
+      - generic [ref=f3e58]: The algorithm
+      - button "The mirror" [active] [ref=f3e59] [cursor=pointer]
+      - button "Ads & tracking" [ref=f3e61] [cursor=pointer]
+    - generic [ref=f3e63]:
+      - generic [ref=f3e64]: Findings
+      - button "Findings 12" [ref=f3e65] [cursor=pointer]:
+        - generic [ref=f3e66]: Findings
+        - generic [ref=f3e67]: "12"
+    - generic [ref=f3e68]:
+      - generic [ref=f3e69]: Preferences
+      - button "Settings" [ref=f3e70] [cursor=pointer]
+    - generic [ref=f3e71]:
+      - strong [ref=f3e72]: Nothing leaves this tab.
+      - text: No network calls, no analytics, no account. AGPL-3.0. Not affiliated with Instagram or Meta.
+  - generic [ref=f3e73]:
+    - generic [ref=f3e74]:
+      - generic [ref=f3e75]:
+        - generic [ref=f3e76]: ● On this device only
+        - generic [ref=f3e77]: sample-export.zip
+        - generic [ref=f3e78]: Sep 13, 2020 → Nov 20, 2026
+      - button "New import" [ref=f3e80] [cursor=pointer]
+    - main [ref=f3e81]:
+      - generic [ref=f3e526]:
+        - generic [ref=f3e527]:
+          - generic [ref=f3e528]: The algorithm
+          - heading "The mirror" [level=1] [ref=f3e529]
+        - generic [ref=f3e530]: What Meta says it knows about you, checked against what your own records can support.
+      - generic [ref=f3e531]:
+        - generic [ref=f3e533]:
+          - generic [ref=f3e534]: Meta's labels
+          - generic [ref=f3e535]: "7"
+          - generic [ref=f3e536]: interest, topic and ad categories
+        - generic [ref=f3e538]:
+          - generic [ref=f3e539]: Supported
+          - generic [ref=f3e540]: "2"
+          - generic [ref=f3e541]: a token appears in your own records
+        - generic [ref=f3e543]:
+          - generic [ref=f3e544]: Unexplained
+          - generic [ref=f3e545]: "5"
+          - generic [ref=f3e546]: no supporting activity in this export
+        - generic [ref=f3e548]:
+          - generic [ref=f3e549]: Overlap
+          - generic [ref=f3e550]: 5%
+          - generic [ref=f3e551]: Jaccard over label tokens
+      - generic [ref=f3e552]:
+        - generic [ref=f3e553]:
+          - generic [ref=f3e554]:
+            - heading "Alignment" [level=2] [ref=f3e555]
+            - generic [ref=f3e556]: Meta's vocabulary vs your signals
+          - generic [ref=f3e557]:
+            - generic [ref=f3e558]: 5%
+            - generic [ref=f3e561]: Token overlap between Meta's interest labels and the topics inferred from your searches, links and writing. A coarse but honest measure of how much of Meta's model is visible in your data.
+          - generic [ref=f3e562]:
+            - term [ref=f3e563]: Labels Meta-only
+            - definition [ref=f3e564]: "5"
+            - term [ref=f3e565]: Topics only you show
+            - definition [ref=f3e566]: "20"
+            - term [ref=f3e567]: Distinct tokens in your records
+            - definition [ref=f3e568]: "168"
+        - generic [ref=f3e569]:
+          - generic [ref=f3e570]:
+            - heading "Where the models disagree" [level=2] [ref=f3e571]
+            - generic [ref=f3e572]: token level
+          - heading "Meta says, your records don't show" [level=3] [ref=f3e573]
+          - generic [ref=f3e574]:
+            - generic [ref=f3e575]: Baking
+            - generic [ref=f3e576]: Crypto trading
+            - generic [ref=f3e577]: Home cooking
+            - generic [ref=f3e578]: Luxury watches
+            - generic [ref=f3e579]: Travel photography
+          - heading "Your records show, Meta doesn't name" [level=3] [ref=f3e580]
+          - generic [ref=f3e581]:
+            - generic [ref=f3e582]: today
+            - generic [ref=f3e583]: sourdough
+            - generic [ref=f3e584]: funds
+            - generic [ref=f3e585]: design
+            - generic [ref=f3e586]: Technology
+            - generic [ref=f3e587]: Fitness & health
+            - generic [ref=f3e588]: News
+            - generic [ref=f3e589]: Design & art
+            - generic [ref=f3e590]: best
+            - generic [ref=f3e591]: mutual
+            - generic [ref=f3e592]: Food
+            - generic [ref=f3e593]: make
+            - generic [ref=f3e594]: cold
+            - generic [ref=f3e595]: brew
+            - generic [ref=f3e596]: gym
+            - generic [ref=f3e597]: plan
+            - generic [ref=f3e598]: Learning
+            - generic [ref=f3e599]: weekend
+      - generic [ref=f3e600]:
+        - generic [ref=f3e601]:
+          - heading "Meta's labels" [level=2] [ref=f3e602]
+          - generic [ref=f3e603]: each label checked against your own text
+        - table [ref=f3e605]:
+          - rowgroup [ref=f3e606]:
+            - row [ref=f3e607]:
+              - columnheader "Label" [ref=f3e608]
+              - columnheader "Source" [ref=f3e609]
+              - columnheader "Supported?" [ref=f3e610]
+              - columnheader "Evidence in your records" [ref=f3e611]
+          - rowgroup [ref=f3e612]:
+            - row [ref=f3e613]:
+              - cell "Baking" [ref=f3e614]
+              - cell "ai_interest" [ref=f3e615]
+              - cell "unexplained" [ref=f3e616]
+              - cell "no matching token" [ref=f3e618]
+            - row [ref=f3e619]:
+              - cell "Crypto trading" [ref=f3e620]
+              - cell "see_less" [ref=f3e621]
+              - cell "unexplained" [ref=f3e622]
+              - cell "no matching token" [ref=f3e624]
+            - row [ref=f3e625]:
+              - cell "Home cooking" [ref=f3e626]
+              - cell "topic" [ref=f3e627]
+              - cell "unexplained" [ref=f3e628]
+              - cell "no matching token" [ref=f3e630]
+            - row [ref=f3e631]:
+              - cell "Luxury watches" [ref=f3e632]
+              - cell "ai_interest" [ref=f3e633]
+              - cell "unexplained" [ref=f3e634]
+              - cell "no matching token" [ref=f3e636]
+            - row [ref=f3e637]:
+              - cell "Travel photography" [ref=f3e638]
+              - cell "ai_interest" [ref=f3e639]
+              - cell "unexplained" [ref=f3e640]
+              - cell "no matching token" [ref=f3e642]
+            - row [ref=f3e643]:
+              - cell "Cricket" [ref=f3e644]
+              - cell "ai_interest" [ref=f3e645]
+              - cell "supported" [ref=f3e646]
+              - 'cell "Search: #cricket" [ref=f3e648]'
+            - row [ref=f3e649]:
+              - cell "Personal finance" [ref=f3e650]
+              - cell "ai_interest" [ref=f3e651]
+              - cell "supported" [ref=f3e652]
+              - 'cell "Search: personal finance basics" [ref=f3e654]'
+      - generic [ref=f3e655]:
+        - text: "An unexplained label is not proof that Meta is wrong. Meta may have learned it from activity outside this export, from other people's contact lists, or from signals it does not disclose. What this shows is narrower and more useful:"
+        - strong [ref=f3e656]: which parts of its model your own data can account for.
+      - generic [ref=f3e657]:
+        - generic [ref=f3e658]: "Labels are facts: Meta wrote them."
+        - generic [ref=f3e659]: "Support is a pattern: token matching, not semantic understanding."
+      - generic [ref=f3e523]:
+        - generic [ref=f3e524]: BackScroll · AGPL-3.0 · Not affiliated with Instagram or Meta.
+        - generic [ref=f3e525]: Imported Nov 30, 2026 · 40 files read

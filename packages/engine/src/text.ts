@@ -17,10 +17,11 @@ const STOPWORDS = new Set(
   hi hey hello ok okay yeah yep lol lmao haha hahaha hmm hmmm oh ah uh um like just really also got get go going
   gone good great thanks thank please pls plz bro dude man guys bhai yaar kya hai hain nahi na toh bhi aur ek
   ka ki ke ko se me mein par kuch koi sab log baat kar karo raha rahi the tha thi hoga hui hua matlab acha
-  achha abhi kal aaj wala wali yeh ye wo woh kyun kyunki lekin phir toh hi`.split(/\s+/),
+  achha abhi kal aaj wala wali yeh ye wo woh kyun kyunki lekin phir toh hi best make plan today
+  tomorrow weekend need want new day time good cold warm little bit lot thing things people way`.split(/\s+/),
 );
 
-const WORD_RE = /[\p{L}\p{N}]+/gu;
+const WORD_RE = /[\p{L}\p{N}\p{M}]+/gu;
 const HASHTAG_RE = /#([\p{L}\p{N}_]+)/gu;
 const EMOJI_RE = /[\p{Extended_Pictographic}\u200d\ufe0f]/gu;
 

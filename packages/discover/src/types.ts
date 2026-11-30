@@ -18,6 +18,10 @@ export interface EvidenceSpec {
   datasets: string[];
   /** Canonical query; executed against the local store when a user opens the drawer. */
   sql: string | null;
+  /** Restrict the preview to these event kinds. */
+  kinds?: string[];
+  /** When the claim is about labels rather than events, show these sources. */
+  labelSources?: string[];
   /** Optional concrete rows for a quick preview. */
   records?: Array<{ label: string; ts?: string | null; detail?: string | null }>;
 }

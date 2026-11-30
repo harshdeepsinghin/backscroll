@@ -24,6 +24,9 @@ export interface TransformersLike {
 
 const HASH_DIMS = 256;
 
+/** Loaded by name so bundlers do not try to resolve an optional dependency. */
+const TRANSFORMERS_MODULE = "@huggingface/transformers";
+
 /**
  * Deterministic feature hashing over character n-grams and word unigrams.
  * Character trigrams make it tolerant of code-mixing and spelling variants
@@ -98,7 +101,7 @@ export async function createTransformersEmbedder(
 ): Promise<Embedder> {
   const mod = loader
     ? await loader()
-    : ((await import(/* @vite-ignore */ "@huggingface/transformers" as string)) as unknown as TransformersLike);
+    : ((await import(/* @vite-ignore */ TRANSFORMERS_MODULE)) as unknown as TransformersLike);
   if (mod.env) {
     mod.env.allowLocalModels = true;
     mod.env.allowRemoteModels = true;

@@ -1,0 +1,33 @@
+- generic [ref=f5e3]:
+  - generic [ref=f5e4]: Local-first · No account · AGPL-3.0
+  - heading [level=1] [ref=f5e5]:
+    - text: Read your archive,not just your
+    - emphasis [ref=f5e6]: counts.
+  - paragraph [ref=f5e7]: BackScroll reads the official Instagram export on your device, repairs what Meta mangles, and shows you what the records actually support — with the evidence attached.
+  - generic [ref=f5e8]:
+    - button "Drop your export ZIP here JSON export, all time. Nothing is uploaded. Nothing is stored after you close the tab. Choose a file Choose File" [ref=f5e9] [cursor=pointer]:
+      - generic [ref=f5e10]: Drop your export ZIP here
+      - generic [ref=f5e11]: JSON export, all time. Nothing is uploaded. Nothing is stored after you close the tab.
+      - button "Choose a file" [ref=f5e12]
+      - button "Choose File" [ref=f5e13]
+    - list [ref=f5e14]:
+      - listitem [ref=f5e15]: — Your export is read in this tab. Nothing is uploaded, ever.
+      - listitem [ref=f5e16]: — No account, no analytics, no third-party requests.
+      - listitem [ref=f5e17]: — Close the tab and the import is gone. Export a report if you want to keep it.
+      - listitem [ref=f5e18]: — Other people's message content is never published or included in exports.
+  - generic [ref=f5e19]:
+    - generic [ref=f5e20]:
+      - strong [ref=f5e21]: Request JSON, not HTML
+      - text: HTML exports carry a fraction of the data.
+    - generic [ref=f5e22]:
+      - strong [ref=f5e23]: Set the date range to all time
+      - text: The default is about one year. Choose all time.
+    - generic [ref=f5e24]:
+      - strong [ref=f5e25]: Set media quality to low
+      - text: Media is not analysed and dominates the file size.
+    - generic [ref=f5e26]:
+      - strong [ref=f5e27]: Download and unzip nothing — drop the ZIP
+      - text: Accounts Center → Export your information.
+  - generic [ref=f5e28]:
+    - generic [ref=f5e29]: BackScroll · AGPL-3.0 · Not affiliated with Instagram or Meta.
+    - generic [ref=f5e30]: Built to be checked, not believed.

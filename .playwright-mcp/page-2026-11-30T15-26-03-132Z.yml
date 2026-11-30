@@ -1,0 +1,605 @@
+- generic [ref=f5e31]:
+  - navigation "Sections" [ref=f5e32]:
+    - generic [ref=f5e33]:
+      - generic [ref=f5e34]:
+        - text: Back
+        - emphasis [ref=f5e35]: Scroll
+      - generic [ref=f5e36]: Your export, understood
+    - generic [ref=f5e37]:
+      - generic [ref=f5e38]: Your archive
+      - button "Overview" [ref=f5e39] [cursor=pointer]
+      - button "Coverage & data" [ref=f5e41] [cursor=pointer]
+    - generic [ref=f5e43]:
+      - generic [ref=f5e44]: Patterns
+      - button "Attention" [ref=f5e45] [cursor=pointer]
+      - button "Relationships" [ref=f5e47] [cursor=pointer]
+      - button "Interests" [active] [ref=f5e49] [cursor=pointer]
+      - button "Rhythm" [ref=f5e51] [cursor=pointer]
+      - button "Language" [ref=f5e53] [cursor=pointer]
+      - button "Creation" [ref=f5e55] [cursor=pointer]
+    - generic [ref=f5e57]:
+      - generic [ref=f5e58]: The algorithm
+      - button "The mirror" [ref=f5e59] [cursor=pointer]
+      - button "Ads & tracking" [ref=f5e61] [cursor=pointer]
+    - generic [ref=f5e63]:
+      - generic [ref=f5e64]: Findings
+      - button "Findings 12" [ref=f5e65] [cursor=pointer]:
+        - generic [ref=f5e66]: Findings
+        - generic [ref=f5e67]: "12"
+    - generic [ref=f5e68]:
+      - generic [ref=f5e69]: Preferences
+      - button "Settings" [ref=f5e70] [cursor=pointer]
+    - generic [ref=f5e71]:
+      - strong [ref=f5e72]: Nothing leaves this tab.
+      - text: No network calls, no analytics, no account. AGPL-3.0. Not affiliated with Instagram or Meta.
+  - generic [ref=f5e73]:
+    - generic [ref=f5e74]:
+      - generic [ref=f5e75]:
+        - generic [ref=f5e76]: ● On this device only
+        - generic [ref=f5e77]: sample-export.zip
+        - generic [ref=f5e78]: Sep 13, 2020 → Nov 20, 2026
+      - button "New import" [ref=f5e80] [cursor=pointer]
+    - main [ref=f5e81]:
+      - generic [ref=f5e538]:
+        - generic [ref=f5e539]:
+          - generic [ref=f5e540]: Patterns
+          - heading "Interests" [level=1] [ref=f5e541]
+        - generic [ref=f5e542]: Searches, link domains and your own words turned into signals you can trace.
+      - generic [ref=f5e543]:
+        - generic [ref=f5e545]:
+          - generic [ref=f5e546]: Searches
+          - generic [ref=f5e547]: "358"
+          - generic [ref=f5e548]: 38 distinct queries
+        - generic [ref=f5e550]:
+          - generic [ref=f5e551]: Questions asked
+          - generic [ref=f5e552]: 5%
+          - generic [ref=f5e553]: searches phrased as a question
+        - generic [ref=f5e555]:
+          - generic [ref=f5e556]: Link opens
+          - generic [ref=f5e557]: "239"
+          - generic [ref=f5e558]: 20 domains
+        - generic [ref=f5e560]:
+          - generic [ref=f5e561]: Top category
+          - generic [ref=f5e562]: Technology
+          - generic [ref=f5e563]: 13% of link opens
+      - generic [ref=f5e564]:
+        - generic [ref=f5e565]:
+          - generic [ref=f5e566]:
+            - heading "Searches" [level=2] [ref=f5e567]
+            - generic [ref=f5e568]: what you asked for
+          - table [ref=f5e570]:
+            - rowgroup [ref=f5e571]:
+              - row [ref=f5e572]:
+                - columnheader "Query" [ref=f5e573]
+                - columnheader "Times" [ref=f5e574]
+                - columnheader "Last used" [ref=f5e575]
+            - rowgroup [ref=f5e576]:
+              - row [ref=f5e577]:
+                - cell "best mutual funds" [ref=f5e578]
+                - cell "23" [ref=f5e579]
+                - cell "Oct 20, 2026" [ref=f5e580]
+              - row [ref=f5e581]:
+                - cell "how to make cold brew" [ref=f5e582]
+                - cell "19" [ref=f5e583]
+                - cell "Nov 4, 2026" [ref=f5e584]
+              - row [ref=f5e585]:
+                - cell "gym plan for beginners" [ref=f5e586]
+                - cell "19" [ref=f5e587]
+                - cell "Nov 17, 2026" [ref=f5e588]
+              - row [ref=f5e589]:
+                - cell "hinglish captions" [ref=f5e590]
+                - cell "17" [ref=f5e591]
+                - cell "Sep 30, 2026" [ref=f5e592]
+              - row [ref=f5e593]:
+                - cell "personal finance basics" [ref=f5e594]
+                - cell "17" [ref=f5e595]
+                - cell "Sep 9, 2026" [ref=f5e596]
+              - row [ref=f5e597]:
+                - cell "#design" [ref=f5e598]
+                - cell "17" [ref=f5e599]
+                - cell "Jun 29, 2026" [ref=f5e600]
+              - row [ref=f5e601]:
+                - cell "book recommendations" [ref=f5e602]
+                - cell "16" [ref=f5e603]
+                - cell "Nov 11, 2026" [ref=f5e604]
+              - row [ref=f5e605]:
+                - cell "design portfolio ideas" [ref=f5e606]
+                - cell "16" [ref=f5e607]
+                - cell "Nov 14, 2026" [ref=f5e608]
+              - row [ref=f5e609]:
+                - cell "#cricket" [ref=f5e610]
+                - cell "15" [ref=f5e611]
+                - cell "Nov 9, 2026" [ref=f5e612]
+              - row [ref=f5e613]:
+                - cell "budget spreadsheet" [ref=f5e614]
+                - cell "14" [ref=f5e615]
+                - cell "Oct 6, 2026" [ref=f5e616]
+              - row [ref=f5e617]:
+                - cell "#mutualfunds" [ref=f5e618]
+                - cell "13" [ref=f5e619]
+                - cell "Oct 31, 2026" [ref=f5e620]
+              - row [ref=f5e621]:
+                - cell "sourdough starter" [ref=f5e622]
+                - cell "13" [ref=f5e623]
+                - cell "Oct 18, 2026" [ref=f5e624]
+              - row [ref=f5e625]:
+                - cell "sourdough bread recipe" [ref=f5e626]
+                - cell "12" [ref=f5e627]
+                - cell "Oct 8, 2026" [ref=f5e628]
+              - row [ref=f5e629]:
+                - cell "index funds vs etf" [ref=f5e630]
+                - cell "12" [ref=f5e631]
+                - cell "Oct 29, 2026" [ref=f5e632]
+              - row [ref=f5e633]:
+                - cell "#goa" [ref=f5e634]
+                - cell "11" [ref=f5e635]
+                - cell "Sep 1, 2026" [ref=f5e636]
+              - row [ref=f5e637]:
+                - cell "safarnama" [ref=f5e638]
+                - cell "11" [ref=f5e639]
+                - cell "Nov 6, 2026" [ref=f5e640]
+        - generic [ref=f5e641]:
+          - generic [ref=f5e642]:
+            - generic [ref=f5e643]:
+              - heading "Search vocabulary" [level=2] [ref=f5e644]
+              - generic [ref=f5e645]: recurring terms
+            - generic [ref=f5e646]:
+              - generic [ref=f5e647]:
+                - text: sourdough
+                - generic [ref=f5e648]: "35"
+              - generic [ref=f5e649]:
+                - text: funds
+                - generic [ref=f5e650]: "35"
+              - generic [ref=f5e651]:
+                - text: design
+                - generic [ref=f5e652]: "33"
+              - generic [ref=f5e653]:
+                - text: mutual
+                - generic [ref=f5e654]: "23"
+              - generic [ref=f5e655]:
+                - text: brew
+                - generic [ref=f5e656]: "19"
+              - generic [ref=f5e657]:
+                - text: gym
+                - generic [ref=f5e658]: "19"
+              - generic [ref=f5e659]:
+                - text: beginners
+                - generic [ref=f5e660]: "19"
+              - generic [ref=f5e661]:
+                - text: goa
+                - generic [ref=f5e662]: "18"
+              - generic [ref=f5e663]:
+                - text: hinglish
+                - generic [ref=f5e664]: "17"
+              - generic [ref=f5e665]:
+                - text: captions
+                - generic [ref=f5e666]: "17"
+              - generic [ref=f5e667]:
+                - text: personal
+                - generic [ref=f5e668]: "17"
+              - generic [ref=f5e669]:
+                - text: finance
+                - generic [ref=f5e670]: "17"
+              - generic [ref=f5e671]:
+                - text: basics
+                - generic [ref=f5e672]: "17"
+              - generic [ref=f5e673]:
+                - text: near
+                - generic [ref=f5e674]: "17"
+              - generic [ref=f5e675]:
+                - text: book
+                - generic [ref=f5e676]: "16"
+              - generic [ref=f5e677]:
+                - text: recommendations
+                - generic [ref=f5e678]: "16"
+              - generic [ref=f5e679]:
+                - text: portfolio
+                - generic [ref=f5e680]: "16"
+              - generic [ref=f5e681]:
+                - text: ideas
+                - generic [ref=f5e682]: "16"
+              - generic [ref=f5e683]:
+                - text: cricket
+                - generic [ref=f5e684]: "15"
+              - generic [ref=f5e685]:
+                - text: budget
+                - generic [ref=f5e686]: "14"
+              - generic [ref=f5e687]:
+                - text: spreadsheet
+                - generic [ref=f5e688]: "14"
+              - generic [ref=f5e689]:
+                - text: mutualfunds
+                - generic [ref=f5e690]: "13"
+              - generic [ref=f5e691]:
+                - text: starter
+                - generic [ref=f5e692]: "13"
+              - generic [ref=f5e693]:
+                - text: bread
+                - generic [ref=f5e694]: "12"
+          - generic [ref=f5e695]:
+            - generic [ref=f5e696]:
+              - heading "Search volume" [level=2] [ref=f5e697]
+              - generic [ref=f5e698]: monthly
+            - img "Time series" [ref=f5e699]:
+              - generic [ref=f5e700]: "0"
+              - generic [ref=f5e702]: "10"
+              - generic [ref=f5e704]: "20"
+              - generic [ref=f5e733]: Nov
+              - generic [ref=f5e734]: Nov
+              - generic [ref=f5e735]: Nov
+      - generic [ref=f5e736]:
+        - generic [ref=f5e737]:
+          - generic [ref=f5e738]:
+            - heading "Link domains" [level=2] [ref=f5e739]
+            - generic [ref=f5e740]: local taxonomy, no fetching
+          - generic [ref=f5e741]:
+            - generic [ref=f5e742]:
+              - generic "Technology" [ref=f5e743]
+              - generic [ref=f5e746]: "31"
+            - generic [ref=f5e747]:
+              - generic "Fitness & health" [ref=f5e748]
+              - generic [ref=f5e751]: "27"
+            - generic [ref=f5e752]:
+              - generic "Travel" [ref=f5e753]
+              - generic [ref=f5e756]: "24"
+            - generic [ref=f5e757]:
+              - generic "News" [ref=f5e758]
+              - generic [ref=f5e761]: "23"
+            - generic [ref=f5e762]:
+              - generic "Design & art" [ref=f5e763]
+              - generic [ref=f5e766]: "23"
+            - generic [ref=f5e767]:
+              - generic "Finance" [ref=f5e768]
+              - generic [ref=f5e771]: "23"
+            - generic [ref=f5e772]:
+              - generic "Food" [ref=f5e773]
+              - generic [ref=f5e776]: "22"
+            - generic [ref=f5e777]:
+              - generic "Learning" [ref=f5e778]
+              - generic [ref=f5e781]: "17"
+            - generic [ref=f5e782]:
+              - generic "Entertainment" [ref=f5e783]
+              - generic [ref=f5e786]: "15"
+            - generic [ref=f5e787]:
+              - generic "Careers" [ref=f5e788]
+              - generic [ref=f5e791]: "12"
+          - generic [ref=f5e792]: Categories come from a bundled domain list. A domain is never fetched, and the page you opened is never read.
+        - generic [ref=f5e793]:
+          - generic [ref=f5e794]:
+            - heading "Most-opened domains" [level=2] [ref=f5e795]
+            - generic [ref=f5e796]: from in-app browser history
+          - table [ref=f5e798]:
+            - rowgroup [ref=f5e799]:
+              - row [ref=f5e800]:
+                - columnheader "Domain" [ref=f5e801]
+                - columnheader "Category" [ref=f5e802]
+                - columnheader "Opens" [ref=f5e803]
+            - rowgroup [ref=f5e804]:
+              - row [ref=f5e805]:
+                - cell "github.com" [ref=f5e806]
+                - cell "Technology" [ref=f5e807]
+                - cell "19" [ref=f5e808]
+              - row [ref=f5e809]:
+                - cell "coursera.org" [ref=f5e810]
+                - cell "Learning" [ref=f5e811]
+                - cell "17" [ref=f5e812]
+              - row [ref=f5e813]:
+                - cell "booking.com" [ref=f5e814]
+                - cell "Travel" [ref=f5e815]
+                - cell "16" [ref=f5e816]
+              - row [ref=f5e817]:
+                - cell "bbc.com" [ref=f5e818]
+                - cell "News" [ref=f5e819]
+                - cell "15" [ref=f5e820]
+              - row [ref=f5e821]:
+                - cell "healthline.com" [ref=f5e822]
+                - cell "Fitness & health" [ref=f5e823]
+                - cell "15" [ref=f5e824]
+              - row [ref=f5e825]:
+                - cell "moneycontrol.com" [ref=f5e826]
+                - cell "Finance" [ref=f5e827]
+                - cell "13" [ref=f5e828]
+              - row [ref=f5e829]:
+                - cell "strava.com" [ref=f5e830]
+                - cell "Fitness & health" [ref=f5e831]
+                - cell "12" [ref=f5e832]
+              - row [ref=f5e833]:
+                - cell "dribbble.com" [ref=f5e834]
+                - cell "Design & art" [ref=f5e835]
+                - cell "12" [ref=f5e836]
+              - row [ref=f5e837]:
+                - cell "in.indeed.com" [ref=f5e838]
+                - cell "Careers" [ref=f5e839]
+                - cell "12" [ref=f5e840]
+              - row [ref=f5e841]:
+                - cell "news.ycombinator.com" [ref=f5e842]
+                - cell "Technology" [ref=f5e843]
+                - cell "12" [ref=f5e844]
+              - row [ref=f5e845]:
+                - cell "behance.net" [ref=f5e846]
+                - cell "Design & art" [ref=f5e847]
+                - cell "11" [ref=f5e848]
+              - row [ref=f5e849]:
+                - cell "bbcgoodfood.com" [ref=f5e850]
+                - cell "Food" [ref=f5e851]
+                - cell "11" [ref=f5e852]
+      - generic [ref=f5e853]:
+        - generic [ref=f5e854]:
+          - heading "From searching to saving" [level=2] [ref=f5e855]
+          - generic [ref=f5e856]: search → watch → like → save → comment → react
+        - table [ref=f5e858]:
+          - rowgroup [ref=f5e859]:
+            - row [ref=f5e860]:
+              - columnheader "Creator" [ref=f5e861]
+              - columnheader "Searched" [ref=f5e862]
+              - columnheader "Viewed" [ref=f5e863]
+              - columnheader "Watched" [ref=f5e864]
+              - columnheader "Liked" [ref=f5e865]
+              - columnheader "Saved" [ref=f5e866]
+              - columnheader "Commented" [ref=f5e867]
+              - columnheader "Reacted" [ref=f5e868]
+          - rowgroup [ref=f5e869]:
+            - row [ref=f5e870]:
+              - cell "theslowloaf" [ref=f5e871]
+              - cell "5" [ref=f5e872]
+              - cell "382" [ref=f5e873]
+              - cell "250" [ref=f5e874]
+              - cell "218" [ref=f5e875]
+              - cell "35" [ref=f5e876]
+              - cell "0" [ref=f5e877]
+              - cell "18" [ref=f5e878]
+            - row [ref=f5e879]:
+              - cell "bakewithasha" [ref=f5e880]
+              - cell "4" [ref=f5e881]
+              - cell "386" [ref=f5e882]
+              - cell "262" [ref=f5e883]
+              - cell "200" [ref=f5e884]
+              - cell "13" [ref=f5e885]
+              - cell "0" [ref=f5e886]
+              - cell "18" [ref=f5e887]
+            - row [ref=f5e888]:
+              - cell "rupikaur" [ref=f5e889]
+              - cell "2" [ref=f5e890]
+              - cell "398" [ref=f5e891]
+              - cell "243" [ref=f5e892]
+              - cell "181" [ref=f5e893]
+              - cell "21" [ref=f5e894]
+              - cell "0" [ref=f5e895]
+              - cell "15" [ref=f5e896]
+            - row [ref=f5e897]:
+              - cell "zerodha.varsity" [ref=f5e898]
+              - cell "5" [ref=f5e899]
+              - cell "380" [ref=f5e900]
+              - cell "236" [ref=f5e901]
+              - cell "187" [ref=f5e902]
+              - cell "19" [ref=f5e903]
+              - cell "0" [ref=f5e904]
+              - cell "17" [ref=f5e905]
+            - row [ref=f5e906]:
+              - cell "moneymind" [ref=f5e907]
+              - cell "6" [ref=f5e908]
+              - cell "158" [ref=f5e909]
+              - cell "89" [ref=f5e910]
+              - cell "63" [ref=f5e911]
+              - cell "8" [ref=f5e912]
+              - cell "0" [ref=f5e913]
+              - cell "13" [ref=f5e914]
+            - row [ref=f5e915]:
+              - cell "investing.simplified" [ref=f5e916]
+              - cell "3" [ref=f5e917]
+              - cell "132" [ref=f5e918]
+              - cell "93" [ref=f5e919]
+              - cell "71" [ref=f5e920]
+              - cell "6" [ref=f5e921]
+              - cell "0" [ref=f5e922]
+              - cell "16" [ref=f5e923]
+            - row [ref=f5e924]:
+              - cell "wanderlust.isha" [ref=f5e925]
+              - cell "3" [ref=f5e926]
+              - cell "89" [ref=f5e927]
+              - cell "60" [ref=f5e928]
+              - cell "44" [ref=f5e929]
+              - cell "4" [ref=f5e930]
+              - cell "0" [ref=f5e931]
+              - cell "18" [ref=f5e932]
+            - row [ref=f5e933]:
+              - cell "goa.diaries" [ref=f5e934]
+              - cell "6" [ref=f5e935]
+              - cell "87" [ref=f5e936]
+              - cell "49" [ref=f5e937]
+              - cell "46" [ref=f5e938]
+              - cell "4" [ref=f5e939]
+              - cell "0" [ref=f5e940]
+              - cell "18" [ref=f5e941]
+            - row [ref=f5e942]:
+              - cell "bookish.ravi" [ref=f5e943]
+              - cell "7" [ref=f5e944]
+              - cell "62" [ref=f5e945]
+              - cell "28" [ref=f5e946]
+              - cell "23" [ref=f5e947]
+              - cell "1" [ref=f5e948]
+              - cell "0" [ref=f5e949]
+              - cell "0" [ref=f5e950]
+            - row [ref=f5e951]:
+              - cell "thefitbrownie" [ref=f5e952]
+              - cell "6" [ref=f5e953]
+              - cell "51" [ref=f5e954]
+              - cell "30" [ref=f5e955]
+              - cell "16" [ref=f5e956]
+              - cell "0" [ref=f5e957]
+              - cell "0" [ref=f5e958]
+              - cell "13" [ref=f5e959]
+            - row [ref=f5e960]:
+              - cell "yoga.with.neha" [ref=f5e961]
+              - cell "6" [ref=f5e962]
+              - cell "47" [ref=f5e963]
+              - cell "29" [ref=f5e964]
+              - cell "16" [ref=f5e965]
+              - cell "2" [ref=f5e966]
+              - cell "0" [ref=f5e967]
+              - cell "13" [ref=f5e968]
+            - row [ref=f5e969]:
+              - cell "safarnama" [ref=f5e970]
+              - cell "11" [ref=f5e971]
+              - cell "45" [ref=f5e972]
+              - cell "29" [ref=f5e973]
+              - cell "24" [ref=f5e974]
+              - cell "0" [ref=f5e975]
+              - cell "0" [ref=f5e976]
+              - cell "0" [ref=f5e977]
+            - row [ref=f5e978]:
+              - cell "typejournal" [ref=f5e979]
+              - cell "3" [ref=f5e980]
+              - cell "46" [ref=f5e981]
+              - cell "24" [ref=f5e982]
+              - cell "29" [ref=f5e983]
+              - cell "0" [ref=f5e984]
+              - cell "0" [ref=f5e985]
+              - cell "7" [ref=f5e986]
+            - row [ref=f5e987]:
+              - cell "quietframes" [ref=f5e988]
+              - cell "7" [ref=f5e989]
+              - cell "44" [ref=f5e990]
+              - cell "31" [ref=f5e991]
+              - cell "22" [ref=f5e992]
+              - cell "2" [ref=f5e993]
+              - cell "0" [ref=f5e994]
+              - cell "0" [ref=f5e995]
+            - row [ref=f5e996]:
+              - cell "indie.films" [ref=f5e997]
+              - cell "3" [ref=f5e998]
+              - cell "52" [ref=f5e999]
+              - cell "27" [ref=f5e1000]
+              - cell "17" [ref=f5e1001]
+              - cell "1" [ref=f5e1002]
+              - cell "0" [ref=f5e1003]
+              - cell "0" [ref=f5e1004]
+        - generic [ref=f5e1005]: The ladder shows how far an account travels from a passive signal (view) to a deliberate one (save, comment). It is a count of records, not a measure of interest.
+      - generic [ref=f5e1006]:
+        - generic [ref=f5e1007]:
+          - generic [ref=f5e1008]:
+            - heading "Your own words" [level=2] [ref=f5e1009]
+            - generic [ref=f5e1010]: captions, comments and notes
+          - generic [ref=f5e1011]:
+            - generic [ref=f5e1012]:
+              - text: finally
+              - generic [ref=f5e1013]: "12"
+            - generic [ref=f5e1014]:
+              - text: quiet
+              - generic [ref=f5e1015]: "10"
+            - generic [ref=f5e1016]:
+              - text: goa
+              - generic [ref=f5e1017]: "10"
+            - generic [ref=f5e1018]:
+              - text: क
+              - generic [ref=f5e1019]: "9"
+            - generic [ref=f5e1020]:
+              - text: तन
+              - generic [ref=f5e1021]: "9"
+            - generic [ref=f5e1022]:
+              - text: अच
+              - generic [ref=f5e1023]: "9"
+            - generic [ref=f5e1024]:
+              - text: छ
+              - generic [ref=f5e1025]: "9"
+            - generic [ref=f5e1026]:
+              - text: ल
+              - generic [ref=f5e1027]: "9"
+            - generic [ref=f5e1028]:
+              - text: ख
+              - generic [ref=f5e1029]: "9"
+            - generic [ref=f5e1030]:
+              - text: ह
+              - generic [ref=f5e1031]: "9"
+            - generic [ref=f5e1032]:
+              - text: recipe
+              - generic [ref=f5e1033]: "8"
+            - generic [ref=f5e1034]:
+              - text: changed
+              - generic [ref=f5e1035]: "8"
+            - generic [ref=f5e1036]:
+              - text: sundays
+              - generic [ref=f5e1037]: "8"
+            - generic [ref=f5e1038]:
+              - text: sourdough
+              - generic [ref=f5e1039]: "8"
+            - generic [ref=f5e1040]:
+              - text: trying
+              - generic [ref=f5e1041]: "7"
+            - generic [ref=f5e1042]:
+              - text: write
+              - generic [ref=f5e1043]: "7"
+            - generic [ref=f5e1044]:
+              - text: hindi
+              - generic [ref=f5e1045]: "7"
+            - generic [ref=f5e1046]:
+              - text: english
+              - generic [ref=f5e1047]: "7"
+            - generic [ref=f5e1048]:
+              - text: sentence
+              - generic [ref=f5e1049]: "7"
+            - generic [ref=f5e1050]:
+              - text: number
+              - generic [ref=f5e1051]: "7"
+            - generic [ref=f5e1052]:
+              - text: happy
+              - generic [ref=f5e1053]: "7"
+            - generic [ref=f5e1054]:
+              - text: crumb
+              - generic [ref=f5e1055]: "7"
+            - generic [ref=f5e1056]:
+              - text: saving
+              - generic [ref=f5e1057]: "7"
+            - generic [ref=f5e1058]:
+              - text: full
+              - generic [ref=f5e1059]: "5"
+          - generic [ref=f5e1060]: 183 pieces of text analysed.
+        - generic [ref=f5e1061]:
+          - generic [ref=f5e1062]:
+            - heading "Inferred topic signals" [level=2] [ref=f5e1063]
+            - generic [ref=f5e1064]: traceable, not model output
+          - generic [ref=f5e1065]:
+            - generic [ref=f5e1066]:
+              - generic "sourdough · searches" [ref=f5e1067]
+              - generic [ref=f5e1070]: "35"
+            - generic [ref=f5e1071]:
+              - generic "funds · searches" [ref=f5e1072]
+              - generic [ref=f5e1075]: "35"
+            - generic [ref=f5e1076]:
+              - generic "design · searches" [ref=f5e1077]
+              - generic [ref=f5e1080]: "33"
+            - generic [ref=f5e1081]:
+              - generic "Technology · links" [ref=f5e1082]
+              - generic [ref=f5e1085]: "31"
+            - generic [ref=f5e1086]:
+              - generic "Fitness & health · links" [ref=f5e1087]
+              - generic [ref=f5e1090]: "27"
+            - generic [ref=f5e1091]:
+              - generic "Travel · links" [ref=f5e1092]
+              - generic [ref=f5e1095]: "24"
+            - generic [ref=f5e1096]:
+              - generic "News · links" [ref=f5e1097]
+              - generic [ref=f5e1100]: "23"
+            - generic [ref=f5e1101]:
+              - generic "Design & art · links" [ref=f5e1102]
+              - generic [ref=f5e1105]: "23"
+            - generic [ref=f5e1106]:
+              - generic "Finance · links" [ref=f5e1107]
+              - generic [ref=f5e1110]: "23"
+            - generic [ref=f5e1111]:
+              - generic "mutual · searches" [ref=f5e1112]
+              - generic [ref=f5e1115]: "23"
+          - generic [ref=f5e1116]: These are counts of terms and categories, not embeddings. Semantic clustering can be enabled on top, but the default stays inspectable.
+      - generic [ref=f5e1117]:
+        - generic [ref=f5e1118]:
+          - heading "Semantic topics" [level=2] [ref=f5e1119]
+          - generic [ref=f5e1120]: local clustering · no model download
+        - paragraph [ref=f5e1121]: Group your searches, creators and domains by meaning rather than by exact words. This runs entirely in the browser using a deterministic hashing embedder, so it works offline and needs no download.
+        - button "Cluster these signals" [ref=f5e1122] [cursor=pointer]
+      - generic [ref=f5e1123]: Search and link history are limited to Meta's retention window. Their absence from the early years of your export is a gap in the data, not evidence that you were not curious.
+      - generic [ref=f5e1124]:
+        - generic [ref=f5e1125]: Links categorised locally
+        - generic [ref=f5e1126]: 12 opens per domain on average
+      - generic [ref=f5e535]:
+        - generic [ref=f5e536]: BackScroll · AGPL-3.0 · Not affiliated with Instagram or Meta.
+        - generic [ref=f5e537]: Imported Nov 30, 2026 · 40 files read
