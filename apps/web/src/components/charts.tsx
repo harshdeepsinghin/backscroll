@@ -50,7 +50,7 @@ export function LineChart({ values, labels, height = 170, color = "accent", area
         : null}
       {labelIndexes.map((i) => (
         <text key={i} className="chart__axis" x={x(i)} y={height - 4} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>
-          {labels?.[i] ? shortMonth(labels[i] as string) : String(i + 1)}
+          {axisLabel(labels?.[i])}
         </text>
       ))}
     </svg>
@@ -113,7 +113,7 @@ export function StackedBarChart({ series, labels, height = 170, format = compact
             })}
             {i % labelEvery === 0 ? (
               <text className="chart__axis" x={pad.left + i * slot + slot / 2} y={height - 4} textAnchor="middle">
-                {shortMonth(label)}
+                {axisLabel(label)}
               </text>
             ) : null}
           </g>
@@ -243,4 +243,11 @@ export function Gauge({ value, label }: { value: number | null; label: string })
       <div className="card__note">{label}</div>
     </div>
   );
+}
+
+
+function axisLabel(label: string | undefined): string {
+  if (!label) return "";
+  if (/^\d{4}-\d{2}$/.test(label)) return `${shortMonth(label)} ${label.slice(2, 4)}`;
+  return label;
 }

@@ -78,7 +78,7 @@ export function LanguageView() {
           ) : (
             <Bars
               rows={language.scripts.map((row) => ({
-                label: row.script === "latin" ? "Latin" : row.script,
+                label: row.script.charAt(0).toUpperCase() + row.script.slice(1),
                 value: row.count,
               }))}
               color="teal"
