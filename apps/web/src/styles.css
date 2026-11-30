@@ -677,8 +677,16 @@ summary:focus-visible {
   flex-wrap: wrap;
   border: 1px solid var(--border);
   border-radius: var(--control-radius);
-  overflow: hidden;
+  overflow: visible;
   background: var(--surface-2);
+}
+
+.segmented button:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.segmented button:last-child {
+  border-radius: 0 5px 5px 0;
 }
 
 .segmented button {

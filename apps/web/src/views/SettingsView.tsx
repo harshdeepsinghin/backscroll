@@ -234,9 +234,10 @@ export function SettingsView() {
         ) : null}
 
         <div className="callout callout--teal" style={{ marginTop: 14 }}>
-          <strong>What leaves the device:</strong> only the specific aggregates shown under each AI action — finding
-          numbers, cluster keywords, creator handles, or monthly totals. Never message bodies, captions or other people's
-          text. The key goes straight from this tab to the provider you chose; there is no BackScroll server.
+          <strong>What leaves the device:</strong> only what each action previews — the finding text and numbers, cluster
+          keywords, creator handles, or monthly totals. Findings can include display names of people you interact with.
+          Never message bodies, captions or other people's text. The key goes straight from this tab to the provider you
+          chose; there is no BackScroll server.
         </div>
 
         <label className="toggle" style={{ marginTop: 12 }}>

@@ -387,9 +387,10 @@ const CREATOR_LABELS_KEY = "backscroll.creatorLabels.v1";
 
 function CreatorTopics() {
   const { snapshot, settings, aiReady, getProvider } = useStore();
+  const storageKey = `${CREATOR_LABELS_KEY}.${snapshot?.analysis.meta.import_id ?? "none"}`;
   const [labels, setLabels] = useState<Array<{ name: string; topic: string; confidence?: number }>>(() => {
     try {
-      const raw = localStorage.getItem(CREATOR_LABELS_KEY);
+      const raw = localStorage.getItem(storageKey);
       return raw ? (JSON.parse(raw) as Array<{ name: string; topic: string; confidence?: number }>) : [];
     } catch {
       return [];
@@ -420,7 +421,7 @@ function CreatorTopics() {
       const result = await labelCreators(getProvider(), creators);
       setLabels(result);
       try {
-        localStorage.setItem(CREATOR_LABELS_KEY, JSON.stringify(result));
+        localStorage.setItem(storageKey, JSON.stringify(result));
       } catch {
         // ignore storage
       }
@@ -494,7 +495,7 @@ function CreatorTopics() {
               className="btn btn--sm btn--ghost"
               onClick={() => {
                 setLabels([]);
-                localStorage.removeItem(CREATOR_LABELS_KEY);
+                localStorage.removeItem(storageKey);
               }}
             >
               Clear labels

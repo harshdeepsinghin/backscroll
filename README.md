@@ -65,7 +65,7 @@ The analysis does not need a model. Connecting one adds:
 
 Supported: OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, DeepSeek, Mistral, any OpenAI-compatible endpoint, local Ollama, and Chrome’s built-in on-device model.
 
-What leaves the device is exactly what each action previews: finding numbers, cluster keywords, creator handles, or monthly totals. Never message bodies, captions, or other people’s text. The key goes from this tab straight to the provider; there is no BackScroll server.
+What leaves the device is exactly what each action previews: finding text and numbers, cluster keywords, creator handles, or monthly totals. Findings can include display names of people you interact with, so read the preview. Never message bodies, captions, or other people’s text. The key goes from this tab straight to the provider; there is no BackScroll server.
 
 ## Getting your export
 
