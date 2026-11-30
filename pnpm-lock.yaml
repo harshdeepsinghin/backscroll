@@ -45,6 +45,15 @@ importers:
         specifier: workspace:*
         version: link:../sdk
 
+  packages/discover:
+    dependencies:
+      '@backscroll/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@backscroll/schema':
+        specifier: workspace:*
+        version: link:../schema
+
   packages/engine:
     dependencies:
       '@backscroll/ingest':
@@ -77,6 +86,12 @@ importers:
       '@backscroll/schema':
         specifier: workspace:*
         version: link:../schema
+
+  packages/semantic:
+    dependencies:
+      '@backscroll/engine':
+        specifier: workspace:*
+        version: link:../engine
 
 packages:
 
