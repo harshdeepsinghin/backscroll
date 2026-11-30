@@ -74,10 +74,10 @@ export const followersAdapter = relationshipAdapter({
   file: /\/followers(_\d+)?\.json$/i,
   keyHints: ["relationships_followers", "followers"],
   title: "Followers",
-  description: "Accounts following you, as of the export date.",
+  description: "Accounts following you, with the date they started following where Meta records it.",
   kind: "follow",
   direction: "in",
-  timestamped: false,
+  timestamped: true,
 });
 
 export const followingAdapter = relationshipAdapter({
@@ -132,7 +132,7 @@ export const recentlyUnfollowedAdapter = relationshipAdapter({
 export const followRequestsAdapter = relationshipAdapter({
   id: "ig.follow_requests",
   dataset: "follow_requests",
-  file: /\/recent_follow_requests\.json$/i,
+  file: /(recent_follow_requests|follow_requests_you.*received|follow_requests).*\.json$/i,
   keyHints: ["relationships_permanent_follow_requests", "follow_requests"],
   title: "Follow requests",
   description: "Pending follow requests from accounts you have not approved.",

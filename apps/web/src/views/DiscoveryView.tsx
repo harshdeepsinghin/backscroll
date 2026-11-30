@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { narrate } from "@backscroll/ai";
+import { buildContext, narrate, previewPayload, writeStory, type StoryChapter, type StoryInput } from "@backscroll/ai";
 import { useStore } from "../store.tsx";
 import { Card, Empty, FindingCard, PageHead } from "../components/ui.tsx";
 import { fmt } from "../format.ts";
@@ -86,6 +86,7 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
       </Card>
 
       <AskPanel />
+      <NarrativeCard />
 
       <div className="callout" style={{ marginTop: 18 }}>
         Findings are generated locally, tested with Benjamini–Hochberg control, and each one carries the records it rests
@@ -97,7 +98,7 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
 
 
 function AskPanel() {
-  const { snapshot, settings, getProvider } = useStore();
+  const { snapshot, settings, getProvider, aiReady, setAi } = useStore();
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState<string | null>(null);
   const [tools, setTools] = useState<string[]>([]);
@@ -106,24 +107,51 @@ function AskPanel() {
   if (!snapshot) return null;
 
   const provider = getProvider();
-  if (provider.id === "none") {
+
+  if (provider.id === "none" || !aiReady) {
     return (
-      <Card title="Ask this archive" hint="narration is off" className="">
-        <p className="muted" style={{ fontSize: 12.5 }}>
-          Findings are explained with local templates. To ask questions in your own words, enable the on-device model or a
-          local Ollama server in Settings. Either way, only aggregate statistics are shared with the model — never message
-          text.
+      <Card title="Ask this archive" hint="no model connected">
+        <p className="muted" style={{ fontSize: 13 }}>
+          Connect a model in Settings to ask questions in your own words and get plain-language explanations. Bring your
+          own key for OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek or Mistral, or use a local Ollama server. The
+          key stays in this browser.
+        </p>
+        <p className="muted" style={{ fontSize: 12 }}>
+          Without a model, every finding still carries its numbers and its evidence.
         </p>
       </Card>
     );
   }
 
-  const ask = async () => {
-    if (question.trim().length === 0) return;
+  if (!settings.ai.consent) {
+    return (
+      <Card title="Ask this archive" hint={provider.label}>
+        <p style={{ fontSize: 13 }}>
+          Before the first AI request, confirm what leaves this device: only aggregate tool results — counts, names of
+          creators you engage with, topic labels — never message text or captions.
+        </p>
+        <button className="btn btn--primary" onClick={() => setAi({ consent: true })}>
+          I understand — enable AI actions
+        </button>
+      </Card>
+    );
+  }
+
+  const suggestions = [
+    "What changed most in the last year?",
+    "Which creators get most of my attention?",
+    "How much of Meta's model do my records support?",
+    "Describe my messaging rhythm without judging anyone.",
+  ];
+
+  const ask = async (text: string) => {
+    const value = text.trim();
+    if (value.length === 0) return;
+    setQuestion(value);
     setBusy(true);
     setError(null);
     try {
-      const result = await narrate(provider, snapshot.analysis, question.trim());
+      const result = await narrate(provider, snapshot.analysis, value);
       setAnswer(result.answer);
       setTools(result.tools);
     } catch (cause) {
@@ -132,6 +160,10 @@ function AskPanel() {
       setBusy(false);
     }
   };
+
+  const preview = question.trim()
+    ? previewPayload(buildContext(snapshot.analysis, question).map((r) => ({ tool: r.tool, data: r.data })))
+    : null;
 
   return (
     <Card title="Ask this archive" hint={provider.label}>
@@ -144,27 +176,158 @@ function AskPanel() {
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Enter") void ask();
+            if (event.key === "Enter") void ask(question);
           }}
         />
-        <button className="btn btn--primary" onClick={() => void ask()} disabled={busy}>
+        <button className="btn btn--primary" onClick={() => void ask(question)} disabled={busy || question.trim().length === 0}>
           {busy ? "Thinking…" : "Ask"}
         </button>
       </div>
+
+      <div className="chip-row" style={{ marginTop: 10 }}>
+        {suggestions.map((suggestion) => (
+          <button key={suggestion} className="chip" onClick={() => void ask(suggestion)} disabled={busy}>
+            {suggestion}
+          </button>
+        ))}
+      </div>
+
+      {preview ? (
+        <details style={{ marginTop: 12 }}>
+          <summary className="muted" style={{ fontSize: 12, cursor: "pointer" }}>
+            What will be sent
+          </summary>
+          <pre className="sql" style={{ maxHeight: 220 }}>{preview}</pre>
+        </details>
+      ) : null}
+
       {error ? <div className="callout" style={{ marginTop: 12 }}>{error}</div> : null}
       {answer ? (
         <div style={{ marginTop: 14 }}>
-          <p style={{ fontSize: 13.5, whiteSpace: "pre-wrap" }}>{answer}</p>
-          <div className="faint mono" style={{ fontSize: 10 }}>
-            tools used: {tools.join(", ")}
+          <p style={{ fontSize: 14, whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{answer}</p>
+          <div className="faint" style={{ fontSize: 11 }}>
+            Tools used: {tools.join(", ")}. Numbers come only from those results.
           </div>
         </div>
       ) : null}
       <div className="card__note">
-        The model may only quote numbers returned by the whitelisted tools below. It never computes statistics and never
-        sees message bodies.{" "}
-        {settings.aiProvider === "ollama" ? "Ollama runs on this machine." : "The Chrome model runs on-device."}
+        The model may only quote numbers returned by the whitelisted tools. It never computes statistics and never sees
+        message bodies. Every request is listed in the network log in Settings.
       </div>
+    </Card>
+  );
+}
+
+
+function NarrativeCard() {
+  const { snapshot, settings, aiReady, getProvider } = useStore();
+  const [chapters, setChapters] = useState<StoryChapter[] | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (!snapshot) return null;
+
+  const analysis = snapshot.analysis;
+  const input: StoryInput = {
+    window: {
+      start: analysis.meta.window_start,
+      end: analysis.meta.window_end,
+      events: analysis.totals.events,
+      active_days: analysis.totals.activeDays,
+      messages: analysis.totals.messages,
+      threads: analysis.totals.threads,
+      posts: analysis.totals.posts,
+    },
+    top_creators: analysis.attention.creators.slice(0, 8).map((c) => ({ name: c.name, score: c.score })),
+    categories: analysis.interests.links.categories.slice(0, 6).map((c) => ({ category: c.category, count: c.count })),
+    mirror: {
+      labels: analysis.mirror.labels.length,
+      supported: analysis.mirror.supportedCount,
+      unexplained: analysis.mirror.unexplainedCount,
+      unexplained_examples: analysis.mirror.metaOnly.slice(0, 5),
+    },
+    language: analysis.language.messages.slice(0, 4).map((l) => ({ lang: l.lang, share: l.share })),
+    findings: snapshot.discovery.findings.slice(0, 10).map((f) => ({ id: f.id, title: f.title, tier: f.tier, n: f.n })),
+  };
+
+  const generate = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await writeStory(getProvider(), input);
+      setChapters(result.chapters);
+      setNote(result.note);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card title="Write the narrative" hint="a private chapter summary, generated locally with your model">
+      {!aiReady ? (
+        <p className="muted" style={{ fontSize: 12.5 }}>
+          Connect a model in Settings to turn the findings into a short narrative. The model receives only the aggregate
+          summary below — no message text, no captions.
+        </p>
+      ) : !settings.ai.consent ? (
+        <p className="muted" style={{ fontSize: 12.5 }}>
+          Enable AI actions in Settings to generate a narrative.
+        </p>
+      ) : chapters === null ? (
+        <>
+          <p className="muted" style={{ fontSize: 12.5 }}>
+            Four or five chapters, built only from the counts and findings on this page. Every number it may use is in the
+            payload; it cannot invent new figures.
+          </p>
+          <button className="btn btn--primary" onClick={() => void generate()} disabled={busy}>
+            {busy ? "Writing…" : "Generate a narrative"}
+          </button>
+          <details style={{ marginTop: 8 }}>
+            <summary className="muted" style={{ fontSize: 11, cursor: "pointer" }}>
+              What will be sent
+            </summary>
+            <pre className="sql">{previewPayload(input)}</pre>
+          </details>
+        </>
+      ) : (
+        <>
+          <div className="stack">
+            {chapters.map((chapter, index) => (
+              <article key={`${chapter.title}-${index}`}>
+                <h3 style={{ fontFamily: "var(--display)", fontSize: 20, marginBottom: 4 }}>{chapter.title}</h3>
+                <p style={{ fontSize: 13.5, whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{chapter.body}</p>
+                {chapter.finding_ids.length > 0 ? (
+                  <div className="chip-row">
+                    {chapter.finding_ids.map((id) => {
+                      const finding = snapshot.discovery.findings.find((f) => f.id === id);
+                      return finding ? (
+                        <span className="chip" key={id}>
+                          {finding.title}
+                        </span>
+                      ) : null;
+                    })}
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </div>
+          {note ? <p className="card__note">{note}</p> : null}
+          <div className="btn-row" style={{ marginTop: 12 }}>
+            <button className="btn btn--sm" onClick={() => void generate()} disabled={busy}>
+              Regenerate
+            </button>
+            <button className="btn btn--sm btn--ghost" onClick={() => setChapters(null)}>
+              Clear
+            </button>
+          </div>
+          <div className="card__note">
+            Generated text, not a record. The numbers it cites came from the tool results; the framing is the model's.
+          </div>
+        </>
+      )}
+      {error ? <div className="callout" style={{ marginTop: 8 }}>{error}</div> : null}
     </Card>
   );
 }

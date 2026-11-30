@@ -18,6 +18,7 @@ coverage/
 fixtures/real/
 fixtures/generated/
 .playwright-mcp/
+.taste-skill/
 *.zip
 *.json.gz
 

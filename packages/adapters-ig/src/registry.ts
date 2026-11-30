@@ -25,6 +25,7 @@ import { messagesAdapter } from "./messages.ts";
 import {
   archivedPostsAdapter,
   deletedPostsAdapter,
+  reelsAdapter,
   notesAdapter,
   postsAdapter,
   profilePhotosAdapter,
@@ -49,7 +50,7 @@ import {
   recommendedTopicsAdapter,
   seeLessTopicsAdapter,
 } from "./meta.ts";
-import { devicesAdapter, profileAdapter } from "./profile.ts";
+import { devicesAdapter, profileAdapter, profileHistoryAdapter } from "./profile.ts";
 import {
   insightsAdapter,
   loginActivityAdapter,
@@ -65,6 +66,7 @@ import {
  */
 export const IG_ADAPTERS: Adapter[] = [
   profileAdapter,
+  profileHistoryAdapter,
   devicesAdapter,
 
   interestCategoriesAdapter,
@@ -108,6 +110,7 @@ export const IG_ADAPTERS: Adapter[] = [
   storiesAdapter,
   archivedPostsAdapter,
   deletedPostsAdapter,
+  reelsAdapter,
   profilePhotosAdapter,
   notesAdapter,
 

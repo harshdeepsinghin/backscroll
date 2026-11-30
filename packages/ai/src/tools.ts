@@ -19,13 +19,21 @@ export interface AiStatus {
   detail: string;
 }
 
+export interface ChatOptions {
+  signal?: AbortSignal;
+  json?: boolean;
+  temperature?: number;
+  maxTokens?: number;
+}
+
 export interface AiProvider {
   id: string;
   label: string;
   /** True when the provider needs no network at all. */
   local: boolean;
+  endpoint?: string;
   status(): Promise<AiStatus>;
-  chat(messages: ChatMessage[], options?: { signal?: AbortSignal }): Promise<string>;
+  chat(messages: ChatMessage[], options?: ChatOptions): Promise<string>;
 }
 
 export interface ToolResult {

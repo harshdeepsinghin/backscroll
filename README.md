@@ -4,18 +4,25 @@
 
 Most tools tell you *how much* you did. BackScroll works out *what the records mean* — locally, in the browser, with evidence behind every claim.
 
-- **Local-first, no account.** The export is read on your device. Nothing is uploaded.
+- **Local-first, no account.** The export is read on your device. Nothing is uploaded during analysis.
 - **Semantic, not just counting.** Searches, creators, link domains and your own words become signals and clusters you can inspect.
 - **Statistical, not vibes.** Change detection, concentration measures, rhythm analysis and Benjamini–Hochberg control on top of raw counts.
 - **Evidence for every finding.** Each claim is tagged **Fact**, **Pattern** or **Inference**, and carries the records it rests on.
 - **Honest about limits.** The export records *who* and *when*, not *what*. Where a metric cannot be derived, BackScroll says so instead of showing a zero.
 - **Speaks your language.** Devanagari, Tamil, Arabic, CJK and code-mixed Hinglish/Tanglish are repaired and handled, not mangled.
+- **Bring your own model.** Add a key for OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek or Mistral, or point at a local Ollama server. Without a model, every finding still carries its numbers and evidence.
 
 > Not affiliated with, endorsed by, or sponsored by Instagram or Meta.
 
 <p align="center">
+  <img src="docs/screenshots/import.png" width="100%" alt="BackScroll import screen" />
+</p>
+
+<p align="center">
   <img src="docs/screenshots/overview.png" width="49%" alt="Overview of an imported archive" />
   <img src="docs/screenshots/mirror.png" width="49%" alt="Meta's interest labels checked against your records" />
+  <img src="docs/screenshots/relationships.png" width="49%" alt="Conversation balance and reply times" />
+  <img src="docs/screenshots/interests.png" width="49%" alt="Search clusters, link categories and creator topics" />
 </p>
 
 ## What it does
@@ -39,11 +46,26 @@ Deliberately **not** built: profile viewers, "who blocked you", screen time, fri
 ## Privacy model
 
 - Parsing, statistics and clustering run in the tab.
-- The Content Security Policy blocks outbound connections by default. The only permitted target is a local Ollama server on `127.0.0.1`, and only if you enable narration.
+- No network calls are made during import or analysis. If you connect a model, requests go only to the endpoint you configure, and every request appears in **Settings → Network log**.
+- Keys live in `sessionStorage` by default and are forgotten when the tab closes. “Remember on this device” is a separate choice. Keys are never included in exports.
 - No analytics, no accounts, no telemetry.
 - Message bodies and other people's text are excluded from the analysis export.
 - Closing the tab discards the import. There is no on-disk archive to leak.
 - The **shape report** contains paths, statuses and counts only — no values — and is safe to paste into an issue.
+
+## Bring your own model
+
+The analysis does not need a model. Connecting one adds:
+
+- **Plain-language explanations** for any finding, under “Explain this finding”.
+- **Automatic cluster names** for the local semantic grouping of searches, creators and domains.
+- **Creator topics** inferred from the handles you engage with — the bridge from “who” to “what” that the export does not contain.
+- **A generated narrative** of four or five chapters, built only from the aggregate summary.
+- **Ask this archive**, with answers restricted to whitelisted aggregate tools.
+
+Supported: OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, DeepSeek, Mistral, any OpenAI-compatible endpoint, local Ollama, and Chrome’s built-in on-device model.
+
+What leaves the device is exactly what each action previews: finding numbers, cluster keywords, creator handles, or monthly totals. Never message bodies, captions, or other people’s text. The key goes from this tab straight to the provider; there is no BackScroll server.
 
 ## Getting your export
 
@@ -95,6 +117,10 @@ tools/fixture-gen        Synthetic export generator
 ```
 
 Data flow: **ZIP → adapters → canonical rows → deterministic analysis → discovery → UI**. Every event keeps `source_path` and `source_pointer`, so a finding can be traced back to the file and record that produced it.
+
+## Export formats we test against
+
+Adapters follow the documented 2024–2026 JSON shapes, including bare-array followers, `string_map_data` comments with placeholder `timestamp: 0`, nested post media with `exif_data`, `ig_stories`, `/media/posts_1.json`, `/recent_searches/word_or_phrase_searches.json`, and `follow_requests_you've_received.json`. The synthetic generator is not a substitute for a real export; shape reports from real archives are the most useful contribution.
 
 ## Limits worth knowing
 

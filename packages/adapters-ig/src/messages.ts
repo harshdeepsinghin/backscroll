@@ -28,7 +28,7 @@ export const messagesAdapter: Adapter = {
     "Secret and end-to-end encrypted chats may be missing from the export entirely.",
     "Only conversations are analysed. BackScroll never uploads, indexes or publishes message content.",
   ],
-  match: (path) => /\/messages\/inbox\/[^/]+\/message(_\d+)?\.json$/i.test(path),
+  match: (path) => /\/messages\/(inbox|message_requests)\/[^/]+\/message(_\d+)?\.json$/i.test(path),
   emptyShape: () => ({ records: 0 }),
   parse(raw: unknown, ctx: ParseContext): AdapterOutput {
     if (!isRecord(raw)) return { records: 0 };

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../store.tsx";
-import { Bars, LineChart, SplitBar } from "../components/charts.tsx";
+import { Bars, DivergingBars, LineChart, SplitBar } from "../components/charts.tsx";
 import { Card, Drawer, Empty, PageHead, Stat } from "../components/ui.tsx";
 import { date, fmt, minutes, monthYear, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
@@ -63,6 +63,23 @@ export function RelationshipsView() {
             <dt>Close friends</dt>
             <dd>{fmt(graph.closeFriends)}</dd>
           </dl>
+          {graph.mutualNames.length > 0 ? (
+            <div style={{ marginTop: 12 }}>
+              <div className="stat__label" style={{ marginBottom: 6 }}>
+                Mutual follows
+              </div>
+              <div className="chip-row">
+                {graph.mutualNames.slice(0, 8).map((name) => (
+                  <span className="chip" key={name}>
+                    {name}
+                  </span>
+                ))}
+                {graph.mutualNames.length > 8 ? (
+                  <span className="chip">+{graph.mutualNames.length - 8}</span>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
         </Card>
 
         <div className="stack">
@@ -74,7 +91,7 @@ export function RelationshipsView() {
                 <SplitBar
                   parts={[
                     { label: "You started", value: initiation * messages.initiations, color: "var(--accent)" },
-                    { label: "They started", value: (1 - initiation) * messages.initiations, color: "var(--teal)" },
+                    { label: "They started", value: (1 - initiation) * messages.initiations, color: "var(--accent)" },
                   ]}
                 />
                 <div className="card__note">
@@ -98,6 +115,19 @@ export function RelationshipsView() {
           </Card>
         </div>
       </div>
+
+      <Card title="Conversation balance" hint="sent / received" className="" >
+        <DivergingBars
+          rows={messages.topThreads.slice(0, 8).map((thread) => ({
+            label: thread.title,
+            left: thread.sent,
+            right: thread.received,
+          }))}
+        />
+        <div className="card__note">
+          Each row is one conversation. Length is message count on each side; the centre label names the person or group.
+        </div>
+      </Card>
 
       <Card title={t(lang, "relationships.threads")} hint="click a row for the timeline">
         {messages.topThreads.length === 0 ? (

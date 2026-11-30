@@ -46,6 +46,8 @@ function mediaCollectionAdapter(config: MediaCollectionConfig): Adapter {
       const media: MediaRow[] = [];
 
       rows.forEach((row, index) => {
+        const nestedMedia = Array.isArray(row["media"]) ? row["media"].filter(isRecord) : null;
+        const mediaItems = nestedMedia && nestedMedia.length > 0 ? nestedMedia : [row];
         const caption =
           typeof row["title"] === "string" && row["title"].trim() !== "" ? row["title"] : null;
         const ts = recordTimestampIso(row);
@@ -63,24 +65,20 @@ function mediaCollectionAdapter(config: MediaCollectionConfig): Adapter {
           emit,
         );
 
-        const metadata = isRecord(row["media_metadata"]) ? row["media_metadata"] : null;
-        if (metadata) {
-          for (const [mediaKey, value] of Object.entries(metadata)) {
-            if (!isRecord(value)) continue;
-            const uri = typeof value["uri"] === "string" ? value["uri"] : null;
-            if (!uri) continue;
-            media.push({
-              media_id: `m_${hash64(`${ctx.import_id}:${uri}`)}`,
-              path: uri,
-              kind: config.mediaKind === "mixed" ? guessMediaKind(uri) : config.mediaKind,
-              taken_at: recordTimestampIso(value) ?? ts,
-              lat: null,
-              lon: null,
-              exif: extractExif(value),
-              event_id: event.event_id,
-            });
-            void mediaKey;
-          }
+        for (const item of mediaItems) {
+          const uri = typeof item["uri"] === "string" ? item["uri"] : null;
+          if (!uri) continue;
+          const details = extractMediaDetails(item, uri);
+          media.push({
+            media_id: `m_${hash64(`${ctx.import_id}:${uri}`)}`,
+            path: uri,
+            kind: details.kind,
+            taken_at: recordTimestampIso(item) ?? ts,
+            lat: details.lat,
+            lon: details.lon,
+            exif: details.exif,
+            event_id: event.event_id,
+          });
         }
       });
 
@@ -95,21 +93,83 @@ function guessMediaKind(uri: string): string {
   return "photo";
 }
 
-function extractExif(value: Record<string, unknown>): Record<string, unknown> | null {
-  const photo = isRecord(value["photo_metadata"]) ? value["photo_metadata"] : null;
-  if (!photo) return null;
-  const exif = isRecord(photo["exif"]) ? photo["exif"] : null;
-  if (!exif) return null;
-  const lat = numberish(exif["latitude"] ?? photo["latitude"]);
-  const lon = numberish(exif["longitude"] ?? photo["longitude"]);
-  const out: Record<string, unknown> = {};
-  for (const key of ["camera_make", "camera_model", "iso", "focal_length", "exposure_time"]) {
-    if (exif[key] !== undefined) out[key] = exif[key];
+/**
+ * Real exports put EXIF under `media_metadata.photo_metadata.exif_data[]` (or
+ * the video equivalent), and the URI at the item level. Every field is
+ * optional: screenshots and re-encoded media arrive with no EXIF at all.
+ */
+function extractMediaDetails(
+  item: Record<string, unknown>,
+  uri: string,
+): { kind: string; lat: number | null; lon: number | null; exif: Record<string, unknown> | null } {
+  const metadata = isRecord(item["media_metadata"]) ? item["media_metadata"] : {};
+  const photo = isRecord(metadata["photo_metadata"]) ? metadata["photo_metadata"] : null;
+  const video = isRecord(metadata["video_metadata"]) ? metadata["video_metadata"] : null;
+  const kind = video ? "video" : photo ? "photo" : guessMediaKind(uri);
+
+  const candidates: unknown[] = [];
+  for (const group of [photo, video]) {
+    if (!group) continue;
+    if (Array.isArray(group["exif_data"])) candidates.push(...group["exif_data"]);
+    if (isRecord(group["exif"])) candidates.push(group["exif"]);
+    candidates.push(group);
   }
-  if (lat !== null) out["lat"] = lat;
-  if (lon !== null) out["lon"] = lon;
-  return Object.keys(out).length > 0 ? out : null;
+  candidates.push(item);
+
+  let lat: number | null = null;
+  let lon: number | null = null;
+  let source: Record<string, unknown> | null = null;
+  for (const candidate of candidates) {
+    if (!isRecord(candidate)) continue;
+    const nextLat = numberish(candidate["latitude"]);
+    const nextLon = numberish(candidate["longitude"]);
+    if (nextLat !== null && nextLon !== null) {
+      lat = nextLat;
+      lon = nextLon;
+      source = candidate;
+      break;
+    }
+    if (!source) source = candidate;
+  }
+
+  const exif: Record<string, unknown> = {};
+  if (source) {
+    const map: Record<string, string> = {
+      lens_make: "camera_make",
+      lens_model: "camera_model",
+      iso: "iso",
+      focal_length: "focal_length",
+      aperture: "aperture",
+      shutter_speed: "shutter_speed",
+      date_time_original: "taken_at_original",
+      software: "software",
+      camera_position: "camera_position",
+    };
+    for (const [from, to] of Object.entries(map)) {
+      if (source[from] !== undefined && source[from] !== "") exif[to] = source[from];
+    }
+  }
+  if (lat !== null) exif["lat"] = lat;
+  if (lon !== null) exif["lon"] = lon;
+
+  return {
+    kind,
+    lat,
+    lon,
+    exif: Object.keys(exif).length > 0 ? exif : null,
+  };
 }
+
+export const reelsAdapter = mediaCollectionAdapter({
+  id: "ig.reels",
+  dataset: "posts",
+  file: /\/media\/(reels|igtv_videos)\.json$|\/(reels|igtv_videos)\.json$/i,
+  keyHints: ["ig_reels_media", "ig_igtv_media", "media"],
+  title: "Reels and IGTV",
+  description: "Reels and long-form videos you published.",
+  kind: "post",
+  mediaKind: "mixed",
+});
 
 function numberish(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) return value;

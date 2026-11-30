@@ -1,5 +1,5 @@
 import { useStore } from "../store.tsx";
-import { Bars, Gauge, LineChart, SplitBar } from "../components/charts.tsx";
+import { Gauge, LineChart, SplitBar, Treemap } from "../components/charts.tsx";
 import { Card, Empty, PageHead, Stat } from "../components/ui.tsx";
 import { date, fmt, minutes, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
@@ -15,6 +15,19 @@ export function AttentionView() {
     Object.entries(row).reduce((n, [key, value]) => (key === "month" ? n : n + Number(value ?? 0)), 0),
   );
   const weights = attention.weights;
+  const treemapTop = attention.creators.slice(0, 7).map((creator) => ({ label: creator.name, value: creator.score }));
+  const restScore = attention.creators.slice(7).reduce((n, creator) => n + creator.score, 0);
+  const treemapRows = restScore > 0
+    ? [...treemapTop, { label: `${attention.creators.length - 7} others`, value: Math.round(restScore) }]
+    : treemapTop;
+  const medianBurst = attention.sessions.medianMinutes === null
+    ? "—"
+    : attention.sessions.medianMinutes < 1
+      ? "<1 min"
+      : `${Math.round(attention.sessions.medianMinutes)} min`;
+  const longestBurst = attention.sessions.longestMinutes === null
+    ? "—"
+    : `${Math.round(attention.sessions.longestMinutes)} min`;
 
   return (
     <>
@@ -40,8 +53,8 @@ export function AttentionView() {
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "attention.top")} hint="weighted score">
-          <Bars rows={attention.creators.slice(0, 14).map((c) => ({ label: c.name, value: c.score }))} />
+        <Card title={t(lang, "attention.top")} hint="area = score">
+          <Treemap rows={treemapRows} height={280} />
           <div className="card__note">
             Weights: like {weights.like} · save {weights.save} · comment {weights.comment} · view {weights.view} · watch{" "}
             {weights.watch} · story {weights.story} · profile search {weights.profile_search}. Adjust them in Settings.
@@ -52,8 +65,16 @@ export function AttentionView() {
           <Card title={t(lang, "attention.concentration")} hint={`HHI ${ratio(attention.concentration?.hhi ?? null)}`}>
             <SplitBar
               parts={[
-                { label: "Top 10", value: attention.concentration?.top10Share ?? 0, color: "var(--accent)" },
-                { label: "Everyone else", value: 1 - (attention.concentration?.top10Share ?? 0), color: "var(--surface-2)" },
+                {
+                  label: "Top 10",
+                  value: (attention.concentration?.top10Share ?? 0) * attention.totalSignals,
+                  color: "var(--accent)",
+                },
+                {
+                  label: "Everyone else",
+                  value: (1 - (attention.concentration?.top10Share ?? 0)) * attention.totalSignals,
+                  color: "var(--surface-2)",
+                },
               ]}
             />
             <div className="card__note">
@@ -68,7 +89,7 @@ export function AttentionView() {
             ) : (
               <div className="grid grid--2">
                 <Stat label="Bursts" value={fmt(attention.sessions.count)} note="separated by 10+ minutes" />
-                <Stat label="Median length" value={minutes(attention.sessions.medianMinutes)} note={`longest ${minutes(attention.sessions.longestMinutes)}`} />
+                <Stat label="Median length" value={medianBurst} note={`longest ${longestBurst}`} />
               </div>
             )}
             <div className="card__note">

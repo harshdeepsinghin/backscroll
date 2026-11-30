@@ -139,3 +139,48 @@ export const devicesAdapter: Adapter = {
     return { events: emit.events, records: parsed };
   },
 };
+
+
+/** Profile field changes (bio, username, name) recorded by Meta. */
+export const profileHistoryAdapter: Adapter = {
+  id: "ig.profile_changes",
+  version: "1",
+  dataset: "profile_changes",
+  title: "Profile changes",
+  description: "Changes to your name, username and bio, where Meta records them.",
+  formats: ["json"],
+  fixtures: ["profile-changes-en"],
+  match: (path) => /personal_information\/profile_changes\.json$/i.test(path),
+  emptyShape: () => ({ records: 0 }),
+  parse(raw, ctx) {
+    const rows = findArray(raw, ["profile_profile_change", "changes"]);
+    const emit = emptyEmit();
+    let parsed = 0;
+    rows.forEach((row, index) => {
+      const fields = labeledFields(row);
+      const text =
+        fieldValue(fields, ["new value", "new", "value", "change", "title"]) ??
+        (typeof row["title"] === "string" ? row["title"] : null);
+      simpleEvent(
+        {
+          ctx,
+          pointer: `changes[${index}]`,
+          kind: "profile_change",
+          dataset: "profile_changes",
+          direction: "self",
+          actor_entity: "self",
+          ts: recordTimestampIso(row),
+          text,
+          payload: {
+            kind: "profile_change",
+            previous: fieldValue(fields, ["previous value", "previous", "old", "old value"]),
+            field: fieldValue(fields, ["field", "property"]),
+          },
+        },
+        emit,
+      );
+      parsed += 1;
+    });
+    return { events: emit.events, records: parsed };
+  },
+};

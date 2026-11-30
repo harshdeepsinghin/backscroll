@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../store.tsx";
-import { Heatmap, LineChart } from "../components/charts.tsx";
+import { DayClock, Heatmap, LineChart } from "../components/charts.tsx";
 import { Card, Empty, PageHead, Stat } from "../components/ui.tsx";
 import { fmt, hour, pct, weekdayName } from "../format.ts";
 import { t } from "../i18n.ts";
@@ -110,8 +110,10 @@ export function RhythmView() {
       </div>
 
       <div className="grid grid--2" style={{ marginTop: 18 }}>
-        <Card title="Activity by hour" hint="all actions">
-          <LineChart values={rhythm.hourTotals} labels={Array.from({ length: 24 }, (_, i) => String(i))} height={150} format={(v) => fmt(v)} />
+        <Card title="Day clock" hint="all actions, local time">
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <DayClock hours={rhythm.hourTotals} size={220} />
+          </div>
         </Card>
         <Card title="Activity by weekday" hint="all actions">
           <LineChart

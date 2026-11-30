@@ -115,16 +115,16 @@ function Shell() {
         </div>
 
         <div className="rail__foot">
-          <strong>Nothing leaves this tab.</strong>
+          <strong>Nothing leaves this tab unless you connect a model.</strong>
           <br />
-          No network calls, no analytics, no account. AGPL-3.0. Not affiliated with Instagram or Meta.
+          No account, no analytics. AGPL-3.0. Not affiliated with Instagram or Meta.
         </div>
       </nav>
 
       <div className="main">
         <div className="topbar">
           <div className="topbar__meta">
-            <span className="chip chip--accent">● {t(lang, "common.privacy")}</span>
+            <span className="chip chip--accent">● Local-first</span>
             <span className="topbar__file">{snapshot.fileName}</span>
             {snapshot.analysis.meta.window_start && snapshot.analysis.meta.window_end ? (
               <span className="faint">

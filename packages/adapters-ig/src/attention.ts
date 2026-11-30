@@ -57,8 +57,9 @@ function attentionAdapter(config: AttentionConfig): Adapter {
         else if (config.targetSource === "author-field")
           target = fieldValue(fields, ["author", "account", "username", "name", "creator"]);
         else if (config.targetSource === "media-owner") {
+          if (typeof row["media_owner"] === "string") target = row["media_owner"];
           const media = Array.isArray(row["media_list_data"]) ? row["media_list_data"][0] : null;
-          if (media && typeof media === "object") target = accountName(media as Record<string, unknown>);
+          if (!target && media && typeof media === "object") target = accountName(media as Record<string, unknown>);
         }
 
         let ts = recordTimestampIso(row);

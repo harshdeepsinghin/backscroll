@@ -46,7 +46,7 @@ export function LineChart({ values, labels, height = 170, color = "accent", area
       ) : null}
       <polyline className={lineClass} points={points} />
       {n <= 40
-        ? values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={1.8} fill={color === "teal" ? "var(--teal)" : "var(--accent)"} />)
+        ? values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={1.8} fill="var(--accent)" />)
         : null}
       {labelIndexes.map((i) => (
         <text key={i} className="chart__axis" x={x(i)} y={height - 4} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>
@@ -64,7 +64,7 @@ interface StackedBarChartProps {
   format?: (value: number) => string;
 }
 
-const SERIES_COLORS = ["var(--accent)", "var(--teal)", "var(--gold)", "#8d8270"];
+const SERIES_COLORS = ["var(--accent)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)"];
 
 export function StackedBarChart({ series, labels, height = 170, format = compact }: StackedBarChartProps) {
   if (labels.length === 0) return <div className="empty">No series to plot.</div>;
@@ -250,4 +250,276 @@ function axisLabel(label: string | undefined): string {
   if (!label) return "";
   if (/^\d{4}-\d{2}$/.test(label)) return `${shortMonth(label)} ${label.slice(2, 4)}`;
   return label;
+}
+
+/** A 24-hour radial clock: one bar per hour, the peak called out in the middle. */
+export function DayClock({ hours, size = 250 }: { hours: number[]; size?: number }) {
+  const values = hours.length === 24 ? hours : [...hours, ...new Array(24).fill(0)].slice(0, 24);
+  const max = Math.max(...values, 1);
+  const peak = values.indexOf(max);
+  const cx = size / 2;
+  const cy = size / 2;
+  const inner = size * 0.235;
+  const outer = size * 0.415;
+  const total = values.reduce((a, b) => a + b, 0);
+  const labels = [0, 6, 12, 18];
+
+  const point = (radius: number, angle: number) => [
+    cx + radius * Math.cos(angle),
+    cy + radius * Math.sin(angle),
+  ] as const;
+
+  return (
+    <svg
+      className="chart"
+      viewBox={`0 0 ${size} ${size}`}
+      role="img"
+      aria-label={`Activity by hour, peak at ${peak}:00`}
+    >
+      <circle cx={cx} cy={cy} r={outer + 7} fill="none" stroke="var(--border)" />
+      <circle cx={cx} cy={cy} r={inner - 5} fill="none" stroke="var(--border)" strokeDasharray="2 4" />
+      {values.map((count, hour) => {
+        const angle = (hour / 24) * Math.PI * 2 - Math.PI / 2;
+        const next = ((hour + 0.78) / 24) * Math.PI * 2 - Math.PI / 2;
+        const radius = inner + (count / max) * (outer - inner);
+        const [x0, y0] = point(inner, angle);
+        const [x1, y1] = point(radius, angle);
+        const [x2, y2] = point(radius, next);
+        const [x3, y3] = point(inner, next);
+        const path = [
+          `M ${x0} ${y0}`,
+          `L ${x1} ${y1}`,
+          `A ${radius} ${radius} 0 0 1 ${x2} ${y2}`,
+          `L ${x3} ${y3}`,
+          `A ${inner} ${inner} 0 0 0 ${x0} ${y0}`,
+          "Z",
+        ].join(" ");
+        return (
+          <path
+            key={hour}
+            d={path}
+            fill={count === max ? "var(--accent)" : "var(--accent)"}
+            opacity={count === 0 ? 0.12 : 0.28 + 0.62 * (count / max)}
+          >
+            <title>{`${String(hour).padStart(2, "0")}:00 — ${count} actions`}</title>
+          </path>
+        );
+      })}
+      {labels.map((hour) => {
+        const angle = (hour / 24) * Math.PI * 2 - Math.PI / 2;
+        const [x, y] = point(outer + 18, angle);
+        return (
+          <text
+            key={hour}
+            x={x}
+            y={y + 3}
+            textAnchor="middle"
+            className="chart__axis"
+            style={{ fontSize: 9 }}
+          >
+            {String(hour).padStart(2, "0")}
+          </text>
+        );
+      })}
+      <text x={cx} y={cy - 2} textAnchor="middle" style={{ fontFamily: "var(--display)", fontSize: 24, fill: "var(--ink)" }}>
+        {String(peak).padStart(2, "0")}:00
+      </text>
+      <text x={cx} y={cy + 16} textAnchor="middle" style={{ fontSize: 10, fill: "var(--muted)" }}>
+        peak hour
+      </text>
+      <text x={cx} y={cy + 34} textAnchor="middle" style={{ fontSize: 9, fill: "var(--faint)" }}>
+        {total.toLocaleString()} actions
+      </text>
+    </svg>
+  );
+}
+
+interface TreemapRow {
+  label: string;
+  value: number;
+}
+
+interface Rect {
+  item: TreemapRow;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** A mosaic of creators: area is weighted attention. */
+export function Treemap({ rows, height = 280 }: { rows: TreemapRow[]; height?: number }) {
+  const items = rows.filter((row) => row.value > 0).slice(0, 10);
+  if (items.length === 0) return <div className="empty">No attention signals.</div>;
+  const width = 620;
+  const rects = mosaic(items, 0, 0, width, height);
+  const max = Math.max(...items.map((item) => item.value), 1);
+  return (
+    <svg className="chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Attention by creator">
+      {rects.map((rect) => {
+        const opacity = 0.18 + 0.72 * (rect.item.value / max);
+        const large = rect.w > 74 && rect.h > 34;
+        return (
+          <g key={rect.item.label}>
+            <rect
+              x={rect.x + 1}
+              y={rect.y + 1}
+              width={Math.max(0, rect.w - 2)}
+              height={Math.max(0, rect.h - 2)}
+              rx={3}
+              fill="var(--accent)"
+              opacity={opacity}
+            >
+              <title>{`${rect.item.label} — ${rect.item.value}`}</title>
+            </rect>
+            {large ? (
+              <>
+                <text x={rect.x + 9} y={rect.y + 21} style={{ fontSize: 13, fill: opacity > 0.55 ? "#f7fbf9" : "var(--ink)" }}>
+                  {rect.item.label.length > 22 ? `${rect.item.label.slice(0, 21)}…` : rect.item.label}
+                </text>
+                <text
+                  x={rect.x + 9}
+                  y={rect.y + 36}
+                  style={{ fontFamily: "var(--mono)", fontSize: 10.5, fill: opacity > 0.55 ? "#dfeeea" : "var(--muted)" }}
+                >
+                  {rect.item.value.toFixed(0)}
+                </text>
+              </>
+            ) : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function mosaic(items: TreemapRow[], x: number, y: number, w: number, h: number, vertical = true): Rect[] {
+  if (items.length === 0) return [];
+  if (items.length === 1) return [{ item: items[0] as TreemapRow, x, y, w, h }];
+  const total = items.reduce((n, item) => n + item.value, 0);
+  if (total <= 0) return [];
+  let acc = 0;
+  let cutoff = 0;
+  while (cutoff < items.length - 1 && acc < total / 2) {
+    acc += items[cutoff]?.value ?? 0;
+    cutoff += 1;
+  }
+  cutoff = Math.max(1, Math.min(items.length - 1, cutoff));
+  const first = items.slice(0, cutoff);
+  const second = items.slice(cutoff);
+  const firstTotal = first.reduce((n, item) => n + item.value, 0);
+  const ratio = Math.min(0.92, Math.max(0.08, firstTotal / total));
+  if (vertical) {
+    return [
+      ...mosaic(first, x, y, w * ratio, h, false),
+      ...mosaic(second, x + w * ratio, y, w * (1 - ratio), h, false),
+    ];
+  }
+  return [
+    ...mosaic(first, x, y, w, h * ratio, true),
+    ...mosaic(second, x, y + h * ratio, w, h * (1 - ratio), true),
+  ];
+}
+
+/** Stacked monthly areas for a handful of categories. */
+export function StackedArea({
+  series,
+  labels,
+  height = 210,
+}: {
+  series: Array<{ label: string; values: number[] }>;
+  labels: string[];
+  height?: number;
+}) {
+  if (labels.length === 0) return <div className="empty">No monthly categories.</div>;
+  const width = 760;
+  const pad = { left: 38, right: 10, top: 10, bottom: 22 };
+  const innerW = width - pad.left - pad.right;
+  const innerH = height - pad.top - pad.bottom;
+  const totals = labels.map((_, i) => series.reduce((n, s) => n + (s.values[i] ?? 0), 0));
+  const max = Math.max(...totals, 1);
+  const x = (i: number) => pad.left + (i * innerW) / Math.max(1, labels.length - 1);
+  const y = (v: number) => pad.top + innerH - (v / max) * innerH;
+  const colors = ["var(--accent)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "#9fb3ae"];
+  const cumulative = labels.map(() => 0);
+  const paths = series.map((s) => {
+    const top: string[] = [];
+    const bottom: string[] = [];
+    labels.forEach((_, i) => {
+      const base = cumulative[i] ?? 0;
+      const next = base + (s.values[i] ?? 0);
+      top.push(`${x(i).toFixed(1)},${y(next).toFixed(1)}`);
+      bottom.unshift(`${x(i).toFixed(1)},${y(base).toFixed(1)}`);
+      cumulative[i] = next;
+    });
+    return `M ${top.join(" L ")} L ${bottom.join(" L ")} Z`;
+  });
+  const labelEvery = Math.ceil(labels.length / 6);
+  return (
+    <div>
+      <svg className="chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Monthly category mix">
+        {[0, 0.5, 1].map((f) => (
+          <g key={f}>
+            <line className="chart__grid" x1={pad.left} x2={width - pad.right} y1={y(max * f)} y2={y(max * f)} />
+            <text className="chart__axis" x={pad.left - 6} y={y(max * f) + 3} textAnchor="end">
+              {Math.round(max * f)}
+            </text>
+          </g>
+        ))}
+        {paths.map((path, index) => (
+          <path key={series[index]?.label ?? index} d={path} fill={colors[index % colors.length]} opacity={0.88} />
+        ))}
+        {labels.map((label, i) =>
+          i % labelEvery === 0 ? (
+            <text key={label} className="chart__axis" x={x(i)} y={height - 4} textAnchor="middle">
+              {axisLabel(label)}
+            </text>
+          ) : null,
+        )}
+      </svg>
+      <div className="legend">
+        {series.map((s, index) => (
+          <span key={s.label}>
+            <i style={{ background: colors[index % colors.length] }} />
+            {s.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Conversation balance: you on the left, them on the right, from a centre axis. */
+export function DivergingBars({
+  rows,
+}: {
+  rows: Array<{ label: string; left: number; right: number }>;
+}) {
+  if (rows.length === 0) return <div className="empty">No conversation data.</div>;
+  const max = Math.max(...rows.flatMap((row) => [row.left, row.right]), 1);
+  return (
+    <div>
+      <div className="diverge">
+        {rows.map((row) => (
+          <div className="diverge__row" key={row.label}>
+            <span className="diverge__side diverge__side--left">
+              <span className="diverge__value">{row.left}</span>
+              <span className="diverge__bar diverge__bar--you" style={{ width: `${(row.left / max) * 100}%` }} />
+            </span>
+            <span className="diverge__label" title={row.label}>
+              {row.label}
+            </span>
+            <span className="diverge__side diverge__side--right">
+              <span className="diverge__bar diverge__bar--them" style={{ width: `${(row.right / max) * 100}%` }} />
+              <span className="diverge__value">{row.right}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="legend">
+        <span><i style={{ background: "var(--accent)" }} /> Sent by you</span>
+        <span><i style={{ background: "var(--gold)" }} /> Received</span>
+      </div>
+    </div>
+  );
 }

@@ -1,6 +1,7 @@
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Finding } from "@backscroll/discover";
 import type { ImportResult } from "@backscroll/schema";
+import { explainFinding, previewPayload } from "@backscroll/ai";
 import { useStore, type Verdict } from "../store.tsx";
 import { date, fmt, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
@@ -216,7 +217,33 @@ export function EvidenceDrawer({
   data: ImportResult;
   onClose: () => void;
 }) {
-  const { settings, verdicts, setVerdict } = useStore();
+  const { settings, verdicts, setVerdict, aiReady, getProvider } = useStore();
+  const [explanation, setExplanation] = useState<string | null>(null);
+  const [explainBusy, setExplainBusy] = useState(false);
+  const [explainError, setExplainError] = useState<string | null>(null);
+
+  const explainInput = {
+    title: finding.title,
+    body: finding.body,
+    tier: finding.tier,
+    n: finding.n,
+    effect: finding.effect_size,
+    qValue: finding.q_value,
+    caveats: finding.caveats,
+  };
+
+  const explain = async () => {
+    setExplainBusy(true);
+    setExplainError(null);
+    try {
+      const text = await explainFinding(getProvider(), explainInput);
+      setExplanation(text);
+    } catch (cause) {
+      setExplainError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setExplainBusy(false);
+    }
+  };
 
   const rows = useMemo(() => {
     const aliases = new Set(finding.evidence.datasets.flatMap((d) => DATASET_ALIASES[d] ?? [d]));
@@ -330,6 +357,28 @@ export function EvidenceDrawer({
         <>
           <h3>Query</h3>
           <pre className="sql">{finding.evidence.sql}</pre>
+        </>
+      ) : null}
+
+      {aiReady && settings.ai.consent ? (
+        <>
+          <h3>Explain it in plain language</h3>
+          {explanation ? (
+            <p className="finding__body" style={{ whiteSpace: "pre-wrap" }}>{explanation}</p>
+          ) : (
+            <>
+              <button className="btn btn--sm" onClick={() => void explain()} disabled={explainBusy}>
+                {explainBusy ? "Thinking…" : "Explain this finding"}
+              </button>
+              <details style={{ marginTop: 8 }}>
+                <summary className="muted" style={{ fontSize: 11, cursor: "pointer" }}>
+                  What will be sent
+                </summary>
+                <pre className="sql">{previewPayload(explainInput)}</pre>
+              </details>
+            </>
+          )}
+          {explainError ? <div className="callout" style={{ marginTop: 8 }}>{explainError}</div> : null}
         </>
       ) : null}
 

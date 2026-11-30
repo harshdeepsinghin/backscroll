@@ -54,7 +54,7 @@ export const loginActivityAdapter: Adapter = {
 
 /** Privacy and profile status change history. */
 export const profileChangesAdapter: Adapter = {
-  id: "ig.profile_changes",
+  id: "ig.privacy_changes",
   version: "1",
   dataset: "profile_changes",
   title: "Profile and privacy changes",

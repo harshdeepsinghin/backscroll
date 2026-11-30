@@ -61,7 +61,7 @@ function searchAdapter(id: string, kind: EventKind, file: RegExp, title: string,
 export const keywordSearchesAdapter = searchAdapter(
   "ig.searches.keyword",
   "search_keyword",
-  /\/searches\/.*(word_and_phrase|recent_search|keyword).*\.json$|\/word_and_phrase_history\.json$/i,
+  /(word_or_phrase_searches|word_and_phrase_history|keyword_search)\.json$/i,
   "Search terms",
   "Words and phrases you typed into Instagram search.",
 );
@@ -69,7 +69,7 @@ export const keywordSearchesAdapter = searchAdapter(
 export const profileSearchesAdapter = searchAdapter(
   "ig.searches.profile",
   "search_profile",
-  /\/searches\/.*profile.*\.json$|\/profile_searches\.json$/i,
+  /(account_searches|profile_searches|profile_search)\.json$/i,
   "Profile searches",
   "Accounts you searched for by name.",
 );
@@ -77,7 +77,7 @@ export const profileSearchesAdapter = searchAdapter(
 export const hashtagSearchesAdapter = searchAdapter(
   "ig.searches.hashtag",
   "search_hashtag",
-  /\/searches\/.*(hashtag|tag).*\.json$|\/hashtag_searches\.json$/i,
+  /(hashtag_searches|tag_searches)\.json$/i,
   "Hashtag searches",
   "Hashtags you searched for.",
 );

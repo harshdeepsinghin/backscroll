@@ -1,7 +1,7 @@
 import { useStore } from "../store.tsx";
-import { Bars, Heatmap, LineChart, SplitBar } from "../components/charts.tsx";
+import { Bars, DayClock, LineChart, SplitBar } from "../components/charts.tsx";
 import { Card, CoveragePill, FindingCard, PageHead, Stat } from "../components/ui.tsx";
-import { date, fmt, month, pct } from "../format.ts";
+import { date, fmt, hour, month, pct } from "../format.ts";
 import { t } from "../i18n.ts";
 import type { Finding } from "@backscroll/discover";
 
@@ -76,7 +76,7 @@ export function OverviewView({
         <Card title={t(lang, "overview.coverage")} hint={`${Math.round(coverage.score * 100)}% complete`}>
           <SplitBar
             parts={[
-              { label: "Present", value: coverage.present, color: "var(--teal)" },
+              { label: "Present", value: coverage.present, color: "var(--accent)" },
               { label: "Partial", value: coverage.partial, color: "var(--gold)" },
               { label: "HTML only", value: coverage.htmlOnly, color: "#b9a58a" },
               { label: "Absent", value: coverage.absent, color: "var(--surface-2)" },
@@ -147,8 +147,10 @@ export function OverviewView({
         <Card title="Attention over time" hint="Monthly weighted signals">
           <LineChart values={monthlySignals} labels={analysis.attention.monthly.map((m) => m.month)} height={150} />
         </Card>
-        <Card title="When you are active" hint="Local time · recorded actions">
-          <Heatmap cells={analysis.rhythm.cells} />
+        <Card title="When you are active" hint={`peak ${hour(analysis.rhythm.peakHour)} · local time`}>
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <DayClock hours={analysis.rhythm.hourTotals} size={230} />
+          </div>
         </Card>
       </div>
 

@@ -18,7 +18,9 @@ const STOPWORDS = new Set(
   gone good great thanks thank please pls plz bro dude man guys bhai yaar kya hai hain nahi na toh bhi aur ek
   ka ki ke ko se me mein par kuch koi sab log baat kar karo raha rahi the tha thi hoga hui hua matlab acha
   achha abhi kal aaj wala wali yeh ye wo woh kyun kyunki lekin phir toh hi best make plan today
-  tomorrow weekend need want new day time good cold warm little bit lot thing things people way`.split(/\s+/),
+  tomorrow weekend need want new day time good cold warm little bit lot thing things people way
+  है हैं का की के को में से पर और भी तो यह वह मैं तुम आप हम क्या कैसे क्यों नहीं हाँ एक था थी थे
+  हो हूँ कर रहा रही लिए बहुत कुछ सब कोई ये वो जो कि भी अब यहाँ वहाँ`.split(/\s+/),
 );
 
 const WORD_RE = /[\p{L}\p{N}\p{M}]+/gu;

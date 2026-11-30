@@ -150,7 +150,8 @@ export function fieldHref(fields: LabeledField[], aliases: string[] = []): strin
 }
 
 export function fieldTimestamp(fields: LabeledField[]): number | null {
-  const hit = fields.find((f) => f.timestamp !== null);
+  // `timestamp: 0` is a placeholder on settings fields, not 1970.
+  const hit = fields.find((f) => f.timestamp !== null && f.timestamp > 0);
   return hit?.timestamp ?? null;
 }
 
@@ -159,14 +160,14 @@ export function recordTimestamp(record: Record<string, unknown>): number | null 
   const direct = ["timestamp", "creation_timestamp", "creation_time", "taken_at", "time"];
   for (const key of direct) {
     const ts = readTimestamp(record[key]);
-    if (ts !== null) return ts;
+    if (ts !== null && ts > 0) return ts;
   }
   const fromFields = fieldTimestamp(labeledFields(record));
   if (fromFields !== null) return fromFields;
   for (const value of Object.values(record)) {
     if (!isRecord(value)) continue;
     const ts = readTimestamp(value["timestamp"]);
-    if (ts !== null) return ts;
+    if (ts !== null && ts > 0) return ts;
   }
   return null;
 }

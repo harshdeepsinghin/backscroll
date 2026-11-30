@@ -50,6 +50,12 @@ export const myAdapter: Adapter = {
 - Register it in `packages/adapters-ig/src/registry.ts`.
 - Add fixtures (English + one non-English locale) in `tools/fixture-gen`.
 
+## AI tasks
+
+- A prompt may only quote numbers returned by a tool result. Never let a model compute, estimate or recall a figure.
+- Every AI action must show a payload preview and go through the guarded fetch and network log.
+- Add a test with a fake provider for any new task; do not call a real API in CI.
+
 ## Commits and PRs
 
 - Small, focused commits with a clear message. Conventional prefixes (`feat:`, `fix:`, `docs:`) are welcome but not enforced.

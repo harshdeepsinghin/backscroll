@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useStore } from "../store.tsx";
 import { clusterTexts, createHashEmbedder, labelClusters, type Cluster } from "@backscroll/semantic";
-import { Bars, LineChart } from "../components/charts.tsx";
+import { labelCreators, nameClusters, previewPayload } from "@backscroll/ai";
+import { Bars, LineChart, StackedArea } from "../components/charts.tsx";
 import { Card, Empty, PageHead, Stat } from "../components/ui.tsx";
 import { date, fmt, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
@@ -124,6 +125,23 @@ export function InterestsView() {
         </Card>
       </div>
 
+      {interests.links.monthlyCategories.length > 0 && interests.links.categories.length > 0 ? (
+        <Card title="Link categories over time" hint="monthly opens" className="" >
+          <StackedArea
+            labels={interests.links.monthlyCategories.map((row) => row.month)}
+            series={interests.links.categories.slice(0, 4).map((category) => ({
+              label: category.category,
+              values: interests.links.monthlyCategories.map((row) => row.counts[category.category] ?? 0),
+            }))}
+            height={220}
+          />
+          <div className="card__note">
+            The top four categories by total link opens. A colour does not mean a judgement; it is the same category in
+            every month.
+          </div>
+        </Card>
+      ) : null}
+
       <Card title={t(lang, "interests.ladder")} hint="search → watch → like → save → comment → react">
         {interests.creatorLadder.length === 0 ? (
           <Empty>No creator-level signals.</Empty>
@@ -164,6 +182,8 @@ export function InterestsView() {
           is a count of records, not a measure of interest.
         </div>
       </Card>
+
+      <CreatorTopics />
 
       <div className="grid grid--2" style={{ marginTop: 18 }}>
         <Card title="Your own words" hint="captions, comments and notes">
@@ -214,10 +234,12 @@ export function InterestsView() {
 
 
 function SemanticTopics() {
-  const { snapshot } = useStore();
+  const { snapshot, aiReady, settings, getProvider } = useStore();
   const [clusters, setClusters] = useState<Cluster[] | null>(null);
   const [overrides, setOverrides] = useState<Record<number, string>>({});
   const [busy, setBusy] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
   if (!snapshot) return null;
 
   const topics = clusters ? labelClusters(clusters, overrides) : [];
@@ -239,8 +261,9 @@ function SemanticTopics() {
       {clusters === null ? (
         <>
           <p className="muted" style={{ fontSize: 12.5 }}>
-            Group your searches, creators and domains by meaning rather than by exact words. This runs entirely in the
-            browser using a deterministic hashing embedder, so it works offline and needs no download.
+            Group your searches by meaning rather than exact words. This runs entirely in the browser using a
+            deterministic hashing embedder, so it works offline and needs no download. With fewer than eight searches it
+            falls back to creators and domains.
           </p>
           <button className="btn btn--primary" onClick={() => void run()} disabled={busy}>
             {busy ? "Clustering…" : "Cluster these signals"}
@@ -272,14 +295,47 @@ function SemanticTopics() {
             ))}
           </div>
           <div className="card__note">
-            Keywords are c-TF-IDF terms from the cluster itself, so the label is always traceable to real text. Rename a
-            cluster and the name stays in this tab. A multilingual transformer embedder is available in the SDK but is not
-            downloaded by default.
+            Keywords are c-TF-IDF terms from the cluster itself, so the label is always traceable to real text. Click a
+            name to rename it; the name stays in this tab. A multilingual transformer embedder is available in the SDK but
+            is not downloaded by default.
           </div>
           <div className="btn-row" style={{ marginTop: 10 }}>
             <button className="btn btn--sm" onClick={() => void run()} disabled={busy}>
               Re-cluster
             </button>
+            {aiReady && settings.ai.consent ? (
+              <button
+                className="btn btn--sm"
+                disabled={aiBusy}
+                onClick={() => {
+                  setAiBusy(true);
+                  setAiError(null);
+                  void nameClusters(
+                    getProvider(),
+                    topics.map((topic) => ({
+                      id: topic.clusterId,
+                      keywords: topic.keywords,
+                      members: topic.members.slice(0, 8),
+                    })),
+                  )
+                    .then((named) => {
+                      setOverrides((previous) => {
+                        const next = { ...previous };
+                        for (const item of named) next[item.id] = item.label;
+                        return next;
+                      });
+                    })
+                    .catch((cause: unknown) => setAiError(cause instanceof Error ? cause.message : String(cause)))
+                    .finally(() => setAiBusy(false));
+                }}
+              >
+                {aiBusy ? "Naming…" : "Name with AI"}
+              </button>
+            ) : (
+              <span className="muted" style={{ fontSize: 11, alignSelf: "center" }}>
+                Connect a model in Settings to name clusters automatically.
+              </span>
+            )}
             <button
               className="btn btn--sm btn--ghost"
               onClick={() => {
@@ -290,6 +346,22 @@ function SemanticTopics() {
               Clear
             </button>
           </div>
+          {aiReady && settings.ai.consent ? (
+            <details style={{ marginTop: 8 }}>
+              <summary className="muted" style={{ fontSize: 11, cursor: "pointer" }}>
+                What will be sent to name these
+              </summary>
+              <pre className="sql">
+                {previewPayload(
+                  topics.map((topic) => ({
+                    keywords: topic.keywords,
+                    members: topic.members.slice(0, 8),
+                  })),
+                )}
+              </pre>
+            </details>
+          ) : null}
+          {aiError ? <div className="callout" style={{ marginTop: 8 }}>{aiError}</div> : null}
         </>
       )}
     </Card>
@@ -297,13 +369,143 @@ function SemanticTopics() {
 }
 
 function semanticTexts(snapshot: NonNullable<ReturnType<typeof useStore>["snapshot"]>): string[] {
-  const texts = new Set<string>();
-  for (const row of snapshot.analysis.interests.searches.top.slice(0, 80)) texts.add(row.query);
-  for (const creator of snapshot.analysis.attention.creators.slice(0, 40)) texts.add(creator.name.replace(/[._]/g, " "));
-  for (const domain of snapshot.analysis.interests.links.topDomains.slice(0, 30)) {
+  // Cluster the questions you asked, not a mixture of handles, domains and words:
+  // mixing those types makes every cluster a bag of unrelated things.
+  const queries = snapshot.analysis.interests.searches.top.slice(0, 90).map((row) => row.query);
+  if (queries.length >= 8) return queries;
+  const texts = new Set<string>(queries);
+  for (const creator of snapshot.analysis.attention.creators.slice(0, 30)) texts.add(creator.name.replace(/[._]/g, " "));
+  for (const domain of snapshot.analysis.interests.links.topDomains.slice(0, 20)) {
     const label = domain.domain.replace(/^www\./, "").split(".").slice(0, -1).join(" ");
     if (label.length >= 3) texts.add(label);
   }
-  for (const term of snapshot.analysis.creation.topCaptionTerms.slice(0, 20)) texts.add(term.term);
   return [...texts];
+}
+
+
+const CREATOR_LABELS_KEY = "backscroll.creatorLabels.v1";
+
+function CreatorTopics() {
+  const { snapshot, settings, aiReady, getProvider } = useStore();
+  const [labels, setLabels] = useState<Array<{ name: string; topic: string; confidence?: number }>>(() => {
+    try {
+      const raw = localStorage.getItem(CREATOR_LABELS_KEY);
+      return raw ? (JSON.parse(raw) as Array<{ name: string; topic: string; confidence?: number }>) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (!snapshot) return null;
+
+  const creators = snapshot.analysis.attention.creators.slice(0, 30).map((creator) => ({
+    name: creator.name,
+    signals: creator.counts as Record<string, number>,
+  }));
+
+  const byTopic = new Map<string, number>();
+  for (const label of labels) {
+    if (label.topic.toLowerCase() === "unknown") continue;
+    byTopic.set(label.topic, (byTopic.get(label.topic) ?? 0) + 1);
+  }
+  const topicRows = [...byTopic.entries()]
+    .map(([topic, count]) => ({ label: topic, value: count }))
+    .sort((a, b) => b.value - a.value);
+
+  const run = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await labelCreators(getProvider(), creators);
+      setLabels(result);
+      try {
+        localStorage.setItem(CREATOR_LABELS_KEY, JSON.stringify(result));
+      } catch {
+        // ignore storage
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card title="Creator topics" hint="handles only · no posts or captions" className="">
+      {labels.length === 0 ? (
+        <>
+          <p className="muted" style={{ fontSize: 12.5 }}>
+            Instagram records the account you engaged with, never the post. A model can infer broad topics from the
+            handles themselves — a useful bridge between “who” and “what”, without fetching anything. Ambiguous handles
+            come back as Unknown.
+          </p>
+          {aiReady && settings.ai.consent ? (
+            <button className="btn btn--primary" onClick={() => void run()} disabled={busy}>
+              {busy ? "Labelling…" : `Label my top ${creators.length} creators`}
+            </button>
+          ) : (
+            <p className="muted" style={{ fontSize: 12 }}>
+              Connect a model in Settings to use this. Without one, creator topics stay Unknown.
+            </p>
+          )}
+          {aiReady && settings.ai.consent ? (
+            <details style={{ marginTop: 8 }}>
+              <summary className="muted" style={{ fontSize: 11, cursor: "pointer" }}>
+                What will be sent
+              </summary>
+              <pre className="sql">{previewPayload(creators)}</pre>
+            </details>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <div className="grid grid--2">
+            <Bars rows={topicRows.slice(0, 10)} color="teal" />
+            <div className="table__wrap">
+              <table className="table table--tight">
+                <thead>
+                  <tr>
+                    <th>Creator</th>
+                    <th>Topic</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {labels.slice(0, 14).map((label) => (
+                    <tr key={label.name}>
+                      <td>{label.name}</td>
+                      <td className="muted">
+                        {label.topic}
+                        {label.confidence !== undefined ? (
+                          <span className="faint"> · {Math.round(label.confidence * 100)}%</span>
+                        ) : null}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="btn-row" style={{ marginTop: 10 }}>
+            <button className="btn btn--sm" onClick={() => void run()} disabled={busy}>
+              {busy ? "Labelling…" : "Re-label"}
+            </button>
+            <button
+              className="btn btn--sm btn--ghost"
+              onClick={() => {
+                setLabels([]);
+                localStorage.removeItem(CREATOR_LABELS_KEY);
+              }}
+            >
+              Clear labels
+            </button>
+            <span className="muted" style={{ fontSize: 11, alignSelf: "center" }}>
+              Inferred from handles, not from post content. Treat as a hypothesis.
+            </span>
+          </div>
+        </>
+      )}
+      {error ? <div className="callout" style={{ marginTop: 8 }}>{error}</div> : null}
+    </Card>
+  );
 }

@@ -12,12 +12,9 @@ import { analyse, DEFAULT_WEIGHTS, type Analysis, type AttentionWeights } from "
 import { discover, type DiscoveryResult } from "@backscroll/discover";
 import { openZip, runImport, type ImportProgress } from "@backscroll/ingest";
 import type { ImportResult } from "@backscroll/schema";
-import {
-  chromePromptProvider,
-  noneProvider,
-  ollamaProvider,
-  type AiProvider,
-} from "@backscroll/ai";
+import { createProvider, type AiProvider } from "@backscroll/ai";
+import { DEFAULT_AI, loadAiSettings, loadApiKey, saveApiKey, saveAiSettings, type AiSettings } from "./lib/aiSettings.ts";
+import { createGuardedFetch, type NetworkEntry } from "./lib/net.ts";
 import type { Lang } from "./i18n.ts";
 
 export type Verdict = "accurate" | "wrong" | "context";
@@ -28,8 +25,7 @@ export interface Settings {
   weights: AttentionWeights;
   sessionGap: number;
   initiationGap: number;
-  aiProvider: "none" | "chrome" | "ollama";
-  ollamaModel: string;
+  ai: AiSettings;
 }
 
 export interface Snapshot {
@@ -53,6 +49,12 @@ interface StoreValue {
   setWeights: (weights: Partial<AttentionWeights>) => void;
   setVerdict: (findingId: string, verdict: Verdict | null) => void;
   getProvider: () => AiProvider;
+  aiKey: string;
+  setAiKey: (key: string, remember: boolean) => void;
+  setAi: (patch: Partial<AiSettings>) => void;
+  network: NetworkEntry[];
+  clearNetwork: () => void;
+  aiReady: boolean;
 }
 
 const SETTINGS_KEY = "backscroll.settings.v1";
@@ -63,8 +65,7 @@ const DEFAULT_SETTINGS: Settings = {
   weights: DEFAULT_WEIGHTS,
   sessionGap: 10,
   initiationGap: 6,
-  aiProvider: "none",
-  ollamaModel: "llama3.2",
+  ai: DEFAULT_AI,
 };
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -76,6 +77,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const [verdicts, setVerdicts] = useState<Record<string, Verdict>>(() => loadVerdicts());
+  const [aiKey, setAiKeyState] = useState(() => loadApiKey(loadSettings().ai.rememberKey));
+  const [network, setNetwork] = useState<NetworkEntry[]>([]);
+
+  const logNetwork = useCallback((entry: NetworkEntry) => {
+    setNetwork((previous) => {
+      const index = previous.findIndex((item) => item.id === entry.id);
+      if (index >= 0) {
+        const next = [...previous];
+        next[index] = entry;
+        return next;
+      }
+      return [entry, ...previous].slice(0, 60);
+    });
+  }, []);
+
+  const guardedFetch = useMemo(
+    () => createGuardedFetch({ baseUrl: settings.ai.baseUrl, onLog: logNetwork }),
+    [settings.ai.baseUrl, logNetwork],
+  );
 
   useEffect(() => {
     try {
@@ -209,10 +229,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const getProvider = useCallback((): AiProvider => {
-    if (settings.aiProvider === "chrome") return chromePromptProvider();
-    if (settings.aiProvider === "ollama") return ollamaProvider({ model: settings.ollamaModel });
-    return noneProvider();
-  }, [settings.aiProvider, settings.ollamaModel]);
+    return createProvider(
+      {
+        kind: settings.ai.kind,
+        model: settings.ai.model,
+        baseUrl: settings.ai.baseUrl,
+        apiKey: aiKey,
+      },
+      { fetchImpl: guardedFetch },
+    );
+  }, [settings.ai, aiKey, guardedFetch]);
+
+  const setAi = useCallback((patch: Partial<AiSettings>) => {
+    setSettings((previous) => {
+      const next = { ...previous, ai: { ...previous.ai, ...patch } };
+      saveAiSettings(next.ai);
+      return next;
+    });
+  }, []);
+
+  const setAiKey = useCallback(
+    (key: string, remember: boolean) => {
+      setAiKeyState(key);
+      saveApiKey(key, remember);
+      saveAiSettings({ ...settings.ai, rememberKey: remember });
+      setSettings((previous) => ({ ...previous, ai: { ...previous.ai, rememberKey: remember } }));
+    },
+    [settings.ai],
+  );
+
+  const clearNetwork = useCallback(() => setNetwork([]), []);
+
+  const aiReady =
+    settings.ai.kind === "chrome" ||
+    settings.ai.kind === "ollama" ||
+    (settings.ai.kind !== "none" && Boolean(aiKey));
 
   const value = useMemo<StoreValue>(
     () => ({
@@ -236,8 +287,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setWeights,
       setVerdict,
       getProvider,
+      aiKey,
+      setAiKey,
+      setAi,
+      network,
+      clearNetwork,
+      aiReady,
     }),
-    [stage, progress, error, snapshot, settings, verdicts, importFile, reset, updateSettings, setWeights, setVerdict, getProvider],
+    [
+      stage, progress, error, snapshot, settings, verdicts, importFile, reset, updateSettings,
+      setWeights, setVerdict, getProvider, aiKey, setAiKey, setAi, network, clearNetwork, aiReady,
+    ],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
@@ -258,6 +318,7 @@ function loadSettings(): Settings {
       ...DEFAULT_SETTINGS,
       ...parsed,
       weights: { ...DEFAULT_WEIGHTS, ...(parsed.weights ?? {}) },
+      ai: { ...DEFAULT_AI, ...loadAiSettings() },
     };
   } catch {
     return DEFAULT_SETTINGS;
