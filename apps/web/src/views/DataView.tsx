@@ -5,9 +5,8 @@ import { t } from "../i18n.ts";
 import { exportAnalysisJson, exportEventsCsv, exportFindingsCsv, exportShapeReport } from "../lib/export.ts";
 
 export function DataView() {
-  const { snapshot, settings, reset } = useStore();
+  const { snapshot, reset } = useStore();
   if (!snapshot) return null;
-  const lang = settings.lang;
   const { analysis } = snapshot;
   const coverage = analysis.coverage;
   const ok = snapshot.data.sources.filter((s) => s.status === "ok").length;
@@ -17,8 +16,8 @@ export function DataView() {
     <>
       <PageHead
         eyebrow="Your archive"
-        title={t(lang, "data.title")}
-        aside={t(lang, "data.lede")}
+        title={t("data.title")}
+        aside={t("data.lede")}
       />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
@@ -48,7 +47,7 @@ export function DataView() {
             Events CSV
           </button>
           <button className="btn" onClick={() => exportShapeReport(snapshot)}>
-            {t(lang, "data.shape")}
+            {t("data.shape")}
           </button>
           <button className="btn" onClick={() => window.print()}>
             Print / PDF
@@ -131,7 +130,7 @@ export function DataView() {
               if (confirm("Delete this import from the tab? This cannot be undone.")) reset();
             }}
           >
-            {t(lang, "data.wipe")}
+            {t("data.wipe")}
           </button>
           <div className="card__note">
             Reloading the page also discards it. That is deliberate: there is no archive on disk to leak.

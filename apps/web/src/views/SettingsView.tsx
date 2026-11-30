@@ -21,7 +21,6 @@ export function SettingsView() {
   const cloud = !["none", "chrome", "ollama"].includes(settings.ai.kind);
   const preset = presetFor(settings.ai.kind);
   const models = COMMON_MODELS[settings.ai.kind] ?? [];
-  const lang = settings.lang;
 
   const checkProvider = async () => {
     setStatus("Checking…");
@@ -32,56 +31,39 @@ export function SettingsView() {
 
   return (
     <>
-      <PageHead eyebrow="BackScroll" title={t(lang, "settings.title")} aside="All preferences stay in this browser." />
+      <PageHead eyebrow="BackScroll" title={t("settings.title")} aside="All preferences stay in this browser." />
 
-      <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "settings.language")}>
-          <div className="segmented">
-            <button aria-pressed={lang === "en"} onClick={() => updateSettings({ lang: "en" })}>
-              English
-            </button>
-            <button aria-pressed={lang === "hi"} onClick={() => updateSettings({ lang: "hi" })}>
-              हिंदी
-            </button>
-          </div>
-          <div className="card__note">
-            Interface only. Your data is analysed in whatever language it was written in — including code-mixed
-            Hinglish and Tanglish. Devanagari, Tamil, Bengali, Arabic, CJK and emoji are repaired before analysis.
-          </div>
-        </Card>
+      <Card title="Conversation thresholds">
+        <div className="grid grid--2">
+          <label className="field">
+            New conversation after
+            <input
+              type="number"
+              min={1}
+              max={72}
+              value={settings.initiationGap}
+              onChange={(event) => updateSettings({ initiationGap: Number(event.target.value) || 6 })}
+            />
+            hours of silence
+          </label>
+          <label className="field">
+            Activity burst gap
+            <input
+              type="number"
+              min={1}
+              max={120}
+              value={settings.sessionGap}
+              onChange={(event) => updateSettings({ sessionGap: Number(event.target.value) || 10 })}
+            />
+            minutes
+          </label>
+        </div>
+        <div className="card__note">
+          These are conventions, not facts about your conversations. Changing them recomputes the analysis.
+        </div>
+      </Card>
 
-        <Card title="Conversation thresholds">
-          <div className="grid grid--2">
-            <label className="field">
-              New conversation after
-              <input
-                type="number"
-                min={1}
-                max={72}
-                value={settings.initiationGap}
-                onChange={(event) => updateSettings({ initiationGap: Number(event.target.value) || 6 })}
-              />
-              hours of silence
-            </label>
-            <label className="field">
-              Activity burst gap
-              <input
-                type="number"
-                min={1}
-                max={120}
-                value={settings.sessionGap}
-                onChange={(event) => updateSettings({ sessionGap: Number(event.target.value) || 10 })}
-              />
-              minutes
-            </label>
-          </div>
-          <div className="card__note">
-            These are conventions, not facts about your conversations. Changing them recomputes the analysis.
-          </div>
-        </Card>
-      </div>
-
-      <Card title={t(lang, "settings.weights")} hint={t(lang, "settings.weightsHint")}>
+      <Card title={t("settings.weights")} hint={t("settings.weightsHint")}>
         <div className="grid grid--2">
           {WEIGHT_FIELDS.map((field) => (
             <label className="field" key={field.key}>
@@ -109,7 +91,7 @@ export function SettingsView() {
         </div>
       </Card>
 
-      <Card title={t(lang, "settings.ai")} hint="optional, off by default">
+      <Card title={t("settings.ai")} hint="optional, off by default">
         <div className="grid grid--2">
           <label className="field">
             Provider
@@ -291,13 +273,13 @@ export function SettingsView() {
         )}
 
         <div className="card__note">
-          {t(lang, "settings.aiHint")} Once connected: plain-language finding explanations, automatic cluster names,
+          {t("settings.aiHint")} Once connected: plain-language finding explanations, automatic cluster names,
           creator topics from handles, a generated narrative, and “ask this archive”. The assistant may only quote
           numbers from the analysis tool results. It never computes statistics and never sees message bodies.
         </div>
       </Card>
 
-      <Card title={t(lang, "settings.about")} className="" >
+      <Card title={t("settings.about")} className="" >
         <div className="grid grid--2">
           <div>
             <p style={{ fontSize: 13 }}>

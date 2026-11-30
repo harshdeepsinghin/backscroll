@@ -58,10 +58,9 @@ export function App() {
 }
 
 function Shell() {
-  const { snapshot, stage, progress, settings, reset, error } = useStore();
+  const { snapshot, stage, progress, reset, error } = useStore();
   const [page, setPage] = useState<Page>("overview");
   const [evidence, setEvidence] = useState<Finding | null>(null);
-  const lang = settings.lang;
 
   if (!snapshot) {
     return (
@@ -83,12 +82,12 @@ function Shell() {
           <span className="rail__mark">
             Back<em>Scroll</em>
           </span>
-          <span className="rail__sub">{t(lang, "app.tagline")}</span>
+          <span className="rail__sub">{t("app.tagline")}</span>
         </div>
 
         {NAV.map((group) => (
           <div className="rail__group" key={group.group}>
-            <span className="rail__label">{t(lang, group.group)}</span>
+            <span className="rail__label">{t(group.group)}</span>
             {group.items.map((item) => (
               <button
                 key={item.page}
@@ -96,7 +95,7 @@ function Shell() {
                 aria-current={page === item.page ? "page" : undefined}
                 onClick={() => setPage(item.page)}
               >
-                <span>{t(lang, item.key)}</span>
+                <span>{t(item.key)}</span>
                 {item.page === "discovery" ? <span className="nav-link__count">{findingCount}</span> : null}
               </button>
             ))}
@@ -110,7 +109,7 @@ function Shell() {
             aria-current={page === "settings" ? "page" : undefined}
             onClick={() => setPage("settings")}
           >
-            {t(lang, "nav.settings")}
+            {t("nav.settings")}
           </button>
         </div>
 
@@ -139,7 +138,7 @@ function Shell() {
                 if (confirm("Delete this import from the tab? It was never stored anywhere else.")) reset();
               }}
             >
-              {t(lang, "common.newImport")}
+              {t("common.newImport")}
             </button>
           </div>
         </div>

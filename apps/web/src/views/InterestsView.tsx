@@ -11,12 +11,11 @@ export function InterestsView() {
   const { snapshot, settings } = useStore();
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const interests = analysis.interests;
 
   return (
     <>
-      <PageHead eyebrow="Patterns" title={t(lang, "interests.title")} aside={t(lang, "interests.lede")} />
+      <PageHead eyebrow="Patterns" title={t("interests.title")} aside={t("interests.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>
@@ -38,7 +37,7 @@ export function InterestsView() {
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "interests.searches")} hint="what you asked for">
+        <Card title={t("interests.searches")} hint="what you asked for">
           {interests.searches.top.length === 0 ? (
             <Empty>No search history in this export.</Empty>
           ) : (
@@ -90,7 +89,7 @@ export function InterestsView() {
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "interests.links")} hint="local taxonomy, no fetching">
+        <Card title={t("interests.links")} hint="local taxonomy, no fetching">
           <Bars rows={interests.links.categories.slice(0, 10).map((c) => ({ label: c.category, value: c.count }))} color="teal" />
           <div className="card__note">
             Categories come from a bundled domain list. A domain is never fetched, and the page you opened is never read.
@@ -142,7 +141,7 @@ export function InterestsView() {
         </Card>
       ) : null}
 
-      <Card title={t(lang, "interests.ladder")} hint="search → watch → like → save → comment → react">
+      <Card title={t("interests.ladder")} hint="search → watch → like → save → comment → react">
         {interests.creatorLadder.length === 0 ? (
           <Empty>No creator-level signals.</Empty>
         ) : (

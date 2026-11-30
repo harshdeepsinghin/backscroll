@@ -167,7 +167,7 @@ export function FindingCard({
       ) : null}
       <div className="finding__actions">
         <button className="btn btn--sm" onClick={() => onEvidence(finding)}>
-          {t(settings.lang, "common.evidence")}
+          {t("common.evidence")}
         </button>
         {VERDICT_KEYS.map((option) => (
           <button
@@ -175,7 +175,7 @@ export function FindingCard({
             className={`btn btn--sm ${verdict === option.value ? "is-selected" : ""}`}
             onClick={() => setVerdict(finding.id, verdict === option.value ? null : option.value)}
           >
-            {t(settings.lang, option.key)}
+            {t(option.key)}
           </button>
         ))}
         {verdict ? <span className="verdict-note">saved locally</span> : null}
@@ -344,7 +344,7 @@ export function EvidenceDrawer({
 
       {finding.caveats.length > 0 ? (
         <>
-          <h3>{t(settings.lang, "common.caveats")}</h3>
+          <h3>{t("common.caveats")}</h3>
           <ul>
             {finding.caveats.map((caveat) => (
               <li key={caveat}>{caveat}</li>
@@ -390,7 +390,7 @@ export function EvidenceDrawer({
             className={`btn btn--sm ${verdict === option.value ? "is-selected" : ""}`}
             onClick={() => setVerdict(finding.id, verdict === option.value ? null : option.value)}
           >
-            {t(settings.lang, option.key)}
+            {t(option.key)}
           </button>
         ))}
       </div>

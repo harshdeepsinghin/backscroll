@@ -3,10 +3,9 @@ import { useStore } from "../store.tsx";
 import { t } from "../i18n.ts";
 
 export function ImportView() {
-  const { importFile, error, settings, stage } = useStore();
+  const { importFile, error, stage } = useStore();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
-  const lang = settings.lang;
 
   const accept = (file: File | undefined) => {
     if (!file) return;
@@ -26,7 +25,7 @@ export function ImportView() {
         not just your <em>counts.</em>
       </h1>
       <p className="intro__lede">
-        {t(lang, "import.lede")}
+        {t("import.lede")}
       </p>
 
       <div className="intro__row">
@@ -50,8 +49,8 @@ export function ImportView() {
             accept(event.dataTransfer.files[0]);
           }}
         >
-          <div className="dropzone__title">{t(lang, "import.drop")}</div>
-          <div className="dropzone__hint">{t(lang, "import.hint")}</div>
+          <div className="dropzone__title">{t("import.drop")}</div>
+          <div className="dropzone__hint">{t("import.hint")}</div>
           <button
             className="btn btn--primary"
             onClick={(event) => {
@@ -60,7 +59,7 @@ export function ImportView() {
             }}
             disabled={stage === "scan" || stage === "read"}
           >
-            {t(lang, "import.choose")}
+            {t("import.choose")}
           </button>
           <input
             ref={inputRef}
@@ -81,25 +80,25 @@ export function ImportView() {
 
       {error ? (
         <div className="callout" style={{ marginTop: 22 }}>
-          <strong>{t(lang, "import.failed")}.</strong> {error}
+          <strong>{t("import.failed")}.</strong> {error}
         </div>
       ) : null}
 
       <div className="steps">
         <div className="step">
-          <strong>{t(lang, "import.step1")}</strong>
+          <strong>{t("import.step1")}</strong>
           HTML exports carry a fraction of the data.
         </div>
         <div className="step">
-          <strong>{t(lang, "import.step2")}</strong>
+          <strong>{t("import.step2")}</strong>
           The default is about one year. Choose all time.
         </div>
         <div className="step">
-          <strong>{t(lang, "import.step3")}</strong>
+          <strong>{t("import.step3")}</strong>
           Media is not analysed and dominates the file size.
         </div>
         <div className="step">
-          <strong>{t(lang, "import.step4")}</strong>
+          <strong>{t("import.step4")}</strong>
           Accounts Center → Export your information.
         </div>
       </div>

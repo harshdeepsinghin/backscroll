@@ -13,18 +13,17 @@ const KIND_LABELS: Record<string, string> = {
 };
 
 export function RhythmView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   const [kind, setKind] = useState<string>("all");
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const rhythm = analysis.rhythm;
 
   const active = kind === "all" ? null : rhythm.byKind.find((k) => k.kind === kind);
 
   return (
     <>
-      <PageHead eyebrow="Patterns" title={t(lang, "rhythm.title")} aside={t(lang, "rhythm.lede")} />
+      <PageHead eyebrow="Patterns" title={t("rhythm.title")} aside={t("rhythm.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>

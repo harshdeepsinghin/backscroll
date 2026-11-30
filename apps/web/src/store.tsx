@@ -15,13 +15,11 @@ import type { ImportResult } from "@backscroll/schema";
 import { createProvider, type AiProvider } from "@backscroll/ai";
 import { DEFAULT_AI, loadAiSettings, loadApiKey, saveApiKey, saveAiSettings, type AiSettings } from "./lib/aiSettings.ts";
 import { createGuardedFetch, type NetworkEntry } from "./lib/net.ts";
-import type { Lang } from "./i18n.ts";
 
 export type Verdict = "accurate" | "wrong" | "context";
 export type Stage = "idle" | "scan" | "read" | "analyse" | "discover" | "ready" | "error";
 
 export interface Settings {
-  lang: Lang;
   weights: AttentionWeights;
   sessionGap: number;
   initiationGap: number;
@@ -61,7 +59,6 @@ const SETTINGS_KEY = "backscroll.settings.v1";
 const VERDICTS_KEY = "backscroll.verdicts.v1";
 
 const DEFAULT_SETTINGS: Settings = {
-  lang: "en",
   weights: DEFAULT_WEIGHTS,
   sessionGap: 10,
   initiationGap: 6,

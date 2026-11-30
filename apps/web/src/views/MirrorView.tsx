@@ -5,15 +5,14 @@ import { fmt, pct } from "../format.ts";
 import { t } from "../i18n.ts";
 
 export function MirrorView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const mirror = analysis.mirror;
 
   return (
     <>
-      <PageHead eyebrow="The algorithm" title={t(lang, "mirror.title")} aside={t(lang, "mirror.lede")} />
+      <PageHead eyebrow="The algorithm" title={t("mirror.title")} aside={t("mirror.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>
@@ -31,7 +30,7 @@ export function MirrorView() {
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "mirror.alignment")} hint="Meta's vocabulary vs your signals">
+        <Card title={t("mirror.alignment")} hint="Meta's vocabulary vs your signals">
           <Gauge
             value={mirror.overlap}
             label="Token overlap between Meta's interest labels and the topics inferred from your searches, links and writing. A coarse but honest measure of how much of Meta's model is visible in your data."
@@ -76,7 +75,7 @@ export function MirrorView() {
         </Card>
       </div>
 
-      <Card title={t(lang, "mirror.labels")} hint="each label checked against your own text">
+      <Card title={t("mirror.labels")} hint="each label checked against your own text">
         {mirror.labels.length === 0 ? (
           <Empty>No interest categories in this export. Re-export as JSON with all time selected.</Empty>
         ) : (

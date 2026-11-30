@@ -7,18 +7,17 @@ import { t } from "../i18n.ts";
 import type { ThreadStats } from "@backscroll/engine";
 
 export function RelationshipsView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   const [thread, setThread] = useState<ThreadStats | null>(null);
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const graph = analysis.graph;
   const messages = analysis.messages;
   const initiation = messages.initiationShare;
 
   return (
     <>
-      <PageHead eyebrow="Patterns" title={t(lang, "relationships.title")} aside={t(lang, "relationships.lede")} />
+      <PageHead eyebrow="Patterns" title={t("relationships.title")} aside={t("relationships.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>
@@ -40,7 +39,7 @@ export function RelationshipsView() {
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "relationships.graph")} hint="follows with a recorded date">
+        <Card title={t("relationships.graph")} hint="follows with a recorded date">
           {graph.followTimeline.length === 0 ? (
             <Empty>Meta did not record dates for your follows in this export.</Empty>
           ) : (
@@ -83,7 +82,7 @@ export function RelationshipsView() {
         </Card>
 
         <div className="stack">
-          <Card title={t(lang, "relationships.initiation")} hint="first message after 6 hours">
+          <Card title={t("relationships.initiation")} hint="first message after 6 hours">
             {initiation === null ? (
               <Empty>Not enough conversation starts to estimate this.</Empty>
             ) : (
@@ -101,7 +100,7 @@ export function RelationshipsView() {
             )}
           </Card>
 
-          <Card title={t(lang, "relationships.reply")} hint="time to answer a switch">
+          <Card title={t("relationships.reply")} hint="time to answer a switch">
             {messages.medianReplyMinutes === null ? (
               <Empty>No reply pairs recorded.</Empty>
             ) : (
@@ -129,7 +128,7 @@ export function RelationshipsView() {
         </div>
       </Card>
 
-      <Card title={t(lang, "relationships.threads")} hint="click a row for the timeline">
+      <Card title={t("relationships.threads")} hint="click a row for the timeline">
         {messages.topThreads.length === 0 ? (
           <Empty>No direct messages in this export.</Empty>
         ) : (

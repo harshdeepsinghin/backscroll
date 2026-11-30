@@ -5,10 +5,9 @@ import { fmt, pct, ratio, weekdayName } from "../format.ts";
 import { t } from "../i18n.ts";
 
 export function CreationView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const creation = analysis.creation;
 
   const weekdays = creation.postingWeekdays.map((count, index) => ({ label: weekdayName(index), value: count }));
@@ -16,7 +15,7 @@ export function CreationView() {
 
   return (
     <>
-      <PageHead eyebrow="Patterns" title={t(lang, "creation.title")} aside={t(lang, "creation.lede")} />
+      <PageHead eyebrow="Patterns" title={t("creation.title")} aside={t("creation.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>

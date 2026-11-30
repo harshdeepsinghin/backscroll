@@ -5,15 +5,14 @@ import { fmt, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
 
 export function AdsView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const ads = analysis.ads;
 
   return (
     <>
-      <PageHead eyebrow="The algorithm" title={t(lang, "ads.title")} aside={t(lang, "ads.lede")} />
+      <PageHead eyebrow="The algorithm" title={t("ads.title")} aside={t("ads.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>

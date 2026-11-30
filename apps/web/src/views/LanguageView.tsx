@@ -18,10 +18,9 @@ const LANG_NAMES: Record<string, string> = {
 };
 
 export function LanguageView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const messages = analysis.messages;
   const language = analysis.language;
 
@@ -29,7 +28,7 @@ export function LanguageView() {
 
   return (
     <>
-      <PageHead eyebrow="Patterns" title={t(lang, "language.title")} aside={t(lang, "language.lede")} />
+      <PageHead eyebrow="Patterns" title={t("language.title")} aside={t("language.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>

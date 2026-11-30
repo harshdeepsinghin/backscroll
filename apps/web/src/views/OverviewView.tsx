@@ -12,10 +12,9 @@ export function OverviewView({
   onOpenFinding: (finding: Finding) => void;
   onNavigate: (page: string) => void;
 }) {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   if (!snapshot) return null;
   const { analysis, discovery } = snapshot;
-  const lang = settings.lang;
 
   const coverage = analysis.coverage;
   const totalDatasets = coverage.entries.length;
@@ -28,7 +27,7 @@ export function OverviewView({
     <>
       <PageHead
         eyebrow="Your archive"
-        title={t(lang, "overview.title")}
+        title={t("overview.title")}
         aside={
           <>
             {analysis.meta.window_start ? `${date(analysis.meta.window_start)} → ${date(analysis.meta.window_end)}` : "Window unknown"}
@@ -73,7 +72,7 @@ export function OverviewView({
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "overview.coverage")} hint={`${Math.round(coverage.score * 100)}% complete`}>
+        <Card title={t("overview.coverage")} hint={`${Math.round(coverage.score * 100)}% complete`}>
           <SplitBar
             parts={[
               { label: "Present", value: coverage.present, color: "var(--accent)" },
@@ -129,7 +128,7 @@ export function OverviewView({
       </div>
 
       <Card
-        title={t(lang, "overview.findings")}
+        title={t("overview.findings")}
         hint={
           <button className="btn btn--ghost btn--sm" onClick={() => onNavigate("discovery")}>
             All {discovery.findings.length} findings →
@@ -137,7 +136,7 @@ export function OverviewView({
         }
       >
         {topFindings.length === 0 ? (
-          <div className="empty">{t(lang, "discovery.empty")}</div>
+          <div className="empty">{t("discovery.empty")}</div>
         ) : (
           topFindings.map((finding) => <FindingCard key={finding.id} finding={finding} onEvidence={onOpenFinding} compact />)
         )}

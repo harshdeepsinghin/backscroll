@@ -5,10 +5,9 @@ import { date, fmt, minutes, pct, ratio } from "../format.ts";
 import { t } from "../i18n.ts";
 
 export function AttentionView() {
-  const { snapshot, settings } = useStore();
+  const { snapshot } = useStore();
   if (!snapshot) return null;
   const { analysis } = snapshot;
-  const lang = settings.lang;
   const attention = analysis.attention;
 
   const monthly = attention.monthly.map((row) =>
@@ -33,8 +32,8 @@ export function AttentionView() {
     <>
       <PageHead
         eyebrow="Patterns"
-        title={t(lang, "attention.title")}
-        aside={t(lang, "attention.lede")}
+        title={t("attention.title")}
+        aside={t("attention.lede")}
       />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
@@ -53,7 +52,7 @@ export function AttentionView() {
       </div>
 
       <div className="grid grid--2" style={{ marginBottom: 18 }}>
-        <Card title={t(lang, "attention.top")} hint="area = score">
+        <Card title={t("attention.top")} hint="area = score">
           <Treemap rows={treemapRows} height={280} />
           <div className="card__note">
             Weights: like {weights.like} · save {weights.save} · comment {weights.comment} · view {weights.view} · watch{" "}
@@ -62,7 +61,7 @@ export function AttentionView() {
         </Card>
 
         <div className="stack">
-          <Card title={t(lang, "attention.concentration")} hint={`HHI ${ratio(attention.concentration?.hhi ?? null)}`}>
+          <Card title={t("attention.concentration")} hint={`HHI ${ratio(attention.concentration?.hhi ?? null)}`}>
             <SplitBar
               parts={[
                 {
@@ -83,7 +82,7 @@ export function AttentionView() {
             </div>
           </Card>
 
-          <Card title={t(lang, "attention.sessions")} hint="gap-based, not screen time">
+          <Card title={t("attention.sessions")} hint="gap-based, not screen time">
             {attention.sessions.count === 0 ? (
               <Empty>No timestamped activity.</Empty>
             ) : (
@@ -105,7 +104,7 @@ export function AttentionView() {
       </Card>
 
       <div className="grid grid--2" style={{ marginTop: 18 }}>
-        <Card title={t(lang, "attention.faded")} hint="no signal in 90 days">
+        <Card title={t("attention.faded")} hint="no signal in 90 days">
           {attention.faded.length === 0 ? (
             <Empty>Every creator with at least three signals is still active in the window.</Empty>
           ) : (
@@ -132,7 +131,7 @@ export function AttentionView() {
           )}
         </Card>
 
-        <Card title={t(lang, "attention.overlap")} hint="Jaccard similarity">
+        <Card title={t("attention.overlap")} hint="Jaccard similarity">
           <Gauge
             value={attention.messagesOverlap}
             label="Overlap between the people in your DMs and the accounts you consume. A low number means your conversations and your feed are different worlds."

@@ -14,7 +14,6 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
   const [tier, setTier] = useState<(typeof TIERS)[number]>("all");
   const [section, setSection] = useState<(typeof SECTIONS)[number]>("all");
   if (!snapshot) return null;
-  const lang = settings.lang;
   const discovery = snapshot.discovery;
 
   const filtered = useMemo(
@@ -27,7 +26,7 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
 
   return (
     <>
-      <PageHead eyebrow="Findings" title={t(lang, "discovery.title")} aside={t(lang, "discovery.lede")} />
+      <PageHead eyebrow="Findings" title={t("discovery.title")} aside={t("discovery.lede")} />
 
       <div className="grid grid--4" style={{ marginBottom: 18 }}>
         <Card>
@@ -79,7 +78,7 @@ export function DiscoveryView({ onOpenFinding }: { onOpenFinding: (finding: Find
 
       <Card>
         {filtered.length === 0 ? (
-          <Empty>{t(lang, "discovery.empty")}</Empty>
+          <Empty>{t("discovery.empty")}</Empty>
         ) : (
           filtered.map((finding) => <FindingCard key={finding.id} finding={finding} onEvidence={onOpenFinding} />)
         )}
