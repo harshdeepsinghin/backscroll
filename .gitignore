@@ -16,6 +16,8 @@ coverage/
 
 # Local data — never commit anyone's export
 fixtures/real/
+fixtures/generated/
+.playwright-mcp/
 *.zip
 *.json.gz
 

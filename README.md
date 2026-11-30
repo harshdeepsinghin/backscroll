@@ -13,6 +13,11 @@ Most tools tell you *how much* you did. BackScroll works out *what the records m
 
 > Not affiliated with, endorsed by, or sponsored by Instagram or Meta.
 
+<p align="center">
+  <img src="docs/screenshots/overview.png" width="49%" alt="Overview of an imported archive" />
+  <img src="docs/screenshots/mirror.png" width="49%" alt="Meta's interest labels checked against your records" />
+</p>
+
 ## What it does
 
 | Area | What you get |
@@ -66,8 +71,8 @@ pnpm build
 No real data needed for development:
 
 ```bash
-pnpm --filter @backscroll/fixture-gen start -- --out ./fixtures/generated --locale en
-cd fixtures/generated && zip -qr ../sample-export.zip . && cd ../..
+pnpm fixtures --out ./fixtures/generated --locale en
+(cd fixtures/generated && zip -qr ../sample-export.zip .)
 ```
 
 `--locale hi` produces Devanagari and mojibake. `--days 1825` produces a longer history. Real exports must never be committed; `fixtures/real/` is git-ignored.

@@ -1,0 +1,47 @@
+name: Import problem or shape change
+description: A dataset failed to import, or a field looks wrong. Include a value-free shape report.
+title: "[import] "
+labels: ["import"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Meta changes the export format regularly, and a shape report is usually enough to fix it.
+
+        **Do not paste personal data** — no names, captions, message text, URLs or phone numbers. The in-app shape report contains only paths, statuses and counts.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which dataset or screen, and what you expected instead.
+      placeholder: "Liked posts shows absent, but the file is in the export at ..."
+    validations:
+      required: true
+  - type: input
+    id: export
+    attributes:
+      label: Export details
+      description: Format, date range and roughly when it was requested.
+      placeholder: "JSON, all time, requested 2026-11-20"
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Shape report
+      description: Coverage & data → Shape report. Paste the JSON. It contains no values.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: "Chrome 148, macOS 15"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have not included personal data in this report.
+          required: true
