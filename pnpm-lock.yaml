@@ -33,6 +33,27 @@ importers:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.7)
 
+  packages/adapters-ig:
+    dependencies:
+      '@backscroll/ingest':
+        specifier: workspace:*
+        version: link:../ingest
+      '@backscroll/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@backscroll/sdk':
+        specifier: workspace:*
+        version: link:../sdk
+
+  packages/engine:
+    dependencies:
+      '@backscroll/ingest':
+        specifier: workspace:*
+        version: link:../ingest
+      '@backscroll/schema':
+        specifier: workspace:*
+        version: link:../schema
+
   packages/ingest:
     dependencies:
       '@backscroll/schema':

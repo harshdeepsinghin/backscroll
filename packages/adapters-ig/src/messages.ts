@@ -77,12 +77,7 @@ export const messagesAdapter: Adapter = {
       const msgType = describeType(message);
       const text = content ?? (share && typeof share["share_text"] === "string" ? share["share_text"] : null);
 
-      const eventId = `e_${hash64(
-        ["message", threadId, senderName ?? "", ts ?? "", text ?? "", shareUrl ?? "", String(message["timestamp_ms"] ?? "")].join("|"),
-      )}`;
-
-      eventRows.push(
-        makeEvent({
+      const eventRow = makeEvent({
           import_id: ctx.import_id,
           kind: isSelf ? "message_sent" : "message_received",
           direction,
@@ -96,8 +91,8 @@ export const messagesAdapter: Adapter = {
           source_path: ctx.source_path,
           source_pointer: `messages[${String(message["timestamp_ms"] ?? "")}]`,
           payload: { thread_id: threadId, msg_type: msgType, is_group: isGroup },
-        }),
-      );
+        });
+      eventRows.push(eventRow);
 
       const reactions = Array.isArray(message["reactions"])
         ? message["reactions"].filter(isRecord).map((r) => ({
@@ -109,7 +104,7 @@ export const messagesAdapter: Adapter = {
       const lang = text ? guessLanguage(text) : null;
 
       events.push({
-        event_id: eventId,
+        event_id: eventRow.event_id,
         thread_id: threadId,
         sender_entity: senderName ? entityId("person", senderName) : null,
         is_self: isSelf,
