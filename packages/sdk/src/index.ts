@@ -20,6 +20,8 @@ import type {
  */
 export interface ParseContext {
   import_id: string;
+  /** Normalised path of the file being parsed; recorded on every event. */
+  source_path: string;
   /** Account UI language inferred from the export, e.g. "en", "hi". */
   locale: string | null;
   /** Display name of the exporting account, if we know it. */
@@ -61,6 +63,17 @@ export interface Adapter {
   fixtures: string[];
   /** Known limitations shown next to results. */
   caveats?: string[];
+  /**
+   * Optional: identify the exporting account from this dataset. Used to learn
+   * the account's own display name before message parsing, so "sent" vs
+   * "received" is correct rather than guessed.
+   */
+  detectIdentity?(raw: unknown): SelfIdentity | null;
+}
+
+export interface SelfIdentity {
+  display_name: string | null;
+  handle: string | null;
 }
 
 export class AdapterRegistry {

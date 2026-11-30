@@ -63,7 +63,7 @@ export async function runImport(options: RunImportOptions): Promise<ImportResult
   }));
 
   const importId = options.import_id ?? `imp_${hash64(entries.map((e) => `${e.path}:${e.size}`).join("|"))}`;
-  const ctx: ParseContext = {
+  const baseCtx: Omit<ParseContext, "source_path"> = {
     import_id: importId,
     locale: null,
     self_name: options.self_name ?? null,
@@ -86,6 +86,25 @@ export async function runImport(options: RunImportOptions): Promise<ImportResult
     const list = claims.get(adapter.id) ?? [];
     list.push(entry);
     claims.set(adapter.id, list);
+  }
+
+  // Learn who "you" are before parsing messages, so sent/received is correct.
+  if (!baseCtx.self_name || !baseCtx.self_handle) {
+    for (const adapter of adapters) {
+      if (!adapter.detectIdentity) continue;
+      const file = (claims.get(adapter.id) ?? [])[0];
+      if (!file || isHtmlPath(file.path)) continue;
+      try {
+        const identity = adapter.detectIdentity(parseAndRepair(await file.readText(), file.path));
+        if (identity) {
+          baseCtx.self_name = baseCtx.self_name ?? identity.display_name;
+          baseCtx.self_handle = baseCtx.self_handle ?? identity.handle;
+          if (baseCtx.self_name && baseCtx.self_handle) break;
+        }
+      } catch {
+        // Identity is a convenience, never a reason to fail an import.
+      }
+    }
   }
 
   const sources: SourceFileRow[] = [];
@@ -139,7 +158,7 @@ export async function runImport(options: RunImportOptions): Promise<ImportResult
         const text = await entry.readText();
         options.onProgress?.({ phase: "parse", file: entry.path, index, total, records: 0 });
         const raw = parseAndRepair(text, entry.path);
-        const output = adapter.parse(raw, ctx);
+        const output = adapter.parse(raw, { ...baseCtx, source_path: entry.path });
         pushOutput(output);
         sources.push({
           import_id: importId,
@@ -201,7 +220,7 @@ export async function runImport(options: RunImportOptions): Promise<ImportResult
     window_start: timestamps[0] ?? null,
     window_end: timestamps[timestamps.length - 1] ?? null,
     format,
-    locale: ctx.locale,
+    locale: baseCtx.locale,
     file_count: entries.length,
     bytes: archive.bytes,
     imported_at: now,
@@ -216,7 +235,7 @@ export async function runImport(options: RunImportOptions): Promise<ImportResult
     entities: dedupe(entities, (e) => e.entity_id),
     identities: dedupe(identities, (i) => i.identity_id),
     messages: dedupe(messages, (m) => m.event_id),
-    threads: dedupe(threads, (t) => t.thread_id),
+    threads: mergeThreads(threads),
     media: dedupe(media, (m) => m.media_id),
     labels: dedupe(labels, (l) => l.label_id),
   };
@@ -245,6 +264,24 @@ function dedupe<T>(rows: T[], key: (row: T) => string): T[] {
     out.push(row);
   }
   return out;
+}
+
+/** Split thread files each carry a partial thread row; combine them. */
+function mergeThreads(rows: ThreadRow[]): ThreadRow[] {
+  const merged = new Map<string, ThreadRow>();
+  for (const row of rows) {
+    const existing = merged.get(row.thread_id);
+    if (!existing) {
+      merged.set(row.thread_id, { ...row, participants: [...row.participants] });
+      continue;
+    }
+    existing.message_count += row.message_count;
+    existing.is_group = existing.is_group || row.is_group;
+    for (const p of row.participants) if (!existing.participants.includes(p)) existing.participants.push(p);
+    if (row.first_ts && (!existing.first_ts || row.first_ts < existing.first_ts)) existing.first_ts = row.first_ts;
+    if (row.last_ts && (!existing.last_ts || row.last_ts > existing.last_ts)) existing.last_ts = row.last_ts;
+  }
+  return [...merged.values()];
 }
 
 function describeError(error: unknown): string {

@@ -82,7 +82,7 @@ export type EventKind =
   | "removed_suggestion"
   | "other";
 
-export type Direction = "out" | "in" | "self";
+export type Direction = "out" | "in" | "self" | "unknown";
 
 /** Honest status for every file we looked at. `absent` is not `empty`. */
 export type SourceStatus =
